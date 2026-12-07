@@ -1,0 +1,196 @@
+### QUERY 1413@y_name@ASC:0
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv('/data/flight.csv')
+filtered_df = df[df['price'] > 300]
+agg = filtered_df.groupby('destination').size().reset_index(name='count')
+agg = agg.sort_values(by='count', ascending=True)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.bar(agg['destination'], agg['count'])
+ax.set_xlabel('Destination')
+ax.set_ylabel('Number of Flights')
+ax.set_title('Number of Flights with Price > 300 by Destination')
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+```
+
+### QUERY 1122@y_name@ASC:0
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv('/data/Customers.csv')
+agg = df.groupby('payment_method_code').size().reset_index(name='count')
+agg = agg.sort_values(by='count', ascending=True)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.bar(agg['payment_method_code'], agg['count'])
+ax.set_xlabel('Payment Method Code')
+ax.set_ylabel('Number of Customers')
+ax.set_title('Number of Customers by Payment Method')
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+```
+
+### QUERY 24@x_name@ASC:0
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv('/data/Faculty.csv')
+agg = df.groupby('Rank').size().reset_index(name='count')
+agg = agg.sort_values(by='Rank', ascending=True)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.bar(agg['Rank'], agg['count'])
+ax.set_xlabel('Rank')
+ax.set_ylabel('Number of Faculty')
+ax.set_title('Number of Faculty Members by Rank')
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+```
+
+### QUERY 2402@y_name@ASC:0
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+reviewer = pd.read_csv('/data/Reviewer.csv')
+rating = pd.read_csv('/data/Rating.csv')
+
+merged = pd.merge(reviewer, rating, on='rID')
+agg = merged.groupby('name')['stars'].mean().reset_index()
+agg = agg.sort_values(by='stars', ascending=True)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.bar(agg['name'], agg['stars'])
+ax.set_xlabel('Reviewer Name')
+ax.set_ylabel('Average Stars')
+ax.set_title('Average Stars Awarded by Reviewer')
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+```
+
+### QUERY 2236@y_name@ASC:1
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+manufacturers = pd.read_csv('/data/Manufacturers.csv')
+products = pd.read_csv('/data/Products.csv')
+
+merged = pd.merge(manufacturers, products, left_on='Code', right_on='Manufacturer')
+agg = merged.groupby('Founder')['Revenue'].mean().reset_index()
+agg = agg.sort_values(by='Revenue', ascending=True)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.bar(agg['Founder'], agg['Revenue'])
+ax.set_xlabel('Founder')
+ax.set_ylabel('Average Revenue')
+ax.set_title('Average Revenue by Manufacturer Founder')
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+```
+
+### QUERY 1632@y_name@ASC:2
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+departments = pd.read_csv('/data/departments.csv')
+employees = pd.read_csv('/data/employees.csv')
+
+merged = pd.merge(departments, employees, on='DEPARTMENT_ID')
+agg = merged.groupby('DEPARTMENT_NAME')['EMPLOYEE_ID'].count().reset_index()
+agg = agg.rename(columns={'EMPLOYEE_ID': 'employee_count'})
+agg = agg.sort_values(by='employee_count', ascending=True)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.bar(agg['DEPARTMENT_NAME'], agg['employee_count'])
+ax.set_xlabel('Department Name')
+ax.set_ylabel('Employee Count')
+ax.set_title('Number of Employees by Department')
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+```
+
+### QUERY 1384@y_name@ASC:0
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv('/data/city.csv')
+agg = df.groupby('Status')['Population'].mean().reset_index()
+agg = agg.sort_values(by='Population', ascending=True)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.bar(agg['Status'], agg['Population'])
+ax.set_xlabel('Status')
+ax.set_ylabel('Average Population')
+ax.set_title('Average Population by City Status')
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+```
+
+### QUERY 988@x_name@DESC:0
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+customers = pd.read_csv('/data/Customers.csv')
+accounts = pd.read_csv('/data/Accounts.csv')
+
+merged = pd.merge(customers, accounts, on='customer_id')
+agg = merged.groupby('customer_first_name')['account_id'].count().reset_index()
+agg = agg.rename(columns={'account_id': 'account_count'})
+agg = agg.sort_values(by='customer_first_name', ascending=False)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.bar(agg['customer_first_name'], agg['account_count'])
+ax.set_xlabel('Customer First Name')
+ax.set_ylabel('Number of Accounts')
+ax.set_title('Number of Accounts by Customer First Name')
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+```
+
+### QUERY 1317:1
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+party = pd.read_csv('/data/party.csv')
+election = pd.read_csv('/data/election.csv')
+
+merged = pd.merge(election, party, left_on='Party', right_on='Party_ID')
+dem_delegates = merged[merged['Party_y'] == 'Democratic']
+agg = dem_delegates.groupby('Committee').size().reset_index(name='count')
+
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.bar(agg['Committee'], agg['count'])
+ax.set_xlabel('Committee')
+ax.set_ylabel('Count of Democratic Delegates')
+ax.set_title('Democratic Delegates by Committee')
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+```
+
+### QUERY 406@x_name@ASC:0
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv('/data/people.csv')
+agg = df.groupby('Sex')['Weight'].min().reset_index()
+agg = agg.sort_values(by='Sex', ascending=True)
+
+fig, ax = plt.subplots(figsize=(6, 5))
+ax.bar(agg['Sex'], agg['Weight'])
+ax.set_xlabel('Sex')
+ax.set_ylabel('Minimum Weight')
+ax.set_title('Minimal Weight by Sex')
+plt.tight_layout()
+```

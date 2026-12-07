@@ -1,0 +1,183 @@
+### QUERY 415@x_name@DESC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/cars_data.csv")
+data = df.groupby("Year", as_index=False)["Weight"].mean().sort_values("Year")
+fig, ax = plt.subplots()
+ax.plot(data["Year"], data["Weight"], marker="o")
+ax.set(title="Mean Vehicle Weight by Year", xlabel="Year", ylabel="Mean Weight")
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```
+
+### QUERY 2021:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Settlements.csv", parse_dates=["Date_Claim_Settled"])
+data = (df.groupby("Date_Claim_Settled").size()
+        .sort_index())
+fig, ax = plt.subplots()
+ax.plot(data.index, data.values, marker="o")
+ax.set(title="Claims Settled by Date", xlabel="Date Claim Settled", ylabel="Number of Claims")
+fig.autofmt_xdate()
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```
+
+### QUERY 1448@x_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+races = pd.read_csv("/data/races.csv")
+drivers = pd.read_csv("/data/drivers.csv")
+results = pd.read_csv("/data/results.csv")
+
+lewis_ids = drivers.loc[drivers["forename"].eq("Lewis"), "driverId"]
+race_ids = results.loc[results["driverId"].isin(lewis_ids), "raceId"].drop_duplicates()
+data = races.loc[races["raceId"].isin(race_ids)].groupby("year").size().sort_index()
+
+fig, ax = plt.subplots()
+ax.plot(data.index, data.values, marker="o")
+ax.set(title="Races Featuring a Driver Named Lewis", xlabel="Year", ylabel="Number of Races")
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```
+
+### QUERY 868:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+products = pd.read_csv("/data/Products.csv")
+items = pd.read_csv("/data/Order_Items.csv")
+orders = pd.read_csv("/data/Customer_Orders.csv", parse_dates=["Order_Date"])
+
+items["Order_ID"] = items["Order_ID"].astype(str)
+orders["Order_ID"] = orders["Order_ID"].astype(str)
+items["Product_ID"] = items["Product_ID"].astype(str)
+products["Product_ID"] = products["Product_ID"].astype(str)
+products["Product_Price"] = pd.to_numeric(products["Product_Price"], errors="coerce")
+
+qualifying_ids = products.loc[products["Product_Price"] > 1000, "Product_ID"]
+qualifying_orders = items.loc[items["Product_ID"].isin(qualifying_ids), "Order_ID"].drop_duplicates()
+dates = orders.loc[orders["Order_ID"].isin(qualifying_orders), "Order_Date"]
+data = dates.value_counts().sort_index()
+
+fig, ax = plt.subplots()
+ax.plot(data.index, data.values, marker="o")
+ax.set(title="Orders with Products Priced Above 1,000", xlabel="Order Date", ylabel="Number of Orders")
+fig.autofmt_xdate()
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```
+
+### QUERY 2015:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Payments.csv", parse_dates=["Date_Payment_Made"])
+df["Amount_Payment"] = pd.to_numeric(df["Amount_Payment"], errors="coerce")
+data = df.groupby("Date_Payment_Made")["Amount_Payment"].mean().sort_index()
+
+fig, ax = plt.subplots()
+ax.plot(data.index, data.values, marker="o")
+ax.set(title="Average Payment Amount by Payment Date", xlabel="Payment Date", ylabel="Average Payment Amount")
+fig.autofmt_xdate()
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```
+
+### QUERY 1556:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/employees.csv", parse_dates=["HIRE_DATE"])
+df = df[df["FIRST_NAME"].str.contains(r"[DS]", case=False, na=False)].copy()
+df["SALARY"] = pd.to_numeric(df["SALARY"], errors="coerce")
+df = df.sort_values("HIRE_DATE")
+
+fig, ax = plt.subplots()
+ax.plot(df["HIRE_DATE"], df["SALARY"], marker="o")
+ax.set(title="Salary by Hire Date: First Name Contains D or S", xlabel="Hire Date", ylabel="Salary")
+fig.autofmt_xdate()
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```
+
+### QUERY 1746@x_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/employees.csv", parse_dates=["HIRE_DATE"])
+df["SALARY"] = pd.to_numeric(df["SALARY"], errors="coerce")
+df = df.sort_values("HIRE_DATE")
+
+fig, ax = plt.subplots()
+ax.plot(df["HIRE_DATE"], df["SALARY"], marker="o")
+ax.set(title="Employee Salary by Hire Date", xlabel="Hire Date", ylabel="Salary")
+fig.autofmt_xdate()
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```
+
+### QUERY 1254@x_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+enrolments = pd.read_csv("/data/Student_Course_Enrolment.csv", parse_dates=["date_of_enrolment"])
+tests = pd.read_csv("/data/Student_Tests_Taken.csv")
+passed_ids = tests.loc[tests["test_result"].astype(str).str.strip().str.lower().eq("pass"), "registration_id"].drop_duplicates()
+passed = enrolments.loc[enrolments["registration_id"].isin(passed_ids)]
+data = passed.groupby("date_of_enrolment").size().sort_index()
+
+fig, ax = plt.subplots()
+ax.plot(data.index, data.values, marker="o")
+ax.set(title="Pass-Test Enrolments by Enrolment Date", xlabel="Date of Enrolment", ylabel="Number of Enrolments")
+fig.autofmt_xdate()
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```
+
+### QUERY 1835@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/employees.csv", parse_dates=["HIRE_DATE"])
+df = df[~df["FIRST_NAME"].str.contains("M", case=False, na=False)].copy()
+df["SALARY"] = pd.to_numeric(df["SALARY"], errors="coerce")
+df = df.sort_values("HIRE_DATE")
+
+fig, ax = plt.subplots()
+ax.plot(df["HIRE_DATE"], df["SALARY"], marker="o")
+ax.set(title="Salary by Hire Date (First Name Does Not Contain M)", xlabel="Hire Date", ylabel="Salary")
+fig.autofmt_xdate()
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```
+
+### QUERY 1869@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/employees.csv", parse_dates=["HIRE_DATE"])
+df["SALARY"] = pd.to_numeric(df["SALARY"], errors="coerce")
+df = df.sort_values("HIRE_DATE")
+
+fig, ax = plt.subplots()
+ax.plot(df["HIRE_DATE"], df["SALARY"], marker="o")
+ax.set(title="Employee Salary by Hire Date", xlabel="Hire Date", ylabel="Salary")
+fig.autofmt_xdate()
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```

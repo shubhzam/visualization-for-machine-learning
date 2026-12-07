@@ -1,0 +1,110 @@
+### QUERY 4017:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/buildings.csv')
+df['Height'] = pd.to_numeric(df['Height'], errors='coerce')
+df = df[df['City'].isin(['Mexico City', 'Monterrey']) & (df['Height'] >= 100)]
+counts = df.groupby(['City', 'Status']).size().unstack(fill_value=0)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+counts.plot(kind='bar', stacked=True, ax=ax)
+ax.set_xlabel('City')
+ax.set_ylabel('Number of buildings')
+ax.set_title('Buildings at Least 100 Meters Tall by Status')
+ax.legend(title='Status')
+plt.tight_layout()
+```
+
+### QUERY 201:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/Student_Addresses.csv')
+df['date_address_from'] = pd.to_datetime(df['date_address_from'], errors='coerce')
+df['monthly_rental'] = pd.to_numeric(df['monthly_rental'], errors='coerce')
+df['Year'] = df['date_address_from'].dt.year
+grouped = df.groupby(['Year', 'other_details'])['monthly_rental'].sum().unstack(fill_value=0)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+grouped.plot(kind='bar', stacked=True, ax=ax)
+ax.set_xlabel('Year of address start')
+ax.set_ylabel('Sum of monthly rental')
+ax.set_title('Monthly Rental by Year and Address Details')
+ax.legend(title='Other details')
+plt.tight_layout()
+```
+
+### QUERY 4019:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+products = pd.read_csv('/data/Products.csv')
+orders = pd.read_csv('/data/Actual_Orders.csv')
+order_products = pd.read_csv('/data/Actual_Order_Products.csv')
+
+df = order_products.merge(orders, on='actual_order_id').merge(products, on='product_id')
+counts = df.groupby(['product_name', 'order_status_code']).size().unstack(fill_value=0)
+
+fig, ax = plt.subplots(figsize=(9, 5))
+counts.plot(kind='bar', stacked=True, ax=ax)
+ax.set_xlabel('Product')
+ax.set_ylabel('Number of deliveries')
+ax.set_title('Deliveries by Product and Order Status')
+ax.legend(title='Order status')
+plt.tight_layout()
+```
+
+### QUERY 11@y_name@ASC:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/Faculty.csv')
+counts = df.groupby(['Rank', 'Sex']).size().unstack(fill_value=0)
+for sex in ['M', 'F']:
+    if sex not in counts.columns:
+        counts[sex] = 0
+counts = counts[['M', 'F']]
+counts = counts.loc[counts.sum(axis=1).sort_values(ascending=True).index]
+
+fig, ax = plt.subplots(figsize=(8, 5))
+counts.plot(kind='bar', ax=ax)
+ax.set_xlabel('Rank')
+ax.set_ylabel('Number of faculty')
+ax.set_title('Faculty by Rank and Sex')
+ax.legend(['Male', 'Female'], title='Sex')
+plt.tight_layout()
+```
+
+### QUERY 2600@y_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+catalogs = pd.read_csv('/data/Catalogs.csv')
+structure = pd.read_csv('/data/Catalog_Structure.csv')
+structure['catalog_level_number'] = pd.to_numeric(
+    structure['catalog_level_number'], errors='coerce'
+)
+eligible_ids = structure.loc[
+    structure['catalog_level_number'] > 5, 'catalog_id'
+].drop_duplicates()
+
+df = catalogs[catalogs['catalog_id'].isin(eligible_ids)].copy()
+df['date_of_publication'] = pd.to_datetime(df['date_of_publication'], errors='coerce')
+df['Publication year'] = df['date_of_publication'].dt.year
+counts = df.groupby(['catalog_name', 'Publication year']).size().unstack(fill_value=0)
+counts = counts.loc[counts.sum(axis=1).sort_values(ascending=True).index]
+
+fig, ax = plt.subplots(figsize=(9, 5))
+counts.plot(kind='bar', stacked=True, ax=ax)
+ax.set_xlabel('Catalog name')
+ax.set_ylabel('Number of catalogs')
+ax.set_title('Catalogs by Name and Publication Year (Level > 5)')
+ax.legend(title='Publication year')
+plt.tight_layout()
+```

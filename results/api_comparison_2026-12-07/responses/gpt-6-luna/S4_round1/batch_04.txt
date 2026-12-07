@@ -1,0 +1,61 @@
+### QUERY 415@x_name@DESC:1
+KEEP
+
+### QUERY 2021:0
+KEEP
+
+### QUERY 1448@x_name@ASC:1
+KEEP
+
+### QUERY 868:3
+KEEP
+
+### QUERY 2015:1
+KEEP
+
+### QUERY 1556:2
+KEEP
+
+### QUERY 1746@x_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# No job-history table is supplied, so prior-job status cannot be determined.
+df = pd.read_csv("/data/employees.csv", parse_dates=["HIRE_DATE"])
+df["SALARY"] = pd.to_numeric(df["SALARY"], errors="coerce")
+df = df.sort_values("HIRE_DATE")
+
+fig, ax = plt.subplots()
+ax.plot(df["HIRE_DATE"], df["SALARY"], marker="o")
+ax.set(title="Employee Salary by Hire Date", xlabel="Hire Date", ylabel="Salary")
+fig.autofmt_xdate()
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```
+
+### QUERY 1254@x_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+enrolments = pd.read_csv("/data/Student_Course_Enrolment.csv", parse_dates=["date_of_enrolment"])
+tests = pd.read_csv("/data/Student_Tests_Taken.csv")
+tests = tests[tests["test_result"].astype(str).str.strip().str.lower().eq("pass")]
+
+passed = enrolments.merge(tests[["registration_id"]], on="registration_id", how="inner")
+data = passed.groupby("date_of_enrolment").size().sort_index()
+
+fig, ax = plt.subplots()
+ax.plot(data.index, data.values, marker="o")
+ax.set(title="Pass-Test Enrolments by Enrolment Date", xlabel="Date of Enrolment", ylabel="Number of Pass Tests")
+fig.autofmt_xdate()
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```
+
+### QUERY 1835@x_name@ASC:0
+KEEP
+
+### QUERY 1869@x_name@ASC:0
+KEEP

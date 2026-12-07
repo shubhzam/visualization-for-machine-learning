@@ -1,0 +1,5 @@
+### QUERY 2600@y_name@ASC:0
+
+The question asks for names and publication dates of catalogs with catalog level number > 5, binned by year, counted, grouped by catalog name, ordered low to high by count, shown as a stacked bar chart. The code filters correctly (level > 5 via the structure table, merged on catalog_id), bins by year, groups by name and year, sorts by total count ascending, and produces a stacked horizontal bar chart. The execution succeeded and the chart matches the request. Ordering: `sort_values(ascending=True)` gives low to high, and with barh the lowest appears at the bottom, which is consistent with the requested order.
+
+KEEP

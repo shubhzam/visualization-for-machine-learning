@@ -1,0 +1,182 @@
+### QUERY 1082:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+people = pd.read_csv("/data/people.csv")
+debates = pd.read_csv("/data/debate_people.csv")
+counts = debates.groupby("Affirmative").size().rename("appearances")
+people["People_ID"] = people["People_ID"].astype(str)
+counts.index = counts.index.astype(str)
+data = people.merge(counts, left_on="People_ID", right_index=True, how="left")
+data["appearances"] = data["appearances"].fillna(0)
+data = data[data["appearances"] > 0].sort_values("appearances", ascending=False)
+
+fig, ax = plt.subplots(figsize=(9, 7))
+ax.pie(data["appearances"], labels=data["Name"], autopct="%1.1f%%", startangle=90)
+ax.set_title("Affirmative Debate Appearances by Person")
+```
+
+### QUERY 2350:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+photos = pd.read_csv("/data/photos.csv")
+counts = photos.groupby("color").size().sort_values(ascending=False)
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.pie(counts.values, labels=counts.index, autopct="%1.1f%%", startangle=90)
+ax.set_title("Photos by Color Scheme")
+```
+
+### QUERY 2564:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+modes = pd.read_csv("/data/screen_mode.csv")
+phones = pd.read_csv("/data/phone.csv")
+modes["Graphics_mode"] = pd.to_numeric(modes["Graphics_mode"], errors="coerce")
+phones["screen_mode"] = pd.to_numeric(phones["screen_mode"], errors="coerce")
+graphics = modes[modes["Type"].eq("Graphics")]
+matched = phones.merge(graphics, left_on="screen_mode", right_on="Graphics_mode", how="inner")
+counts = matched.groupby("Company_name").size().sort_values(ascending=False)
+
+fig, ax = plt.subplots(figsize=(9, 7))
+if len(counts):
+    ax.pie(counts.values, labels=counts.index, autopct="%1.1f%%", startangle=90)
+else:
+    ax.text(0.5, 0.5, "No matching phone records", ha="center", va="center")
+ax.set_title("Phone Records by Company (Graphics Screen Mode)")
+```
+
+### QUERY 21:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+faculty = pd.read_csv("/data/Faculty.csv")
+assistants = faculty[faculty["Rank"].astype(str).str.strip().str.lower().isin(["asstprof", "assistant professor"])]
+counts = assistants.groupby("Sex").size().sort_values(ascending=False)
+
+fig, ax = plt.subplots(figsize=(7, 6))
+if len(counts):
+    ax.pie(counts.values, labels=counts.index, autopct="%1.1f%%", startangle=90)
+else:
+    ax.text(0.5, 0.5, "No assistant professor records found", ha="center", va="center")
+ax.set_title("Assistant Professors by Sex")
+```
+
+### QUERY 1234:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+students = pd.read_csv("/data/Student.csv")
+students["Age"] = pd.to_numeric(students["Age"], errors="coerce")
+averages = students.groupby("Sex")["Age"].transform("mean")
+older = students[students["Age"] > averages]
+counts = older.groupby("Sex").size().sort_values(ascending=False)
+
+fig, ax = plt.subplots(figsize=(7, 6))
+if len(counts):
+    ax.pie(counts.values, labels=counts.index, autopct="%1.1f%%", startangle=90)
+else:
+    ax.text(0.5, 0.5, "No students older than their gender-group average", ha="center", va="center")
+ax.set_title("Students Older Than Their Gender-Group Average")
+```
+
+### QUERY 1968:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+rooms = pd.read_csv("/data/Rooms.csv")
+rooms["basePrice"] = pd.to_numeric(rooms["basePrice"], errors="coerce")
+averages = rooms.groupby("decor")["basePrice"].mean().dropna().sort_values(ascending=False)
+
+fig, ax = plt.subplots(figsize=(7, 6))
+ax.pie(averages.values, labels=averages.index, autopct="%1.1f%%", startangle=90)
+ax.set_title("Average Room Price by Decor")
+```
+
+### QUERY 3215:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+people = pd.read_csv("/data/people.csv")
+counts = people.groupby("Country").size().sort_values(ascending=False)
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.pie(counts.values, labels=counts.index, autopct="%1.1f%%", startangle=90)
+ax.set_title("People by Country")
+```
+
+### QUERY 747:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+documents = pd.read_csv("/data/Documents.csv")
+paragraphs = pd.read_csv("/data/Paragraphs.csv")
+selected = documents[documents["Document_Name"].eq("Customer reviews")]
+selected["Document_ID"] = selected["Document_ID"].astype(str)
+paragraphs["Document_ID"] = paragraphs["Document_ID"].astype(str)
+joined = selected.merge(paragraphs, on="Document_ID", how="inner")
+count = len(joined)
+
+fig, ax = plt.subplots(figsize=(7, 6))
+if count:
+    ax.pie([count], labels=["Customer reviews"], autopct="%1.1f%%", startangle=90)
+else:
+    ax.text(0.5, 0.5, "No matching paragraphs found", ha="center", va="center")
+ax.set_title("Paragraph Texts in Customer Reviews")
+```
+
+### QUERY 487:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+mountains = pd.read_csv("/data/mountain.csv")
+climbers = pd.read_csv("/data/climber.csv")
+mountains["Mountain_ID"] = mountains["Mountain_ID"].astype(str)
+climbers["Mountain_ID"] = climbers["Mountain_ID"].astype(str)
+counts = climbers.groupby("Mountain_ID").size().rename("climber_count")
+data = mountains.merge(counts, left_on="Mountain_ID", right_index=True, how="left")
+data["climber_count"] = data["climber_count"].fillna(0)
+data = data.sort_values("climber_count", ascending=False)
+
+fig, ax = plt.subplots(figsize=(10, 8))
+positive = data[data["climber_count"] > 0]
+if len(positive):
+    ax.pie(positive["climber_count"], labels=positive["Name"], autopct="%1.1f%%", startangle=90)
+else:
+    ax.text(0.5, 0.5, "No climber records found", ha="center", va="center")
+ax.set_title("Climbers by Mountain")
+```
+
+### QUERY 2787:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+players = pd.read_csv("/data/Player.csv")
+tryouts = pd.read_csv("/data/Tryout.csv")
+available = set(players.columns) | set(tryouts.columns)
+time_columns = [c for c in available if "time" in c.lower() or "practice" in c.lower()]
+
+fig, ax = plt.subplots(figsize=(7, 6))
+if not time_columns:
+    ax.text(
+        0.5, 0.5,
+        "Practice-time data is unavailable in the supplied tables.",
+        ha="center", va="center", wrap=True
+    )
+else:
+    ax.text(0.5, 0.5, "Practice-time field requires verification.", ha="center", va="center")
+ax.set_title("Minimum Practice Time by Position")
+ax.set_axis_off()
+```

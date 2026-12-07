@@ -1,0 +1,95 @@
+### QUERY 540:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/STUDENT.csv')
+df['STU_GPA'] = pd.to_numeric(df['STU_GPA'], errors='coerce')
+grouped = df.groupby('DEPT_CODE')['STU_GPA'].agg(['max', 'min']).dropna()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for dept, row in grouped.iterrows():
+    ax.scatter(row['max'], row['min'], label=str(dept))
+ax.set_xlabel('Maximum student GPA')
+ax.set_ylabel('Minimum student GPA')
+ax.set_title('Maximum vs. minimum GPA by department')
+ax.legend(title='DEPT_CODE', bbox_to_anchor=(1.02, 1), loc='upper left')
+fig.tight_layout()
+```
+
+### QUERY 2745:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/captain.csv')
+df['age'] = pd.to_numeric(df['age'], errors='coerce')
+grouped = df.groupby('Class')['age'].agg(['mean', 'min']).dropna()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for ship_class, row in grouped.iterrows():
+    ax.scatter(row['mean'], row['min'], label=str(ship_class))
+ax.set_xlabel('Average captain age')
+ax.set_ylabel('Minimum captain age')
+ax.set_title('Average vs. minimum captain age by class')
+ax.legend(title='Class', bbox_to_anchor=(1.02, 1), loc='upper left')
+fig.tight_layout()
+```
+
+### QUERY 387:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/people.csv')
+df['Height'] = pd.to_numeric(df['Height'], errors='coerce')
+df['Weight'] = pd.to_numeric(df['Weight'], errors='coerce')
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for sex, group in df.groupby('Sex'):
+    ax.scatter(group['Height'], group['Weight'], label=str(sex))
+ax.set_xlabel('Height')
+ax.set_ylabel('Weight')
+ax.set_title('Height vs. weight by sex')
+ax.legend(title='Sex')
+fig.tight_layout()
+```
+
+### QUERY 1241:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/Student.csv')
+df['Age'] = pd.to_numeric(df['Age'], errors='coerce')
+grouped = df.groupby('Sex')['Age'].agg(['max', 'mean']).dropna()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for sex, row in grouped.iterrows():
+    ax.scatter(row['max'], row['mean'], label=str(sex))
+ax.set_xlabel('Oldest age')
+ax.set_ylabel('Average age')
+ax.set_title('Oldest vs. average age by sex')
+ax.legend(title='Sex')
+fig.tight_layout()
+```
+
+### QUERY 2634:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/Institution.csv')
+df['Enrollment'] = pd.to_numeric(df['Enrollment'], errors='coerce')
+grouped = df.groupby('Type').agg(count=('Institution_id', 'count'),
+                                 enrollment_sum=('Enrollment', 'sum')).dropna()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for inst_type, row in grouped.iterrows():
+    ax.scatter(row['count'], row['enrollment_sum'], label=str(inst_type))
+ax.set_xlabel('Institution count')
+ax.set_ylabel('Total enrollment')
+ax.set_title('Institution count vs. total enrollment by type')
+ax.legend(title='Type')
+fig.tight_layout()
+```

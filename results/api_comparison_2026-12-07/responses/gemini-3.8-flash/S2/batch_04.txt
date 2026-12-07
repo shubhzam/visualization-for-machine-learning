@@ -1,0 +1,116 @@
+### QUERY 4008:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/cars_data.csv').to_sql('cars_data', con, index=False)
+query = """
+SELECT Year, Cylinders, AVG(Horsepower) AS avg_hp
+FROM cars_data
+WHERE Cylinders IN (4, 6) AND Year BETWEEN 1975 AND 1979
+GROUP BY Year, Cylinders
+ORDER BY Year ASC
+"""
+df = pd.read_sql_query(query, con)
+
+plt.figure(figsize=(8, 5))
+for cyl, group in df.groupby('Cylinders'):
+    plt.plot(group['Year'], group['avg_hp'], label=f'{cyl} Cylinders', marker='o')
+
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 2005:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Payments.csv').to_sql('Payments', con, index=False)
+df = pd.read_sql_query('SELECT Payment_Method_Code, Date_Payment_Made, Amount_Payment FROM Payments ORDER BY Date_Payment_Made ASC', con)
+
+plt.figure(figsize=(8, 5))
+for method, group in df.groupby('Payment_Method_Code'):
+    plt.plot(group['Date_Payment_Made'], group['Amount_Payment'], label=method)
+
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 942@x_name@DESC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Accounts.csv').to_sql('Accounts', con, index=False)
+query = """
+SELECT strftime('%Y', date_account_opened) AS year, other_account_details, COUNT(*) AS count
+FROM Accounts
+GROUP BY year, other_account_details
+ORDER BY year ASC
+"""
+df = pd.read_sql_query(query, con)
+
+plt.figure(figsize=(8, 5))
+for details, group in df.groupby('other_account_details'):
+    plt.plot(group['year'], group['count'], label=str(details), marker='o')
+
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 4033:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/cars_data.csv').to_sql('cars_data', con, index=False)
+query = """
+SELECT Year, Cylinders, MAX(Accelerate) AS max_acc
+FROM cars_data
+WHERE Cylinders IN (4, 6, 8) AND Year BETWEEN 1973 AND 1979
+GROUP BY Year, Cylinders
+ORDER BY Year ASC
+"""
+df = pd.read_sql_query(query, con)
+
+plt.figure(figsize=(8, 5))
+for cyl, group in df.groupby('Cylinders'):
+    plt.plot(group['Year'], group['max_acc'], label=f'{cyl} Cylinders', marker='o')
+
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 4027:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/chip_model.csv').to_sql('chip_model', con, index=False)
+query = """
+SELECT Launch_year, Slots, COUNT(*) AS count
+FROM chip_model
+WHERE Launch_year IS NOT NULL AND Slots IS NOT NULL
+GROUP BY Launch_year, Slots
+ORDER BY Launch_year ASC
+"""
+df = pd.read_sql_query(query, con)
+
+plt.figure(figsize=(8, 5))
+for slot, group in df.groupby('Slots'):
+    plt.plot(group['Launch_year'], group['count'], label=str(slot), marker='o')
+
+plt.legend()
+plt.tight_layout()
+```

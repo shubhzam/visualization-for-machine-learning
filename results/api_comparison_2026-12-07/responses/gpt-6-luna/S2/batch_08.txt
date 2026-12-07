@@ -1,0 +1,116 @@
+### QUERY 1556:2
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+df = pd.read_sql_query("""
+    SELECT HIRE_DATE, SALARY
+    FROM employees
+    WHERE UPPER(FIRST_NAME) LIKE '%D%' OR UPPER(FIRST_NAME) LIKE '%S%'
+    ORDER BY HIRE_DATE ASC
+""", con)
+
+plt.figure(figsize=(8, 5))
+plt.plot(df['HIRE_DATE'], df['SALARY'])
+plt.xlabel('Hire date')
+plt.ylabel('Salary')
+plt.xticks(rotation=45)
+plt.tight_layout()
+```
+
+### QUERY 1746@x_name@ASC:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+df = pd.read_sql_query("""
+    SELECT HIRE_DATE, SALARY
+    FROM employees
+    ORDER BY HIRE_DATE ASC
+""", con)
+
+plt.figure(figsize=(8, 5))
+plt.plot(df['HIRE_DATE'], df['SALARY'])
+plt.xlabel('Hire date')
+plt.ylabel('Salary')
+plt.xticks(rotation=45)
+plt.tight_layout()
+```
+
+### QUERY 1254@x_name@ASC:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student_Course_Enrolment.csv').to_sql('Student_Course_Enrolment', con, index=False)
+pd.read_csv('/data/Student_Tests_Taken.csv').to_sql('Student_Tests_Taken', con, index=False)
+df = pd.read_sql_query("""
+    SELECT E.date_of_enrolment, COUNT(*) AS test_count
+    FROM Student_Course_Enrolment AS E
+    JOIN Student_Tests_Taken AS T
+      ON E.registration_id = T.registration_id
+    WHERE T.test_result = 'Pass'
+    GROUP BY E.date_of_enrolment
+    ORDER BY E.date_of_enrolment ASC
+""", con)
+
+plt.figure(figsize=(8, 5))
+plt.plot(df['date_of_enrolment'], df['test_count'])
+plt.xlabel('Date of enrolment')
+plt.ylabel('Number of tests')
+plt.xticks(rotation=45)
+plt.tight_layout()
+```
+
+### QUERY 1835@x_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+df = pd.read_sql_query("""
+    SELECT HIRE_DATE, SALARY
+    FROM employees
+    WHERE UPPER(FIRST_NAME) NOT LIKE '%M%'
+    ORDER BY HIRE_DATE ASC
+""", con)
+
+plt.figure(figsize=(8, 5))
+plt.plot(df['HIRE_DATE'], df['SALARY'])
+plt.xlabel('Hire date')
+plt.ylabel('Salary')
+plt.xticks(rotation=45)
+plt.tight_layout()
+```
+
+### QUERY 1869@x_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+df = pd.read_sql_query("""
+    SELECT HIRE_DATE, SALARY
+    FROM employees
+    ORDER BY HIRE_DATE ASC
+""", con)
+
+plt.figure(figsize=(8, 5))
+plt.plot(df['HIRE_DATE'], df['SALARY'])
+plt.xlabel('Hire date')
+plt.ylabel('Salary')
+plt.xticks(rotation=45)
+plt.tight_layout()
+```

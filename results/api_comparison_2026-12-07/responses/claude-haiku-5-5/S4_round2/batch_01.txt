@@ -1,0 +1,148 @@
+### QUERY 1556:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/employees.csv")
+df["HIRE_DATE"] = pd.to_datetime(df["HIRE_DATE"], errors="coerce")
+df["SALARY"] = pd.to_numeric(df["SALARY"], errors="coerce")
+mask = df["FIRST_NAME"].fillna("").str.contains("[DSds]", case=True, regex=True)
+sub = df[mask].sort_values("HIRE_DATE")
+
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.plot(sub["HIRE_DATE"], sub["SALARY"], marker="o")
+ax.set_title("Salary Over Hire Date (First Name contains D or S)")
+ax.set_xlabel("Hire Date")
+ax.set_ylabel("Salary")
+ax.grid(True, linestyle="--", alpha=0.5)
+fig.autofmt_xdate()
+```
+
+### QUERY 1835@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/employees.csv")
+df["HIRE_DATE"] = pd.to_datetime(df["HIRE_DATE"], errors="coerce")
+df["SALARY"] = pd.to_numeric(df["SALARY"], errors="coerce")
+sub = df[~df["FIRST_NAME"].fillna("").str.contains("M", case=False, regex=False)].sort_values("HIRE_DATE", ascending=True)
+
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.plot(sub["HIRE_DATE"], sub["SALARY"], marker="o")
+ax.set_title("Salary by Hire Date (First Name without M)")
+ax.set_xlabel("Hire Date")
+ax.set_ylabel("Salary")
+ax.grid(True, linestyle="--", alpha=0.5)
+fig.autofmt_xdate()
+```
+
+### QUERY 2708:1
+KEEP
+
+### QUERY 1690:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+emp = pd.read_csv("/data/employees.csv")
+dept = pd.read_csv("/data/departments.csv")
+
+merged = emp.merge(dept[["DEPARTMENT_ID", "MANAGER_ID"]].rename(columns={"MANAGER_ID": "DEPT_MANAGER_ID"}),
+                   on="DEPARTMENT_ID", how="left")
+mask = ~merged["DEPT_MANAGER_ID"].between(100, 200)
+subset = merged[mask].copy()
+subset["SALARY"] = pd.to_numeric(subset["SALARY"], errors="coerce")
+subset["COMMISSION_PCT"] = pd.to_numeric(subset["COMMISSION_PCT"], errors="coerce")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.scatter(subset["SALARY"], subset["COMMISSION_PCT"], alpha=0.7)
+ax.set_xlabel("Salary")
+ax.set_ylabel("Commission Pct")
+ax.set_title("Salary vs Commission Pct (Employees Not in Dept. Managed by IDs 100-200)")
+ax.grid(True, linestyle="--", alpha=0.5)
+```
+
+### QUERY 1574:3
+KEEP
+
+### QUERY 1611:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/employees.csv")
+df["SALARY"] = pd.to_numeric(df["SALARY"], errors="coerce")
+df["COMMISSION_PCT"] = pd.to_numeric(df["COMMISSION_PCT"], errors="coerce")
+mask = (df["SALARY"].between(8000, 12000)) & (
+    df["COMMISSION_PCT"].notna() | (df["DEPARTMENT_ID"] != 40)
+)
+subset = df[mask]
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.scatter(subset["SALARY"], subset["COMMISSION_PCT"], alpha=0.7)
+ax.set_xlabel("Salary")
+ax.set_ylabel("Commission Pct")
+ax.set_title("Salary vs Commission Pct (Filtered Employees)")
+ax.grid(True, linestyle="--", alpha=0.5)
+```
+
+### QUERY 62:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Student.csv")
+df["Age"] = pd.to_numeric(df["Age"], errors="coerce")
+counts = df.groupby("Age").size().reset_index(name="num_students")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.scatter(counts["Age"], counts["num_students"], s=100, alpha=0.7)
+ax.set_xlabel("Age")
+ax.set_ylabel("Number of Students")
+ax.set_title("Number of Students per Age")
+ax.grid(True, linestyle="--", alpha=0.5)
+```
+
+### QUERY 1741:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+emp = pd.read_csv("/data/employees.csv")
+emp["SALARY"] = pd.to_numeric(emp["SALARY"], errors="coerce")
+emp["COMMISSION_PCT"] = pd.to_numeric(emp["COMMISSION_PCT"], errors="coerce")
+
+# job_history.csv was not supplied, so the "no past job" filter cannot be applied.
+# Plot all employees and state this in the title.
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.scatter(emp["SALARY"], emp["COMMISSION_PCT"], alpha=0.7)
+ax.set_xlabel("Salary")
+ax.set_ylabel("Commission Pct")
+ax.set_title("Salary vs Commission Pct (All Employees; job history filter unavailable)")
+ax.grid(True, linestyle="--", alpha=0.5)
+```
+
+### QUERY 201:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Student_Addresses.csv")
+df["date_address_from"] = pd.to_datetime(df["date_address_from"], errors="coerce")
+df["monthly_rental"] = pd.to_numeric(df["monthly_rental"], errors="coerce")
+df = df.dropna(subset=["date_address_from", "monthly_rental"])
+df["year"] = df["date_address_from"].dt.year.astype(str)
+agg = df.groupby(["year", "other_details"])["monthly_rental"].sum().unstack(fill_value=0)
+
+fig, ax = plt.subplots(figsize=(10, 6))
+agg.plot(kind="bar", ax=ax)
+ax.set_xlabel("Date Address From (Year)")
+ax.set_ylabel("Sum of Monthly Rental")
+ax.set_title("Sum of Monthly Rental by Year of Address Start Date and Other Details")
+ax.legend(title="Other Details")
+plt.tight_layout()
+```
+
+### QUERY 11@y_name@ASC:2
+KEEP

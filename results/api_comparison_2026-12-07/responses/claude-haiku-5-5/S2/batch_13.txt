@@ -1,0 +1,30 @@
+### QUERY 558@x_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/CLASS.csv').to_sql('CLASS', con, index=False)
+pd.read_csv('/data/COURSE.csv').to_sql('COURSE', con, index=False)
+pd.read_csv('/data/EMPLOYEE.csv').to_sql('EMPLOYEE', con, index=False)
+pd.read_csv('/data/PROFESSOR.csv').to_sql('PROFESSOR', con, index=False)
+df = pd.read_sql_query(
+    "SELECT E.EMP_FNAME AS instructor_first_name, C.CRS_DESCRIPTION AS course_description, COUNT(*) AS num_courses "
+    "FROM CLASS AS CL "
+    "JOIN COURSE AS C ON CL.CRS_CODE = C.CRS_CODE "
+    "JOIN PROFESSOR AS P ON CL.PROF_NUM = P.EMP_NUM "
+    "JOIN EMPLOYEE AS E ON P.EMP_NUM = E.EMP_NUM "
+    "GROUP BY E.EMP_FNAME, C.CRS_DESCRIPTION "
+    "ORDER BY E.EMP_FNAME ASC",
+    con)
+pivot = df.pivot_table(index='instructor_first_name', columns='course_description',
+                       values='num_courses', aggfunc='sum', fill_value=0)
+pivot = pivot.sort_index(ascending=True)
+fig, ax = plt.subplots(figsize=(8, 5))
+pivot.plot(kind='bar', stacked=True, ax=ax)
+ax.set_xlabel('Instructor first name')
+ax.set_ylabel('Number of courses')
+ax.legend(title='Course description', fontsize='small')
+plt.tight_layout()
+```

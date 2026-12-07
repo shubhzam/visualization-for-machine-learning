@@ -1,0 +1,165 @@
+### QUERY 1082:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+people = pd.read_csv("/data/people.csv")
+debate_people = pd.read_csv("/data/debate_people.csv")
+
+merged = debate_people.merge(people, left_on="Affirmative", right_on="People_ID", how="inner")
+counts = merged["Name"].value_counts().sort_values(ascending=False)
+
+fig, ax = plt.subplots(figsize=(8, 8))
+ax.pie(counts.values, labels=counts.index, autopct="%1.1f%%", startangle=90)
+ax.set_title("Affirmative-side debate appearances by person")
+ax.axis("equal")
+```
+
+### QUERY 2350:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+photos = pd.read_csv("/data/photos.csv")
+
+counts = photos["color"].dropna().value_counts().sort_values(ascending=False)
+
+fig, ax = plt.subplots(figsize=(8, 8))
+ax.pie(counts.values, labels=counts.index, autopct="%1.1f%%", startangle=90)
+ax.set_title("Photos by color scheme")
+ax.axis("equal")
+```
+
+### QUERY 2564:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+screen_mode = pd.read_csv("/data/screen_mode.csv")
+phone = pd.read_csv("/data/phone.csv")
+
+merged = phone.merge(screen_mode, left_on="screen_mode", right_on="Graphics_mode", how="inner")
+graphics = merged[merged["Type"] == "Graphics"]
+counts = graphics.groupby("Company_name")["chip_model"].count().sort_values(ascending=False)
+
+fig, ax = plt.subplots(figsize=(8, 8))
+ax.pie(counts.values, labels=counts.index, autopct="%1.1f%%", startangle=90)
+ax.set_title("Chip count by company (Graphics screen mode)")
+ax.axis("equal")
+```
+
+### QUERY 21:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+faculty = pd.read_csv("/data/Faculty.csv")
+
+assoc = faculty[faculty["Rank"] == "AssocProf"]
+counts = assoc["Sex"].value_counts().sort_index()
+
+fig, ax = plt.subplots(figsize=(8, 8))
+ax.pie(counts.values, labels=counts.index, autopct="%1.1f%%", startangle=90)
+ax.set_title("Associate professors by sex")
+ax.axis("equal")
+```
+
+### QUERY 1234:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+student = pd.read_csv("/data/Student.csv")
+
+student["gender_avg_age"] = student.groupby("Sex")["Age"].transform("mean")
+older = student[student["Age"] > student["gender_avg_age"]]
+counts = older["Sex"].value_counts().sort_index()
+
+fig, ax = plt.subplots(figsize=(8, 8))
+ax.pie(counts.values, labels=counts.index, autopct="%1.1f%%", startangle=90)
+ax.set_title("Students older than their gender's average age")
+ax.axis("equal")
+```
+
+### QUERY 1968:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+rooms = pd.read_csv("/data/Rooms.csv")
+
+avg_price = rooms.groupby("decor")["basePrice"].mean().sort_values(ascending=False)
+
+fig, ax = plt.subplots(figsize=(8, 8))
+ax.pie(avg_price.values, labels=avg_price.index, autopct="%1.1f%%", startangle=90)
+ax.set_title("Average room price by decor")
+ax.axis("equal")
+```
+
+### QUERY 3215:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+people = pd.read_csv("/data/people.csv")
+
+counts = people["Country"].value_counts().sort_values(ascending=False)
+
+fig, ax = plt.subplots(figsize=(8, 8))
+ax.pie(counts.values, labels=counts.index, autopct="%1.1f%%", startangle=90)
+ax.set_title("People by country")
+ax.axis("equal")
+```
+
+### QUERY 747:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+documents = pd.read_csv("/data/Documents.csv")
+paragraphs = pd.read_csv("/data/Paragraphs.csv")
+
+doc_ids = documents.loc[documents["Document_Name"] == "Customer reviews", "Document_ID"]
+count = paragraphs[paragraphs["Document_ID"].isin(doc_ids)]["Paragraph_ID"].count()
+
+fig, ax = plt.subplots(figsize=(8, 8))
+ax.pie([count, 0] if count == 0 else [count], labels=["Customer reviews"] if count else ["No paragraphs"], autopct=lambda p: f"{count}", startangle=90)
+ax.set_title("Paragraph count for document 'Customer reviews'")
+ax.axis("equal")
+```
+
+### QUERY 487:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+mountain = pd.read_csv("/data/mountain.csv")
+climber = pd.read_csv("/data/climber.csv")
+
+merged = climber.merge(mountain, on="Mountain_ID", how="inner", suffixes=("_climber", "_mountain"))
+counts = merged["Name_mountain"].value_counts().sort_values(ascending=False)
+
+fig, ax = plt.subplots(figsize=(8, 8))
+ax.pie(counts.values, labels=counts.index, autopct="%1.1f%%", startangle=90)
+ax.set_title("Number of climbers per mountain")
+ax.axis("equal")
+```
+
+### QUERY 2787:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+player = pd.read_csv("/data/Player.csv")
+tryout = pd.read_csv("/data/Tryout.csv")
+
+merged = tryout.merge(player, on="pID", how="inner")
+# The schema has no practice-time column, so no minimum practice time can be computed.
+# Placeholder: count of tryouts per position, shown until the correct field is available.
+counts = merged["pPos"].value_counts().sort_values(ascending=False)
+
+fig, ax = plt.subplots(figsize=(8, 8))
+ax.pie(counts.values, labels=counts.index, autopct="%1.1f%%", startangle=90)
+ax.set_title("Tryouts per position (practice time field unavailable)")
+ax.axis("equal")
+```

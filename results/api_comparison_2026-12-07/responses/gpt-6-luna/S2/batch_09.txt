@@ -1,0 +1,86 @@
+### QUERY 1082:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv("/data/people.csv").to_sql("people", con, index=False)
+pd.read_csv("/data/debate_people.csv").to_sql("debate_people", con, index=False)
+
+df = pd.read_sql_query("""
+    SELECT p.Name, COUNT(*) AS affirmative_count
+    FROM debate_people d
+    JOIN people p ON d.Affirmative = p.People_ID
+    GROUP BY p.People_ID, p.Name
+""", con)
+
+plt.figure(figsize=(8, 5))
+plt.pie(df["affirmative_count"], labels=df["Name"].astype(str))
+plt.tight_layout()
+```
+
+### QUERY 2350:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/photos.csv")
+counts = df.groupby("color").size()
+
+plt.figure(figsize=(8, 5))
+plt.pie(counts.values, labels=counts.index.astype(str))
+plt.tight_layout()
+```
+
+### QUERY 2564:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv("/data/screen_mode.csv").to_sql("screen_mode", con, index=False)
+pd.read_csv("/data/phone.csv").to_sql("phone", con, index=False)
+
+df = pd.read_sql_query("""
+    SELECT p.Company_name, COUNT(*) AS chip_count
+    FROM phone p
+    JOIN screen_mode s ON CAST(p.screen_mode AS REAL) = CAST(s.Graphics_mode AS REAL)
+    WHERE s.Type = 'Graphics'
+    GROUP BY p.Company_name
+""", con)
+
+plt.figure(figsize=(8, 5))
+plt.pie(df["chip_count"], labels=df["Company_name"].astype(str))
+plt.tight_layout()
+```
+
+### QUERY 21:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Faculty.csv")
+assistant_professors = df[df["Rank"] == "AssistantProf"]
+counts = assistant_professors.groupby("Sex").size()
+
+plt.figure(figsize=(8, 5))
+plt.pie(counts.values, labels=counts.index.astype(str))
+plt.tight_layout()
+```
+
+### QUERY 1234:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Student.csv")
+df["Age"] = pd.to_numeric(df["Age"], errors="coerce")
+gender_avg = df.groupby("Sex")["Age"].transform("mean")
+counts = df[df["Age"] > gender_avg].groupby("Sex").size()
+
+plt.figure(figsize=(8, 5))
+plt.pie(counts.values, labels=counts.index.astype(str))
+plt.tight_layout()
+```

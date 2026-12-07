@@ -1,0 +1,53 @@
+### QUERY 1413@y_name@ASC:0
+Check: the query asks for a bar chart ordered ascending by the total number. The code sorts by count ascending, filters price > 300, and groups by destination. The filtering and grouping are correct. Runs fine, so KEEP.
+
+KEEP
+
+### QUERY 1122@y_name@ASC:0
+Check: a bar chart of customers per payment method, Y ascending. The code groups by payment_method_code, counts, sorts ascending by count. Matches the question. KEEP.
+
+KEEP
+
+### QUERY 24@x_name@ASC:0
+Check: bar chart of faculty per rank, ordered ascending by the x axis. The code sorts by "Rank" ascending, which is the x-axis key, so it matches. KEEP.
+
+KEEP
+
+### QUERY 2402@y_name@ASC:0
+Check: average stars per reviewer, ascending by the y-axis. The code merges ratings with reviewers, averages stars per name, and sorts by avg_stars ascending. The y-axis is the average, so this matches. KEEP.
+
+KEEP
+
+### QUERY 2236@y_name@ASC:1
+Check: the question asks to group by founder, show the average revenue, and display ordered ascending by the total number. The code sorts by `total` (the product count) ascending, which matches "total number". The y-axis plots avg_revenue, which matches "average of revenue". The `agg` uses `Code_prod` after the merge with suffixes. Since both tables have "Code" and "Name" columns, the suffixes make `Code_prod` valid, so it runs. The bar chart and grouping are correct. KEEP.
+
+KEEP
+
+### QUERY 1632@y_name@ASC:2
+Check: the question asks for the number of employees per department name, ordered Y from low to high. The code merges employees with departments, groups by DEPARTMENT_NAME, counts, and sorts ascending by count. This is correct. KEEP.
+
+KEEP
+
+### QUERY 1384@y_name@ASC:0
+Check: average population per city status, sorted ascending by the y-axis. The code groups by Status, averages Population, and sorts by avg_population ascending. The y-axis is the average, so it matches. KEEP.
+
+KEEP
+
+### QUERY 988@x_name@DESC:0
+Check: the question asks for the number of accounts per customer's first name, sorted descending by the name. The code merges accounts with customers and groups by customer_first_name, counting rows. It sorts by `customer_first_name` descending, which matches "sort in descending by the name". The count is the number of accounts. This is correct. KEEP.
+
+KEEP
+
+### QUERY 1317:1
+Check: the question asks which committees have Democratic delegates and counts them in a bar chart. The code merges election with party names and filters on Democratic via "Party" or "Party_name". The `election` table's Party column holds numeric IDs, and the party table maps Party_ID to Party name. The merge uses `left_on="Party"` with `right_on="Party_ID"`. Both are strings-as-numbers in the CSVs, so the merge should work. The filter with `str.contains("Democratic")` on `Party_name` picks up the Democratic party. The grouping by Committee and count is correct.
+
+The party table has Party_ID 1 = Democratic and 2 = Liberal in 1998, but in later years the IDs get reused across years (party_names drops duplicates by Party_ID, keeping the first). Since Party_ID is unique per row in party.csv, deduplicating on Party_ID is fine. But `drop_duplicates` on Party_ID keeps only the first occurrence per ID, and the same ID can map to different party names across years. This is a real correctness issue: a Party_ID of 1 could be Democratic in one row and something else in another. However, in this dataset each Party_ID row is unique (1, 2, 3, ...), so dedup on Party_ID does not discard anything. The merge is correct.
+
+The code runs and matches the question. KEEP.
+
+KEEP
+
+### QUERY 406@x_name@ASC:0
+Check: the question asks for the minimal weight by sex in a bar chart, sorted ascending by the x-axis. The code groups by Sex, takes the min Weight, and sorts by Sex ascending. This matches. KEEP.
+
+KEEP

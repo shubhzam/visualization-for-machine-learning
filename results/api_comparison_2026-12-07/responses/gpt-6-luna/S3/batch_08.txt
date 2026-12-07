@@ -1,0 +1,203 @@
+### QUERY 2708:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/School.csv")
+df["Enrollment"] = pd.to_numeric(df["Enrollment"], errors="coerce")
+county = df.groupby("County").agg(
+    school_count=("School_id", "count"),
+    total_enrollment=("Enrollment", "sum")
+).dropna()
+
+fig, ax = plt.subplots()
+ax.scatter(county["school_count"], county["total_enrollment"], alpha=0.8)
+ax.set_xlabel("Number of schools")
+ax.set_ylabel("Total enrollment")
+ax.set_title("Schools and Enrollment by County")
+ax.grid(True, alpha=0.25)
+fig.tight_layout()
+```
+
+### QUERY 1972:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Rooms.csv")
+df["basePrice"] = pd.to_numeric(df["basePrice"], errors="coerce")
+decor = df.groupby("decor")["basePrice"].agg(average_price="mean", minimum_price="min").dropna()
+
+fig, ax = plt.subplots()
+ax.scatter(decor["average_price"], decor["minimum_price"], alpha=0.8)
+for name, row in decor.iterrows():
+    ax.annotate(str(name), (row["average_price"], row["minimum_price"]), xytext=(5, 4), textcoords="offset points")
+ax.set_xlabel("Average room price")
+ax.set_ylabel("Minimum room price")
+ax.set_title("Average and Minimum Room Price by Decor")
+ax.grid(True, alpha=0.25)
+fig.tight_layout()
+```
+
+### QUERY 1690:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+departments = pd.read_csv("/data/departments.csv")
+employees = pd.read_csv("/data/employees.csv")
+departments["MANAGER_ID"] = pd.to_numeric(departments["MANAGER_ID"], errors="coerce")
+employees["DEPARTMENT_ID"] = pd.to_numeric(employees["DEPARTMENT_ID"], errors="coerce")
+df = employees.merge(departments[["DEPARTMENT_ID", "MANAGER_ID"]], on="DEPARTMENT_ID", suffixes=("_employee", "_department"))
+manager = df["MANAGER_ID_department"]
+df = df[~manager.between(100, 200, inclusive="both")].copy()
+df["SALARY"] = pd.to_numeric(df["SALARY"], errors="coerce")
+df["COMMISSION_PCT"] = pd.to_numeric(df["COMMISSION_PCT"], errors="coerce")
+
+fig, ax = plt.subplots()
+ax.scatter(df["SALARY"], df["COMMISSION_PCT"], alpha=0.75)
+ax.set_xlabel("Salary")
+ax.set_ylabel("Commission percentage")
+ax.set_title("Salary vs. Commission for Employees in Eligible Departments")
+ax.grid(True, alpha=0.25)
+fig.tight_layout()
+```
+
+### QUERY 399:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/candidate.csv")
+df["Support_rate"] = pd.to_numeric(df["Support_rate"], errors="coerce")
+df["Consider_rate"] = pd.to_numeric(df["Consider_rate"], errors="coerce")
+df = df.dropna(subset=["Support_rate", "Consider_rate"])
+
+fig, ax = plt.subplots()
+ax.scatter(df["Support_rate"], df["Consider_rate"], alpha=0.8)
+ax.set_xlabel("Support rate")
+ax.set_ylabel("Consider rate")
+ax.set_title("Candidate Support vs. Consider Rates")
+ax.grid(True, alpha=0.25)
+fig.tight_layout()
+```
+
+### QUERY 354:4
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/body_builder.csv")
+df["Snatch"] = pd.to_numeric(df["Snatch"], errors="coerce")
+df["Total"] = pd.to_numeric(df["Total"], errors="coerce")
+df = df.dropna(subset=["Snatch", "Total"])
+
+fig, ax = plt.subplots()
+ax.scatter(df["Snatch"], df["Total"], alpha=0.8)
+ax.set_xlabel("Snatch")
+ax.set_ylabel("Total")
+ax.set_title("Snatch vs. Total")
+ax.grid(True, alpha=0.25)
+fig.tight_layout()
+```
+
+### QUERY 1574:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/employees.csv")
+df = df[df["FIRST_NAME"].astype(str).str.contains(r"[DS]", case=False, na=False)].copy()
+df["SALARY"] = pd.to_numeric(df["SALARY"], errors="coerce")
+df["COMMISSION_PCT"] = pd.to_numeric(df["COMMISSION_PCT"], errors="coerce")
+df = df.dropna(subset=["SALARY", "COMMISSION_PCT"])
+
+fig, ax = plt.subplots()
+ax.scatter(df["SALARY"], df["COMMISSION_PCT"], alpha=0.75)
+ax.set_xlabel("Salary")
+ax.set_ylabel("Commission percentage")
+ax.set_title("Salary vs. Commission for Employees with D or S in First Name")
+ax.grid(True, alpha=0.25)
+fig.tight_layout()
+```
+
+### QUERY 1465:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Student.csv")
+df["Age"] = pd.to_numeric(df["Age"], errors="coerce")
+major = df.groupby("Major")["Age"].agg(average_age="mean", minimum_age="min").dropna()
+
+fig, ax = plt.subplots()
+ax.scatter(major["average_age"], major["minimum_age"], alpha=0.8)
+for name, row in major.iterrows():
+    ax.annotate(str(name), (row["average_age"], row["minimum_age"]), xytext=(5, 4), textcoords="offset points")
+ax.set_xlabel("Average age")
+ax.set_ylabel("Minimum age")
+ax.set_title("Average and Minimum Student Age by Major")
+ax.grid(True, alpha=0.25)
+fig.tight_layout()
+```
+
+### QUERY 1611:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/employees.csv")
+df["SALARY"] = pd.to_numeric(df["SALARY"], errors="coerce")
+df["COMMISSION_PCT"] = pd.to_numeric(df["COMMISSION_PCT"], errors="coerce")
+df["DEPARTMENT_ID"] = pd.to_numeric(df["DEPARTMENT_ID"], errors="coerce")
+salary_commission = df["SALARY"].between(8000, 12000, inclusive="both") & df["COMMISSION_PCT"].notna()
+department_not_40 = df["DEPARTMENT_ID"] != 40
+df = df[salary_commission | department_not_40].dropna(subset=["SALARY", "COMMISSION_PCT"])
+
+fig, ax = plt.subplots()
+ax.scatter(df["SALARY"], df["COMMISSION_PCT"], alpha=0.75)
+ax.set_xlabel("Salary")
+ax.set_ylabel("Commission percentage")
+ax.set_title("Salary vs. Commission for Filtered Employees")
+ax.grid(True, alpha=0.25)
+fig.tight_layout()
+```
+
+### QUERY 62:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Student.csv")
+df["Age"] = pd.to_numeric(df["Age"], errors="coerce")
+age_counts = df.dropna(subset=["Age"]).groupby("Age").size().sort_index()
+
+fig, ax = plt.subplots()
+ax.scatter(age_counts.index, age_counts.values, alpha=0.8)
+ax.set_xlabel("Age")
+ax.set_ylabel("Number of students")
+ax.set_title("Number of Students by Age")
+ax.set_xticks(age_counts.index)
+ax.grid(True, alpha=0.25)
+fig.tight_layout()
+```
+
+### QUERY 1741:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# No prior-job-history table or field is supplied, so use the available employee records.
+df = pd.read_csv("/data/employees.csv")
+df["SALARY"] = pd.to_numeric(df["SALARY"], errors="coerce")
+df["COMMISSION_PCT"] = pd.to_numeric(df["COMMISSION_PCT"], errors="coerce")
+df = df.dropna(subset=["SALARY", "COMMISSION_PCT"])
+
+fig, ax = plt.subplots()
+ax.scatter(df["SALARY"], df["COMMISSION_PCT"], alpha=0.75)
+ax.set_xlabel("Salary")
+ax.set_ylabel("Commission percentage")
+ax.set_title("Salary vs. Commission")
+ax.grid(True, alpha=0.25)
+fig.tight_layout()
+```

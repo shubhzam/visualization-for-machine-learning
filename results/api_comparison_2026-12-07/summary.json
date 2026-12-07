@@ -1,0 +1,215 @@
+[
+  {
+    "model": "claude-haiku-5-5-api",
+    "strategy": "S1",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.7428571428571429,
+    "ci_low": 0.6428571428571429,
+    "ci_high": 0.8428571428571429,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 52,
+      "illegal_order": 1,
+      "illegal_data": 15,
+      "illegal_chart": 2
+    }
+  },
+  {
+    "model": "claude-haiku-5-5-api",
+    "strategy": "S2",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.7857142857142857,
+    "ci_low": 0.6857142857142857,
+    "ci_high": 0.8714285714285714,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 55,
+      "illegal_order": 1,
+      "invalid": 1,
+      "illegal_data": 12,
+      "illegal_chart": 1
+    }
+  },
+  {
+    "model": "claude-haiku-5-5-api",
+    "strategy": "S3",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.8,
+    "ci_low": 0.7,
+    "ci_high": 0.8857142857142857,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 56,
+      "illegal_data": 12,
+      "illegal_chart": 2
+    }
+  },
+  {
+    "model": "claude-haiku-5-5-api",
+    "strategy": "S4",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.7714285714285715,
+    "ci_low": 0.6714285714285714,
+    "ci_high": 0.8571428571428571,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 54,
+      "illegal_order": 1,
+      "illegal_data": 12,
+      "illegal_chart": 3
+    }
+  },
+  {
+    "model": "gemini-3.8-flash-api",
+    "strategy": "S1",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.8,
+    "ci_low": 0.7,
+    "ci_high": 0.8857142857142857,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 56,
+      "illegal_data": 12,
+      "illegal_chart": 2
+    }
+  },
+  {
+    "model": "gemini-3.8-flash-api",
+    "strategy": "S2",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.8142857142857143,
+    "ci_low": 0.7142857142857143,
+    "ci_high": 0.9,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 57,
+      "illegal_data": 12,
+      "illegal_chart": 1
+    }
+  },
+  {
+    "model": "gemini-3.8-flash-api",
+    "strategy": "S3",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.8142857142857143,
+    "ci_low": 0.7142857142857143,
+    "ci_high": 0.9,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 57,
+      "illegal_data": 12,
+      "illegal_chart": 1
+    }
+  },
+  {
+    "model": "gemini-3.8-flash-api",
+    "strategy": "S4",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.8,
+    "ci_low": 0.7,
+    "ci_high": 0.8857142857142857,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 56,
+      "illegal_data": 12,
+      "illegal_chart": 2
+    }
+  },
+  {
+    "model": "gpt-6-luna-api",
+    "strategy": "S1",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.8,
+    "ci_low": 0.7,
+    "ci_high": 0.8857142857142857,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 56,
+      "illegal_data": 11,
+      "invalid": 1,
+      "illegal_chart": 2
+    }
+  },
+  {
+    "model": "gpt-6-luna-api",
+    "strategy": "S2",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.8,
+    "ci_low": 0.7,
+    "ci_high": 0.8857142857142857,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 56,
+      "illegal_data": 9,
+      "invalid": 3,
+      "unparseable": 1,
+      "illegal_chart": 1
+    }
+  },
+  {
+    "model": "gpt-6-luna-api",
+    "strategy": "S3",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.7857142857142857,
+    "ci_low": 0.6857142857142857,
+    "ci_high": 0.8857142857142857,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 55,
+      "illegal_data": 13,
+      "illegal_chart": 1,
+      "illegal_order": 1
+    }
+  },
+  {
+    "model": "gpt-6-luna-api",
+    "strategy": "S4",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.8142857142857143,
+    "ci_low": 0.7285714285714285,
+    "ci_high": 0.9,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 57,
+      "illegal_order": 1,
+      "illegal_data": 11,
+      "illegal_chart": 1
+    }
+  }
+]

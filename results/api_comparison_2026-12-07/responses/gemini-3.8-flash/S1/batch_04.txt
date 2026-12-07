@@ -1,0 +1,297 @@
+### QUERY 415@x_name@DESC:1
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv("/data/cars_data.csv")
+df["Weight"] = pd.to_numeric(df["Weight"], errors="coerce")
+df["Year"] = pd.to_numeric(df["Year"], errors="coerce")
+
+grouped = df.groupby("Year")["Weight"].mean().reset_index()
+grouped = grouped.sort_values(by="Year", ascending=True)
+
+fig, ax = plt.subplots()
+ax.plot(grouped["Year"], grouped["Weight"], marker="o")
+ax.set_xlabel("Year")
+ax.set_ylabel("Mean Weight")
+ax.set_title("Mean Weight Change Over the Year")
+```
+
+### QUERY 2021:0
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv("/data/Settlements.csv")
+counts = (
+    df["Date_Claim_Settled"]
+    .value_index
+    if hasattr(df["Date_Claim_Settled"], "value_index")
+    else df["Date_Claim_Settled"].value_counts().reset_index()
+)
+counts.columns = ["Date_Claim_Settled", "Count"]
+counts = counts.sort_values(by="Date_Claim_Settled")
+
+fig, ax = plt.subplots()
+ax.plot(counts["Date_Claim_Settled"], counts["Count"], marker="o")
+ax.set_xlabel("Date Claim Settled")
+ax.set_ylabel("Number of Claims Settled")
+ax.set_title("Number of Claims Settled by Date")
+plt.xticks(rotation=45)
+plt.tight_layout()
+```
+
+### QUERY 1448@x_name@ASC:1
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+drivers = pd.read_csv("/data/drivers.csv")
+results = pd.read_csv("/data/results.csv")
+races = pd.read_csv("/data/races.csv")
+
+lewis_drivers = drivers[
+    drivers["forename"].astype(str).str.lower() == "lewis"
+]["driverId"]
+lewis_results = results[results["driverId"].isin(lewis_drivers)]
+merged = lewis_results.merge(races, on="raceId")
+
+races_per_year = (
+    merged.groupby("year")["raceId"]
+    .nunique()
+    .reset_index(name="race_count")
+    .sort_values(by="year", ascending=True)
+)
+
+fig, ax = plt.subplots()
+ax.plot(
+    races_per_year["year"].astype(str),
+    races_per_year["race_count"],
+    marker="o",
+)
+ax.set_xlabel("Year")
+ax.set_ylabel("Number of Races")
+ax.set_title("Races with Driver Named Lewis by Year")
+plt.xticks(rotation=45)
+plt.tight_layout()
+```
+
+### QUERY 868:3
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+products = pd.read_csv("/data/Products.csv")
+order_items = pd.read_csv("/data/Order_Items.csv")
+orders = pd.read_csv("/data/Customer_Orders.csv")
+
+products["Product_Price"] = pd.to_numeric(
+    products["Product_Price"], errors="coerce"
+)
+expensive_products = products[products["Product_Price"] > 1000]
+
+expensive_items = order_items.merge(expensive_products, on="Product_ID")
+expensive_orders = orders.merge(expensive_items, on="Order_ID")
+
+order_date_counts = (
+    expensive_orders.groupby("Order_Date")["Order_ID"]
+    .nunique()
+    .reset_index(name="Number_of_Orders")
+    .sort_values(by="Order_Date")
+)
+
+fig, ax = plt.subplots()
+ax.plot(
+    order_date_counts["Order_Date"],
+    order_date_counts["Number_of_Orders"],
+    marker="o",
+)
+ax.set_xlabel("Order Date")
+ax.set_ylabel("Number of Orders")
+ax.set_title("Number of Orders (Price > 1000) by Order Date")
+plt.xticks(rotation=45)
+plt.tight_layout()
+```
+
+### QUERY 2015:1
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv("/data/Payments.csv")
+df["Amount_Payment"] = pd.to_numeric(df["Amount_Payment"], errors="coerce")
+df["Date_Payment_Made"] = pd.to_datetime(
+    df["Date_Payment_Made"], errors="coerce"
+)
+
+grouped = (
+    df.groupby("Date_Payment_Made")["Amount_Payment"]
+    .mean()
+    .reset_index()
+    .sort_values(by="Date_Payment_Made", ascending=True)
+)
+
+fig, ax = plt.subplots()
+ax.plot(
+    grouped["Date_Payment_Made"].dt.strftime("%Y-%m-%d"),
+    grouped["Amount_Payment"],
+    marker="o",
+)
+ax.set_xlabel("Payment Day")
+ax.set_ylabel("Average Amount")
+ax.set_title("Average Payment Amount by Payment Day")
+plt.xticks(rotation=45)
+plt.tight_layout()
+```
+
+### QUERY 1556:2
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv("/data/employees.csv")
+df_filtered = df[
+    df["FIRST_NAME"].astype(str).str.contains(r"[DSds]", regex=True)
+].copy()
+df_filtered["SALARY"] = pd.to_numeric(df_filtered["SALARY"], errors="coerce")
+df_filtered["HIRE_DATE"] = pd.to_datetime(
+    df_filtered["HIRE_DATE"], errors="coerce"
+)
+
+grouped = (
+    df_filtered.groupby("HIRE_DATE")["SALARY"]
+    .mean()
+    .reset_index()
+    .sort_values(by="HIRE_DATE")
+)
+
+fig, ax = plt.subplots()
+ax.plot(
+    grouped["HIRE_DATE"].dt.strftime("%Y-%m-%d"), grouped["SALARY"], marker="o"
+)
+ax.set_xlabel("HIRE_DATE")
+ax.set_ylabel("SALARY")
+ax.set_title("Salary over Hire Date (First Name contains D or S)")
+plt.xticks(rotation=45)
+plt.tight_layout()
+```
+
+### QUERY 1746@x_name@ASC:1
+```python
+import os
+import matplotlib.pyplot as plt
+import pandas as pd
+
+employees = pd.read_csv("/data/employees.csv")
+
+if os.path.exists("/data/job_history.csv"):
+    jh = pd.read_csv("/data/job_history.csv")
+    past_emp_ids = jh["EMPLOYEE_ID"].unique()
+    employees = employees[~employees["EMPLOYEE_ID"].isin(past_emp_ids)]
+
+employees["SALARY"] = pd.to_numeric(employees["SALARY"], errors="coerce")
+employees["HIRE_DATE"] = pd.to_datetime(
+    employees["HIRE_DATE"], errors="coerce"
+)
+
+grouped = (
+    employees.groupby("HIRE_DATE")["SALARY"]
+    .mean()
+    .reset_index()
+    .sort_values(by="HIRE_DATE", ascending=True)
+)
+
+fig, ax = plt.subplots()
+ax.plot(
+    grouped["HIRE_DATE"].dt.strftime("%Y-%m-%d"), grouped["SALARY"], marker="o"
+)
+ax.set_xlabel("Hire Date")
+ax.set_ylabel("Salary")
+ax.set_title("Salary over Hire Date for Employees Without Past Jobs")
+plt.xticks(rotation=45)
+plt.tight_layout()
+```
+
+### QUERY 1254@x_name@ASC:1
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+enrollment = pd.read_csv("/data/Student_Course_Enrolment.csv")
+tests = pd.read_csv("/data/Student_Tests_Taken.csv")
+
+pass_tests = tests[tests["test_result"].astype(str).str.lower() == "pass"]
+merged = pass_tests.merge(enrollment, on="registration_id")
+
+counts = (
+    merged.groupby("date_of_enrolment")["registration_id"]
+    .count()
+    .reset_index(name="count")
+)
+counts = counts.sort_values(by="date_of_enrolment", ascending=True)
+
+fig, ax = plt.subplots()
+ax.plot(counts["date_of_enrolment"], counts["count"], marker="o")
+ax.set_xlabel("Date of Enrolment")
+ax.set_ylabel("Count")
+ax.set_title("Enrollment Dates for Tests with Pass Result")
+plt.xticks(rotation=45)
+plt.tight_layout()
+```
+
+### QUERY 1835@x_name@ASC:0
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv("/data/employees.csv")
+filtered = df[
+    ~df["FIRST_NAME"].astype(str).str.contains(r"[Mm]", regex=True)
+].copy()
+filtered["SALARY"] = pd.to_numeric(filtered["SALARY"], errors="coerce")
+filtered["HIRE_DATE"] = pd.to_datetime(filtered["HIRE_DATE"], errors="coerce")
+
+grouped = (
+    filtered.groupby("HIRE_DATE")["SALARY"]
+    .mean()
+    .reset_index()
+    .sort_values(by="HIRE_DATE", ascending=True)
+)
+
+fig, ax = plt.subplots()
+ax.plot(
+    grouped["HIRE_DATE"].dt.strftime("%Y-%m-%d"), grouped["SALARY"], marker="o"
+)
+ax.set_xlabel("Hire Date")
+ax.set_ylabel("Salary")
+ax.set_title("Hire Date vs Salary (First Name does not contain M)")
+plt.xticks(rotation=45)
+plt.tight_layout()
+```
+
+### QUERY 1869@x_name@ASC:0
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv("/data/employees.csv")
+df["SALARY"] = pd.to_numeric(df["SALARY"], errors="coerce")
+df["HIRE_DATE"] = pd.to_datetime(df["HIRE_DATE"], errors="coerce")
+
+grouped = (
+    df.groupby("HIRE_DATE")["SALARY"]
+    .mean()
+    .reset_index()
+    .sort_values(by="HIRE_DATE", ascending=True)
+)
+
+fig, ax = plt.subplots()
+ax.plot(
+    grouped["HIRE_DATE"].dt.strftime("%Y-%m-%d"), grouped["SALARY"], marker="o"
+)
+ax.set_xlabel("Hire Date")
+ax.set_ylabel("Salary")
+ax.set_title("Salary by Hire Date")
+plt.xticks(rotation=45)
+plt.tight_layout()
+```

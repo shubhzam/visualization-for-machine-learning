@@ -1,0 +1,63 @@
+### QUERY 1082:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+people = pd.read_csv("/data/people.csv")
+debates = pd.read_csv("/data/debate_people.csv")
+
+counts = debates["Affirmative"].astype(str).value_counts()
+people["People_ID"] = people["People_ID"].astype(str)
+names = people.set_index("People_ID")["Name"]
+labels = [names.get(person_id, person_id) for person_id in counts.index]
+
+plt.figure(figsize=(9, 7))
+plt.pie(counts.values, labels=labels, autopct="%1.1f%%", startangle=90)
+plt.title("Affirmative Debate Appearances by Person")
+plt.tight_layout()
+```
+
+### QUERY 2350:0
+KEEP
+
+### QUERY 2564:0
+KEEP
+
+### QUERY 21:1
+KEEP
+
+### QUERY 1234:0
+KEEP
+
+### QUERY 1968:0
+KEEP
+
+### QUERY 3215:1
+KEEP
+
+### QUERY 747:2
+KEEP
+
+### QUERY 487:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+mountains = pd.read_csv("/data/mountain.csv")
+climbers = pd.read_csv("/data/climber.csv")
+
+mountains["Mountain_ID"] = mountains["Mountain_ID"].astype(str)
+climbers["Mountain_ID"] = climbers["Mountain_ID"].astype(str)
+counts = climbers["Mountain_ID"].value_counts()
+values = mountains["Mountain_ID"].map(counts).fillna(0)
+labels = mountains["Name"].fillna(mountains["Mountain_ID"])
+nonzero = values > 0
+
+plt.figure(figsize=(10, 8))
+plt.pie(values[nonzero], labels=labels[nonzero], autopct="%1.1f%%", startangle=90)
+plt.title("Climbers by Mountain")
+plt.tight_layout()
+```
+
+### QUERY 2787:1
+KEEP

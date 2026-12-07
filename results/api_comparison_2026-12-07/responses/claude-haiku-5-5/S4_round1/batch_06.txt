@@ -1,0 +1,49 @@
+### QUERY 540:2
+Query asks max vs min GPA scatter, one color per DEPT_CODE. The code does this, but it does not call savefig/show, and the runner saves the figure, so that's fine. Each department gets its own color and label. Ran successfully and matches the question.
+
+KEEP
+
+### QUERY 2745:0
+Query asks average vs minimum captain age per class, colored by class. The code groups by Class, plots mean vs min, and colors each class. Matches the question.
+
+KEEP
+
+### QUERY 387:0
+Query asks Height vs Weight scatter colored by Sex. The code plots every row, grouped by Sex, with one color per sex. Matches the question.
+
+KEEP
+
+### QUERY 1241:0
+Query asks oldest age vs average age, grouped by sex in a group scatter. The code computes max and mean per Sex and plots mean on x, max on y, colored by sex. Matches the question.
+
+KEEP
+
+### QUERY 2634:0
+Query asks count(*) vs sum enrollment, one color per Type. The code counts Institution_id and sums Enrollment per Type, then plots each Type in its own color. Matches the question.
+
+KEEP
+
+### QUERY 1214:0
+Query asks number of dorms vs total capacity grouped by gender. The code counts dormid and sums student_capacity per gender and plots them with one color per gender. Matches the question.
+
+KEEP
+
+### QUERY 539:0
+Query asks average vs maximum GPA per department, colored by department code. The code computes mean and max of STU_GPA per DEPT_CODE and plots each in its own color. Matches the question.
+
+KEEP
+
+### QUERY 2299:0
+Query asks price vs revenue for products joined to their manufacturer, colored by founder. The code merges Products to Manufacturers on Manufacturer = Code, then groups by Founder. The merge is correct. The merge produces `Code_p`, `Code_m`, and `Name_p`/`Name_m` columns, but none are used, so the plot is correct. Matches the question.
+
+KEEP
+
+### QUERY 2550:1
+Query asks for a scatter of average vs maximum pet age, one color per pet type. The code computes mean and max of pet_age per PetType and plots them with one color per type. Matches the question.
+
+KEEP
+
+### QUERY 1973:1
+Query asks avg(basePrice) vs minimum basePrice, one color per decor. The code computes mean and min of basePrice per decor and plots each decor in its own color. Matches the question. The earlier run was reported as successful and no change is needed.
+
+KEEP

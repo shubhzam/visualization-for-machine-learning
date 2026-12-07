@@ -1,0 +1,82 @@
+### QUERY 1574:3
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+df = pd.read_sql_query("SELECT SALARY, COMMISSION_PCT FROM employees WHERE FIRST_NAME LIKE '%D%' OR FIRST_NAME LIKE '%S%'", con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```
+
+### QUERY 1465:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student.csv').to_sql('Student', con, index=False)
+df = pd.read_sql_query('SELECT avg(Age), min(Age) FROM Student GROUP BY Major', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```
+
+### QUERY 1611:2
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+df = pd.read_sql_query('SELECT SALARY, COMMISSION_PCT FROM employees WHERE SALARY BETWEEN 8000 AND 12000 AND (COMMISSION_PCT IS NOT NULL OR DEPARTMENT_ID != 40)', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```
+
+### QUERY 62:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student.csv').to_sql('Student', con, index=False)
+df = pd.read_sql_query('SELECT Age, COUNT(*) FROM Student GROUP BY Age', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```
+
+### QUERY 1741:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+import os
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+
+if os.path.exists('/data/job_history.csv'):
+    pd.read_csv('/data/job_history.csv').to_sql('job_history', con, index=False)
+    query = 'SELECT SALARY, COMMISSION_PCT FROM employees WHERE EMPLOYEE_ID NOT IN (SELECT EMPLOYEE_ID FROM job_history)'
+else:
+    query = 'SELECT SALARY, COMMISSION_PCT FROM employees'
+
+df = pd.read_sql_query(query, con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```

@@ -1,0 +1,86 @@
+### QUERY 1082:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/people.csv').to_sql('people', con, index=False)
+pd.read_csv('/data/debate_people.csv').to_sql('debate_people', con, index=False)
+
+df = pd.read_sql_query('SELECT T1.Name , COUNT(*) FROM people AS T1 JOIN debate_people AS T2 ON T1.People_ID = T2.Affirmative GROUP BY T1.Name', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+
+plt.figure(figsize=(8, 5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```
+
+### QUERY 2350:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/photos.csv').to_sql('photos', con, index=False)
+
+df = pd.read_sql_query('SELECT color , COUNT(color) FROM photos GROUP BY color', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+
+plt.figure(figsize=(8, 5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```
+
+### QUERY 2564:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/phone.csv').to_sql('phone', con, index=False)
+pd.read_csv('/data/screen_mode.csv').to_sql('screen_mode', con, index=False)
+
+df = pd.read_sql_query("SELECT T1.Company_name , COUNT(T1.Company_name) FROM phone AS T1 JOIN screen_mode AS T2 ON T1.screen_mode = T2.Graphics_mode WHERE T2.Type = 'Graphics' GROUP BY T1.Company_name", con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+
+plt.figure(figsize=(8, 5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```
+
+### QUERY 21:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Faculty.csv').to_sql('Faculty', con, index=False)
+
+df = pd.read_sql_query("SELECT Sex , COUNT(*) FROM Faculty WHERE Rank = 'AssocProf' GROUP BY Sex", con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+
+plt.figure(figsize=(8, 5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```
+
+### QUERY 1234:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student.csv').to_sql('Student', con, index=False)
+
+df = pd.read_sql_query("SELECT Sex , COUNT(*) FROM Student AS T1 JOIN (SELECT Sex AS s, AVG(Age) AS avg_age FROM Student GROUP BY Sex) AS T2 ON T1.Sex = T2.s WHERE T1.Age > T2.avg_age GROUP BY Sex", con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+
+plt.figure(figsize=(8, 5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```

@@ -1,0 +1,254 @@
+### QUERY 540:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/STUDENT.csv")
+df["STU_GPA"] = pd.to_numeric(df["STU_GPA"], errors="coerce")
+df = df.dropna(subset=["STU_GPA", "DEPT_CODE"])
+
+agg = df.groupby("DEPT_CODE")["STU_GPA"].agg(max_gpa="max", min_gpa="min").reset_index()
+agg = agg.sort_values("DEPT_CODE")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+colors = plt.cm.tab10.colors
+for i, row in enumerate(agg.itertuples(index=False)):
+    ax.scatter(row.min_gpa, row.max_gpa, color=colors[i % len(colors)], s=80, label=row.DEPT_CODE)
+
+ax.set_xlabel("Minimum STU_GPA")
+ax.set_ylabel("Maximum STU_GPA")
+ax.set_title("Max vs Min GPA by Department")
+ax.legend(title="DEPT_CODE")
+ax.grid(True, linestyle="--", alpha=0.5)
+fig.tight_layout()
+```
+
+### QUERY 2745:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/captain.csv")
+df["age"] = pd.to_numeric(df["age"], errors="coerce")
+df = df.dropna(subset=["age", "Class"])
+
+agg = df.groupby("Class")["age"].agg(avg_age="mean", min_age="min").reset_index()
+agg = agg.sort_values("Class")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+colors = plt.cm.tab10.colors
+for i, row in enumerate(agg.itertuples(index=False)):
+    ax.scatter(row.min_age, row.avg_age, color=colors[i % len(colors)], s=80, label=row.Class)
+
+ax.set_xlabel("Minimum captain age")
+ax.set_ylabel("Average captain age")
+ax.set_title("Average vs Minimum Captain Age by Class")
+ax.legend(title="Class", fontsize="small")
+ax.grid(True, linestyle="--", alpha=0.5)
+fig.tight_layout()
+```
+
+### QUERY 387:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/people.csv")
+df["Height"] = pd.to_numeric(df["Height"], errors="coerce")
+df["Weight"] = pd.to_numeric(df["Weight"], errors="coerce")
+df = df.dropna(subset=["Height", "Weight", "Sex"])
+
+fig, ax = plt.subplots(figsize=(8, 6))
+colors = plt.cm.tab10.colors
+for i, (sex, grp) in enumerate(sorted(df.groupby("Sex"), key=lambda x: str(x[0]))):
+    ax.scatter(grp["Height"], grp["Weight"], color=colors[i % len(colors)], s=50, alpha=0.8, label=str(sex))
+
+ax.set_xlabel("Height")
+ax.set_ylabel("Weight")
+ax.set_title("Height vs Weight by Sex")
+ax.legend(title="Sex")
+ax.grid(True, linestyle="--", alpha=0.5)
+fig.tight_layout()
+```
+
+### QUERY 1241:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Student.csv")
+df["Age"] = pd.to_numeric(df["Age"], errors="coerce")
+df = df.dropna(subset=["Age", "Sex"])
+
+agg = df.groupby("Sex")["Age"].agg(oldest="max", avg_age="mean").reset_index()
+agg = agg.sort_values("Sex")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+colors = plt.cm.tab10.colors
+markers = ["o", "s", "^", "D", "v"]
+for i, row in enumerate(agg.itertuples(index=False)):
+    ax.scatter(row.avg_age, row.oldest, color=colors[i % len(colors)],
+               marker=markers[i % len(markers)], s=120, label=str(row.Sex))
+
+ax.set_xlabel("Average age")
+ax.set_ylabel("Oldest age")
+ax.set_title("Oldest vs Average Age by Sex")
+ax.legend(title="Sex")
+ax.grid(True, linestyle="--", alpha=0.5)
+fig.tight_layout()
+```
+
+### QUERY 2634:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Institution.csv")
+df["Enrollment"] = pd.to_numeric(df["Enrollment"], errors="coerce")
+df = df.dropna(subset=["Enrollment", "Type"])
+
+agg = df.groupby("Type")["Enrollment"].agg(count_rows="count", sum_enrollment="sum").reset_index()
+agg = agg.sort_values("Type")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+colors = plt.cm.tab10.colors
+for i, row in enumerate(agg.itertuples(index=False)):
+    ax.scatter(row.count_rows, row.sum_enrollment, color=colors[i % len(colors)], s=100, label=row.Type)
+
+ax.set_xlabel("count(*)")
+ax.set_ylabel("Sum of Enrollment")
+ax.set_title("Count vs Total Enrollment by Type")
+ax.legend(title="Type")
+ax.grid(True, linestyle="--", alpha=0.5)
+fig.tight_layout()
+```
+
+### QUERY 1214:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Dorm.csv")
+df["student_capacity"] = pd.to_numeric(df["student_capacity"], errors="coerce")
+df = df.dropna(subset=["student_capacity", "gender"])
+
+agg = df.groupby("gender").agg(num_dorms=("dormid", "count"),
+                               total_capacity=("student_capacity", "sum")).reset_index()
+agg = agg.sort_values("gender")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+colors = plt.cm.tab10.colors
+for i, row in enumerate(agg.itertuples(index=False)):
+    ax.scatter(row.num_dorms, row.total_capacity, color=colors[i % len(colors)], s=120, label=str(row.gender))
+
+ax.set_xlabel("Number of dorms")
+ax.set_ylabel("Total capacity")
+ax.set_title("Number of Dorms vs Total Capacity by Gender")
+ax.legend(title="Gender")
+ax.grid(True, linestyle="--", alpha=0.5)
+fig.tight_layout()
+```
+
+### QUERY 539:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/STUDENT.csv")
+df["STU_GPA"] = pd.to_numeric(df["STU_GPA"], errors="coerce")
+df = df.dropna(subset=["STU_GPA", "DEPT_CODE"])
+
+agg = df.groupby("DEPT_CODE")["STU_GPA"].agg(avg_gpa="mean", max_gpa="max").reset_index()
+agg = agg.sort_values("DEPT_CODE")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+colors = plt.cm.tab10.colors
+for i, row in enumerate(agg.itertuples(index=False)):
+    ax.scatter(row.avg_gpa, row.max_gpa, color=colors[i % len(colors)], s=80, label=row.DEPT_CODE)
+
+ax.set_xlabel("Average STU_GPA")
+ax.set_ylabel("Maximum STU_GPA")
+ax.set_title("Average vs Maximum GPA by Department")
+ax.legend(title="DEPT_CODE")
+ax.grid(True, linestyle="--", alpha=0.5)
+fig.tight_layout()
+```
+
+### QUERY 2299:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+products = pd.read_csv("/data/Products.csv")
+manufacturers = pd.read_csv("/data/Manufacturers.csv")
+
+products["Price"] = pd.to_numeric(products["Price"], errors="coerce")
+manufacturers["Revenue"] = pd.to_numeric(manufacturers["Revenue"], errors="coerce")
+
+merged = products.merge(manufacturers, left_on="Manufacturer", right_on="Code",
+                        how="inner", suffixes=("_product", "_manufacturer"))
+merged = merged.dropna(subset=["Price", "Revenue", "Founder"])
+merged = merged.sort_values("Founder")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+colors = plt.cm.tab10.colors
+for i, (founder, grp) in enumerate(merged.groupby("Founder")):
+    ax.scatter(grp["Price"], grp["Revenue"], color=colors[i % len(colors)], s=80, label=str(founder))
+
+ax.set_xlabel("Price")
+ax.set_ylabel("Revenue")
+ax.set_title("Price vs Manufacturer Revenue by Founder")
+ax.legend(title="Founder")
+ax.grid(True, linestyle="--", alpha=0.5)
+fig.tight_layout()
+```
+
+### QUERY 2550:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Pets.csv")
+df["pet_age"] = pd.to_numeric(df["pet_age"], errors="coerce")
+df = df.dropna(subset=["pet_age", "PetType"])
+
+agg = df.groupby("PetType")["pet_age"].agg(avg_age="mean", max_age="max").reset_index()
+agg = agg.sort_values("PetType")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+colors = plt.cm.tab10.colors
+for i, row in enumerate(agg.itertuples(index=False)):
+    ax.scatter(row.avg_age, row.max_age, color=colors[i % len(colors)], s=120, label=row.PetType)
+
+ax.set_xlabel("Average pet age")
+ax.set_ylabel("Maximum pet age")
+ax.set_title("Average vs Maximum Pet Age by Pet Type")
+ax.legend(title="PetType")
+ax.grid(True, linestyle="--", alpha=0.5)
+fig.tight_layout()
+```
+
+### QUERY 1973:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Rooms.csv")
+df["basePrice"] = pd.to_numeric(df["basePrice"], errors="coerce")
+df = df.dropna(subset=["basePrice", "decor"])
+
+agg = df.groupby("decor")["basePrice"].agg(avg_price="mean", min_price="min").reset_index()
+agg = agg.sort_values("decor")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+colors = plt.cm.tab10.colors
+for i, row in enumerate(agg.itertuples(index=False)):
+    ax.scatter(row.min_price, row.avg_price, color=colors[i % len(colors)], s=120, label=row.decor)
+
+ax.set_xlabel("Minimum basePrice")
+ax.set_ylabel("Average basePrice")
+ax.set_title("Average vs Minimum Base Price by Decor")
+ax.legend(title="Decor")
+ax.grid(True, linestyle="--", alpha=0.5)
+fig.tight_layout()
+```

@@ -1,0 +1,74 @@
+### QUERY 1574:3
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+df = pd.read_sql_query("SELECT salary , commission_pct FROM employees WHERE first_name LIKE '%D%' OR first_name LIKE '%S%'", con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```
+
+### QUERY 1465:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student.csv').to_sql('Student', con, index=False)
+df = pd.read_sql_query('SELECT avg(Age) , min(Age) FROM Student GROUP BY Major', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```
+
+### QUERY 1611:2
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+df = pd.read_sql_query("SELECT salary , commission_pct FROM employees WHERE (salary BETWEEN 8000 AND 12000) AND (commission_pct IS NOT NULL OR department_id != 40)", con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```
+
+### QUERY 62:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student.csv').to_sql('Student', con, index=False)
+df = pd.read_sql_query('SELECT Age , COUNT(*) FROM Student GROUP BY Age', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```
+
+### QUERY 1741:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+df = pd.read_sql_query("SELECT salary , commission_pct FROM employees WHERE job_id NOT IN (SELECT job_id FROM employees WHERE job_id IS NULL)", con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```

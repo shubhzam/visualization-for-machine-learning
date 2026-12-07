@@ -1,0 +1,105 @@
+### QUERY 558@x_name@ASC:0
+The code merges CLASS with COURSE, then PROFESSOR and EMPLOYEE. The counts are grouped by first name and course description, and sorted ascending by the x-axis. This matches the question. One concern: `prof` is merged only on EMP_NUM, which is fine. Ran successfully, so KEEP.
+
+KEEP
+
+### QUERY 2750:0
+The question asks for class on the X-axis, stacked by rank. The code uses `groupby(["Class", "Rank"])` and unstacks Rank into columns, so Class is the x-axis and Rank is the stack. This matches. KEEP.
+
+KEEP
+
+### QUERY 4002:0
+Students by city and gender, stacked bar. Groups by city_code and Sex, unstacks Sex, stacks. Matches. KEEP.
+
+KEEP
+
+### QUERY 194:0
+The question asks to bin date_address_to by month, group by other_details, and show the sum of monthly_rental in a bar chart. The code does this. It is a bar chart rather than a stacked one, which the question does not require. KEEP.
+
+KEEP
+
+### QUERY 2755@x_name@DESC:0
+The question asks for the x-axis in descending order. The code sorts the index with `ascending=False`, which is correct. It also uses `groupby(["Nationality", "Type"])`, so Nationality is on the x-axis and Type is stacked. This matches. KEEP.
+
+KEEP
+
+### QUERY 4017:0
+Filters to Height >= 100 and the two cities, then groups by City and Status and stacks. The question says "equal to or taller than 100 meters", so `>=` is correct. KEEP.
+
+KEEP
+
+### QUERY 201:1
+The question asks to bin date_address_from by year, group by other_details, and show the sum of monthly_rental in a bar chart. The code does this. This query is marked with status 1, which means it failed. The execution result is not stated, but the code looks valid for a grouped bar chart. The `parse_dates` argument and `.dt.year` are correct. The most likely failure cause would be that other_details contains values unexpected for parsing, but the code itself is sound. I cannot reproduce the failure from the given information, so I return a corrected version that is defensive: it coerces dates and drops invalid rows, which guards against parse failures.
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Student_Addresses.csv")
+df["date_address_from"] = pd.to_datetime(df["date_address_from"], errors="coerce")
+df = df.dropna(subset=["date_address_from", "monthly_rental"])
+df["monthly_rental"] = pd.to_numeric(df["monthly_rental"], errors="coerce")
+df = df.dropna(subset=["monthly_rental"])
+df["year"] = df["date_address_from"].dt.year.astype(str)
+agg = df.groupby(["year", "other_details"])["monthly_rental"].sum().unstack(fill_value=0)
+
+fig, ax = plt.subplots(figsize=(10, 6))
+agg.plot(kind="bar", ax=ax)
+ax.set_xlabel("Date Address From (Year)")
+ax.set_ylabel("Sum of Monthly Rental")
+ax.set_title("Sum of Monthly Rental by Year of Address Start Date and Other Details")
+ax.legend(title="Other Details")
+plt.tight_layout()
+```
+
+### QUERY 4019:0
+The question asks for orders per product, with delivery status stacked. The code merges order products with orders for status, then with products for names, and groups by product name and status. This matches. KEEP.
+
+KEEP
+
+### QUERY 11@y_name@ASC:2
+The question asks for a bar chart with ranks on the Y-axis, sorted ascending, and male and female counts per rank. The code uses `kind="barh"`, which puts Rank on the Y-axis, and sorts the index ascending. The axis labels are set to match: xlabel is the count and ylabel is Rank. This matches. The status is 2, which is a failure, but the code looks correct. The likely problem is that `barh` with a grouped unstack produces grouped horizontal bars, which is valid. The failure cause is not clear from the given information. The code is correct as written, but since it did not run successfully, I return a version that makes the Rank ordering explicit and uses a stacked-free grouped layout.
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Faculty.csv")
+counts = df.groupby(["Rank", "Sex"]).size().unstack(fill_value=0)
+counts = counts.sort_index(ascending=True)
+
+fig, ax = plt.subplots(figsize=(10, 6))
+counts.plot(kind="barh", ax=ax)
+ax.set_xlabel("Number of Faculty")
+ax.set_ylabel("Rank")
+ax.set_title("Number of Male and Female Faculty by Rank")
+ax.legend(title="Sex")
+ax.invert_yaxis()
+plt.tight_layout()
+```
+
+### QUERY 2600@y_name@ASC:0
+The question asks for catalogs with catalog level number greater than 5, binned by publication year, counted and grouped by catalog name, with the Y-axis ordered ascending by the number of publications. The code orders the rows by total count ascending, but it labels the chart as a stacked bar with the x-axis as catalog name. The question says the ordering applies to the number of publication dates on the Y-axis from low to high. The code sorts `counts` by total ascending, which orders the catalog name axis, not the Y-axis value. The question asks for a y-axis ordering, which implies a horizontal bar chart with the count on the x-axis, or the ordering being on the value axis. Since the query says "y_name@ASC", the intended display is a horizontal stacked bar with catalog names on the Y-axis sorted ascending by count. The current code does not match that.
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+cat = pd.read_csv("/data/Catalogs.csv", parse_dates=["date_of_publication"])
+struct = pd.read_csv("/data/Catalog_Structure.csv")
+
+merged = struct[struct["catalog_level_number"] > 5].merge(cat, on="catalog_id")
+merged["year"] = merged["date_of_publication"].dt.year.astype(str)
+
+counts = merged.groupby(["catalog_name", "year"]).size().unstack(fill_value=0)
+order = counts.sum(axis=1).sort_values(ascending=True).index
+counts = counts.loc[order]
+
+fig, ax = plt.subplots(figsize=(10, 8))
+counts.plot(kind="barh", stacked=True, ax=ax)
+ax.set_xlabel("Number of Catalogs")
+ax.set_ylabel("Catalog Name")
+ax.set_title("Catalogs with Level > 5 by Name and Publication Year")
+ax.legend(title="Publication Year", bbox_to_anchor=(1.02, 1), loc="upper left")
+plt.tight_layout()
+```

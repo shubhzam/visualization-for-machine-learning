@@ -1,0 +1,95 @@
+### QUERY 415@x_name@DESC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/cars_data.csv')
+df['Weight'] = pd.to_numeric(df['Weight'], errors='coerce')
+trend = df.groupby('Year', as_index=False)['Weight'].mean().sort_values('Year')
+
+plt.figure(figsize=(8, 5))
+plt.plot(trend['Year'], trend['Weight'])
+plt.xlabel('Year')
+plt.ylabel('Mean Weight')
+plt.tight_layout()
+```
+
+### QUERY 2021:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/Settlements.csv')
+trend = df.groupby('Date_Claim_Settled').size().rename('Count').reset_index()
+trend['Date_Claim_Settled'] = pd.to_datetime(trend['Date_Claim_Settled'])
+trend = trend.sort_values('Date_Claim_Settled')
+
+plt.figure(figsize=(8, 5))
+plt.plot(trend['Date_Claim_Settled'], trend['Count'])
+plt.xlabel('Date Claim Settled')
+plt.ylabel('Number of Claims Settled')
+plt.tight_layout()
+```
+
+### QUERY 1448@x_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+races = pd.read_csv('/data/races.csv')
+drivers = pd.read_csv('/data/drivers.csv')
+results = pd.read_csv('/data/results.csv')
+
+lewis_ids = drivers.loc[drivers['forename'].eq('Lewis'), 'driverId']
+lewis_results = results[results['driverId'].isin(lewis_ids)]
+participations = lewis_results.merge(races[['raceId', 'year']], on='raceId')
+trend = participations.groupby('year')['raceId'].nunique().sort_index()
+
+plt.figure(figsize=(8, 5))
+plt.plot(trend.index, trend.values)
+plt.xlabel('Year')
+plt.ylabel('Races Featuring a Driver Named Lewis')
+plt.tight_layout()
+```
+
+### QUERY 868:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+products = pd.read_csv('/data/Products.csv')
+items = pd.read_csv('/data/Order_Items.csv')
+orders = pd.read_csv('/data/Customer_Orders.csv')
+
+products['Product_Price'] = pd.to_numeric(products['Product_Price'], errors='coerce')
+eligible_products = products.loc[products['Product_Price'] > 1000, 'Product_ID']
+eligible_items = items[items['Product_ID'].isin(eligible_products)]
+eligible_orders = eligible_items[['Order_ID']].drop_duplicates().merge(
+    orders[['Order_ID', 'Order_Date']], on='Order_ID'
+)
+eligible_orders['Order_Date'] = pd.to_datetime(eligible_orders['Order_Date'])
+trend = eligible_orders.groupby('Order_Date').size().sort_index()
+
+plt.figure(figsize=(8, 5))
+plt.plot(trend.index, trend.values)
+plt.xlabel('Order Date')
+plt.ylabel('Number of Orders')
+plt.tight_layout()
+```
+
+### QUERY 2015:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/Payments.csv')
+df['Amount_Payment'] = pd.to_numeric(df['Amount_Payment'], errors='coerce')
+df['Date_Payment_Made'] = pd.to_datetime(df['Date_Payment_Made'])
+trend = df.groupby('Date_Payment_Made')['Amount_Payment'].mean().sort_index()
+
+plt.figure(figsize=(8, 5))
+plt.plot(trend.index, trend.values)
+plt.xlabel('Payment Day')
+plt.ylabel('Average Payment Amount')
+plt.tight_layout()
+```

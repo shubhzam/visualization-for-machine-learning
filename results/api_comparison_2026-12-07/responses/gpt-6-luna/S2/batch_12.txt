@@ -1,0 +1,85 @@
+### QUERY 1574:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/employees.csv')
+mask = df['FIRST_NAME'].str.contains(r'[DS]', case=False, na=False)
+filtered = df.loc[mask]
+
+plt.figure(figsize=(8, 5))
+plt.scatter(filtered['SALARY'], filtered['COMMISSION_PCT'])
+plt.xlabel('Salary')
+plt.ylabel('Commission Pct')
+plt.tight_layout()
+```
+
+### QUERY 1465:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/Student.csv')
+df['Age'] = pd.to_numeric(df['Age'], errors='coerce')
+grouped = df.groupby('Major')['Age'].agg(['mean', 'min']).dropna()
+
+plt.figure(figsize=(8, 5))
+plt.scatter(grouped['mean'], grouped['min'])
+plt.xlabel('Average Age')
+plt.ylabel('Minimum Age')
+plt.tight_layout()
+```
+
+### QUERY 1611:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/employees.csv')
+df['SALARY'] = pd.to_numeric(df['SALARY'], errors='coerce')
+df['COMMISSION_PCT'] = pd.to_numeric(df['COMMISSION_PCT'], errors='coerce')
+df['DEPARTMENT_ID'] = pd.to_numeric(df['DEPARTMENT_ID'], errors='coerce')
+
+filtered = df[
+    ((df['SALARY'].between(8000, 12000)) & df['COMMISSION_PCT'].notna()) |
+    (df['DEPARTMENT_ID'] != 40)
+]
+
+plt.figure(figsize=(8, 5))
+plt.scatter(filtered['SALARY'], filtered['COMMISSION_PCT'])
+plt.xlabel('Salary')
+plt.ylabel('Commission Pct')
+plt.tight_layout()
+```
+
+### QUERY 62:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/Student.csv')
+df['Age'] = pd.to_numeric(df['Age'], errors='coerce')
+age_counts = df.groupby('Age').size().dropna()
+
+plt.figure(figsize=(8, 5))
+plt.scatter(age_counts.index, age_counts.values)
+plt.xlabel('Age')
+plt.ylabel('Number of Students')
+plt.tight_layout()
+```
+
+### QUERY 1741:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/employees.csv')
+df['SALARY'] = pd.to_numeric(df['SALARY'], errors='coerce')
+df['COMMISSION_PCT'] = pd.to_numeric(df['COMMISSION_PCT'], errors='coerce')
+
+plt.figure(figsize=(8, 5))
+plt.scatter(df['SALARY'], df['COMMISSION_PCT'])
+plt.xlabel('Salary')
+plt.ylabel('Commission Pct')
+plt.tight_layout()
+```

@@ -1,0 +1,77 @@
+### QUERY 1968:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Rooms.csv').to_sql('Rooms', con, index=False)
+df = pd.read_sql_query('SELECT decor , AVG(basePrice) FROM Rooms GROUP BY decor', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```
+
+### QUERY 3215:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/people.csv').to_sql('people', con, index=False)
+df = pd.read_sql_query('SELECT Country , COUNT(*) FROM people GROUP BY Country', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```
+
+### QUERY 747:2
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Documents.csv').to_sql('Documents', con, index=False)
+pd.read_csv('/data/Paragraphs.csv').to_sql('Paragraphs', con, index=False)
+df = pd.read_sql_query("SELECT T2.Paragraph_Text , COUNT(*) FROM Documents AS T1 JOIN Paragraphs AS T2 ON T1.Document_ID = T2.Document_ID WHERE T1.Document_Name = 'Customer reviews' GROUP BY T2.Paragraph_Text", con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```
+
+### QUERY 487:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/mountain.csv').to_sql('mountain', con, index=False)
+pd.read_csv('/data/climber.csv').to_sql('climber', con, index=False)
+df = pd.read_sql_query('SELECT T1.Name , COUNT(*) FROM mountain AS T1 JOIN climber AS T2 ON T1.Mountain_ID = T2.Mountain_ID GROUP BY T1.Name', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```
+
+### QUERY 2787:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Player.csv').to_sql('Player', con, index=False)
+pd.read_csv('/data/Tryout.csv').to_sql('Tryout', con, index=False)
+df = pd.read_sql_query('SELECT T2.pPos , MIN(T1.HS) FROM Player AS T1 JOIN Tryout AS T2 ON T1.pID = T2.pID GROUP BY T2.pPos', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```
