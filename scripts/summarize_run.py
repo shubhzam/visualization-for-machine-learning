@@ -7,7 +7,13 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import web_chat
+
 ORDER = ['pass', 'invalid', 'unparseable', 'illegal_chart', 'illegal_data', 'illegal_order']
+
+
+def csv_names(code):
+    return re.findall(r'/data/([A-Za-z0-9_\-]+)\.csv', code)
 
 
 def mcnemar(b, c):
@@ -122,13 +128,37 @@ def main():
         parts = [f'{v}: {pct(*groups[v])}' for v in sorted(groups, key=str)]
         lines.append(f'- {feature}: ' + '; '.join(parts))
 
-    lines += ['', '## Code that reads a CSV it was not given (names compared ignoring case)', '']
+    owner = {c['query_id']: {Path(t).stem.lower() for t in c['tables']} for c in cases}
+    lines += ['', '## Code that names a CSV it was not given', '',
+              'Names are compared ignoring case. "Run failed" means the sandbox stopped because that file was missing.', '']
     for c in cases:
-        given = {Path(t).stem.lower() for t in c['tables']}
-        read = {t.lower() for t in re.findall(r'/data/([A-Za-z0-9_\-]+)\.csv', c['attempts'][-1]['code'])}
-        if read - given:
-            lines.append(f"- {c['model']} {c['strategy']} {c['query_id']} ({c['outcome']}): reads "
-                         f"{', '.join(sorted(read - given))}; given {', '.join(sorted(given))}")
+        named = {t.lower() for t in csv_names(c['attempts'][-1]['code'])} - owner[c['query_id']]
+        if named:
+            error = (c['attempts'][-1]['execution'].get('error') or '').lower()
+            hit = sorted(t for t in named if f"no such file or directory: '/data/{t}.csv'" in error)
+            lines.append(f"- {c['model']} {c['strategy']} {c['query_id']} ({c['outcome']}): names {', '.join(sorted(named))}; "
+                         f"given {', '.join(sorted(owner[c['query_id']]))}; "
+                         + (f"run failed on {', '.join(hit)}" if hit else 'run did not fail on it'))
+
+    lines += ['', "## Answers in one call that read another query's table or repeat another answer", '']
+    found = []
+    for batch in sorted((args.run / 'responses').glob('*/*/batch_*.txt')):
+        prompt = batch.with_name(batch.stem.replace('batch', 'prompt') + '.md')
+        members = list(web_chat.parse_reply(prompt.read_text(encoding='utf-8')))
+        codes = {}
+        for q, answer in web_chat.parse_reply(batch.read_text(encoding='utf-8')).items():
+            block = re.search(r'```(?:python)?\s*\n(.*?)```', answer, re.S)
+            if q in members and block:
+                codes[q] = block.group(1).strip()
+        for q, code in codes.items():
+            named = {t.lower() for t in csv_names(code)} - owner[q]
+            others = sorted(m for m in members if m != q and named & owner.get(m, set()))
+            twins = sorted(m for m, other in codes.items() if m != q and other == code)
+            notes = ([f'reads a table given to {", ".join(others)}'] if others else []) + \
+                    ([f'same code as {", ".join(twins)}'] if twins else [])
+            if notes:
+                found.append(f'- {batch.parent.parent.name} {batch.parent.name} {batch.stem} {q}: ' + '; '.join(notes))
+    lines += found or ['- none']
 
     raw = json.loads((args.dataset / 'visEval.json').read_text(encoding='utf-8'))
     db_tables = json.loads((args.dataset / 'databases' / 'db_tables.json').read_text(encoding='utf-8'))
