@@ -53,6 +53,7 @@ PROVIDERS = {
     'openai': ('OPENAI_API_KEY', 'https://api.openai.com/v1/chat/completions', 'CHARTBREAK_OPENAI_URL'),
     'gemini': ('GEMINI_API_KEY', 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
                'CHARTBREAK_GEMINI_URL'),
+    'vllm': ('VLLM_API_KEY', 'http://localhost:8000/v1/chat/completions', 'CHARTBREAK_VLLM_URL'),
 }
 # out of credit means stop, not retry
 OUT_OF_MONEY = ('insufficient_quota', 'credit balance', 'billing', 'exceeded your current quota')
