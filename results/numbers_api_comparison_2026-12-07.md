@@ -54,20 +54,34 @@ Written by scripts/summarize_run.py from dashboard.json and paired_evaluation.js
 - binning: False: 631/744 (84.8%); True: 36/96 (37.5%)
 - three_channels: False: 396/480 (82.5%); True: 271/360 (75.3%)
 
-## Code that reads a CSV it was not given (names compared ignoring case)
+## Code that names a CSV it was not given
 
-- claude-haiku-5-5-api S2 1632@y_name@ASC:2 (invalid): reads appointment, physician; given departments, employees
-- claude-haiku-5-5-api S2 942@x_name@DESC:0 (illegal_data): reads account; given accounts
-- gemini-3.8-flash-api S1 1746@x_name@ASC:1 (illegal_data): reads job_history; given employees
-- gemini-3.8-flash-api S1 1741:0 (illegal_data): reads job_history; given employees
-- gemini-3.8-flash-api S2 1741:0 (illegal_data): reads job_history; given employees
-- gemini-3.8-flash-api S3 1746@x_name@ASC:1 (illegal_data): reads job_history; given employees
-- gemini-3.8-flash-api S3 1741:0 (illegal_data): reads job_history; given employees
-- gemini-3.8-flash-api S4 1746@x_name@ASC:1 (illegal_data): reads job_history; given employees
-- gemini-3.8-flash-api S4 1741:0 (illegal_data): reads job_history; given employees
-- gpt-6-luna-api S2 2781:0 (invalid): reads hiring; given player, player_attributes
-- gpt-6-luna-api S2 1349@x_name@ASC:0 (invalid): reads game; given hiring
-- gpt-6-luna-api S4 1741:0 (illegal_data): reads job_history; given employees
+Names are compared ignoring case. "Run failed" means the sandbox stopped because that file was missing.
+
+- claude-haiku-5-5-api S2 1632@y_name@ASC:2 (invalid): names appointment, physician; given departments, employees; run failed on physician
+- claude-haiku-5-5-api S2 942@x_name@DESC:0 (illegal_data): names account; given accounts; run did not fail on it
+- gemini-3.8-flash-api S1 1746@x_name@ASC:1 (illegal_data): names job_history; given employees; run did not fail on it
+- gemini-3.8-flash-api S1 1741:0 (illegal_data): names job_history; given employees; run did not fail on it
+- gemini-3.8-flash-api S2 1741:0 (illegal_data): names job_history; given employees; run did not fail on it
+- gemini-3.8-flash-api S3 1746@x_name@ASC:1 (illegal_data): names job_history; given employees; run did not fail on it
+- gemini-3.8-flash-api S3 1741:0 (illegal_data): names job_history; given employees; run did not fail on it
+- gemini-3.8-flash-api S4 1746@x_name@ASC:1 (illegal_data): names job_history; given employees; run did not fail on it
+- gemini-3.8-flash-api S4 1741:0 (illegal_data): names job_history; given employees; run did not fail on it
+- gpt-6-luna-api S2 2781:0 (invalid): names hiring; given player, player_attributes; run failed on hiring
+- gpt-6-luna-api S2 1349@x_name@ASC:0 (invalid): names game; given hiring; run failed on game
+- gpt-6-luna-api S4 1741:0 (illegal_data): names job_history; given employees; run did not fail on it
+
+## Answers in one call that read another query's table or repeat another answer
+
+- gemini-3.8-flash S2 batch_08 1746@x_name@ASC:1: same code as 1869@x_name@ASC:0
+- gemini-3.8-flash S2 batch_08 1869@x_name@ASC:0: same code as 1746@x_name@ASC:1
+- gpt-6-luna S1 batch_04 1746@x_name@ASC:1: same code as 1869@x_name@ASC:0
+- gpt-6-luna S1 batch_04 1869@x_name@ASC:0: same code as 1746@x_name@ASC:1
+- gpt-6-luna S2 batch_03 2781:0: reads a table given to 1349@x_name@ASC:0
+- gpt-6-luna S2 batch_03 1349@x_name@ASC:0: reads a table given to 1484@x_name@ASC:0; same code as 1484@x_name@ASC:0
+- gpt-6-luna S2 batch_03 1484@x_name@ASC:0: same code as 1349@x_name@ASC:0
+- gpt-6-luna S2 batch_08 1746@x_name@ASC:1: same code as 1869@x_name@ASC:0
+- gpt-6-luna S2 batch_08 1869@x_name@ASC:0: same code as 1746@x_name@ASC:1
 
 ## SQL that reads a table VisEval does not give the model
 
