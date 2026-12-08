@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChartBreak</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>ChartBreak: what each prompting strategy fixes and breaks</h1>
+    <p id="subtitle"></p>
+    <div id="legend"></div>
+  </header>
+  <p id="status">Loading the results and D3...</p>
+  <main>
+    <div class="column">
+      <section id="v1">
+        <h2>V1 · Pass rate by model and strategy</h2>
+        <p class="hint">Click a cell to set A, shift-click to set B.</p>
+        <div class="chart"></div>
+      </section>
+      <section id="v2">
+        <h2>V2 · Pass rate by query feature (A over B)</h2>
+        <p class="hint">Click a row to restrict V3 and V4 to it. Hatched: fewer than 10 charts.</p>
+        <div class="chart"></div>
+      </section>
+    </div>
+    <div class="column">
+      <section id="v3">
+        <h2>V3 · Flip view: A to B, query by query</h2>
+        <div class="hint" id="v3-head"></div>
+        <div class="chart"></div>
+      </section>
+      <section id="v4-list">
+        <h2>V4 · Queries</h2>
+        <p class="hint" id="list-head"></p>
+        <ol class="list"></ol>
+      </section>
+    </div>
+    <section id="case"></section>
+  </main>
+  <footer id="footer"></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
