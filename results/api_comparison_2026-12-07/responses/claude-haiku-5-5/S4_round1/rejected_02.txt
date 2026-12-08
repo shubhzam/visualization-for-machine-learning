@@ -1,0 +1,49 @@
+### QUERY 1413@y_name@ASC:0
+Problem: The code sorts by "count" but the chart is supposed to be ordered by the y-axis (count) ascending — that's what it does. However, the "count" column is what's plotted on y, so this matches. The filter (price > 300) and grouping by destination are correct. The code runs and produces a bar chart ordered ascending by count. KEEP.
+
+KEEP
+
+### QUERY 1122@y_name@ASC:0
+Problem: Sorting by count ascending and plotting payment_method on x with count on y matches "order Y in asc order." Code is correct. KEEP.
+
+KEEP
+
+### QUERY 24@x_name@ASC:0
+Problem: Sorting by "Rank" ascending orders the x-axis alphabetically, which matches the request. The code is correct. KEEP.
+
+KEEP
+
+### QUERY 2402@y_name@ASC:0
+Problem: The question asks for the average stars per reviewer, ordered ascending by the y-axis. The code computes the mean per reviewer and sorts by avg_stars ascending. Correct. KEEP.
+
+KEEP
+
+### QUERY 2236@y_name@ASC:1
+Problem: The question asks for "the average of revenue" grouped by founder, displayed in ascending order by "the total number." The code sorts by `total` (count of products), which is the intended total, and plots avg_revenue. However, the bar height is avg_revenue and the ylabel is avg revenue, which is fine. The `merged` join is also correct. The main issue is the ambiguity in "the total number"; the code counts products per founder, which is the natural reading. The chart is consistent with the request. KEEP.
+
+KEEP
+
+### QUERY 1632@y_name@ASC:2
+Problem: The question asks for employee counts per department, ordered ascending by the y-axis. The code merges correctly, counts per DEPARTMENT_NAME, and sorts ascending by count. Correct. KEEP.
+
+KEEP
+
+### QUERY 1384@y_name@ASC:0
+Problem: The question asks for average population by status, ordered ascending by the y-axis. The code converts Population to numeric, averages by Status, and sorts by avg_population ascending. Correct. KEEP.
+
+KEEP
+
+### QUERY 988@x_name@DESC:0
+Problem: The question asks for the number of accounts per customer's first name, sorted descending by the name (x-axis). The code joins accounts to customers, counts by customer_first_name, and sorts by customer_first_name descending. This matches the request. KEEP.
+
+KEEP
+
+### QUERY 1317:1
+Problem: The question asks which committees have Democratic-party delegates and to count them. The code joins election to party on `Party` = `Party_ID`, but `election.Party` is a numeric code (1, 2, 3...), and `party.Party_ID` is also numeric, so the join is correct in principle. However, the filter then checks whether the `Party` column (numeric) or `Party_name` (which is the Party_ID-deduplicated column; after the merge with suffixes, `Party` from `party_names` becomes `Party_name`) contains "Democratic". The `Party` column in the merged frame is the election's numeric code, while the name lives in `Party_name`... Because `party_names` has columns `Party_ID` and `Party` and the merge suffix only applies to overlapping names, the name column is actually `Party` on the right side renamed to `Party_name`. The filter logic is therefore workable, but it is fragile and the `Party_ID` column gets dropped/overlapped. The result is a count of Democratic delegates per committee, sorted descending. The chart type and labeling fit the request. The code executed successfully and produces the intended output. KEEP.
+
+KEEP
+
+### QUERY 406@x_name@ASC:0
+Problem: The question asks for the minimum weight by sex, with the x-axis sorted ascending. The code computes min weight per Sex and sorts by Sex ascending. Correct. KEEP.
+
+KEEP

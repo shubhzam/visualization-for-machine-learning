@@ -1,0 +1,44 @@
+### QUERY 2600@y_name@ASC:0
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+catalogs = pd.read_csv("/data/Catalogs.csv")
+structure = pd.read_csv("/data/Catalog_Structure.csv")
+
+catalogs["date_of_publication"] = pd.to_datetime(catalogs["date_of_publication"], errors="coerce")
+catalogs["catalog_id"] = catalogs["catalog_id"].astype(str)
+structure["catalog_id"] = structure["catalog_id"].astype(str)
+structure["catalog_level_number"] = pd.to_numeric(structure["catalog_level_number"], errors="coerce")
+
+merged = catalogs.merge(structure[["catalog_id", "catalog_level_number"]], on="catalog_id", how="inner")
+merged = merged[merged["catalog_level_number"] > 5].dropna(subset=["date_of_publication"])
+
+merged["pub_year"] = merged["date_of_publication"].dt.year
+
+counts = (
+    merged.groupby(["pub_year", "catalog_name"])["catalog_id"]
+    .nunique()
+    .unstack(fill_value=0)
+    .sort_index(ascending=True)
+)
+counts = counts[sorted(counts.columns)]
+
+fig, ax = plt.subplots(figsize=(10, 6))
+bottom = None
+for name in counts.columns:
+    ax.bar(
+        counts.index.astype(str),
+        counts[name],
+        bottom=bottom,
+        label=name,
+    )
+    bottom = counts[name] if bottom is None else bottom + counts[name]
+
+ax.set_xlabel("Publication Year")
+ax.set_ylabel("Number of Catalogs")
+ax.set_title("Catalogs with Catalog Level Number > 5 by Publication Year")
+ax.legend(title="Catalog Name", bbox_to_anchor=(1.02, 1), loc="upper left")
+fig.tight_layout()
+```

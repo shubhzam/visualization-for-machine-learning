@@ -12,3 +12,6 @@ data/visEval_dataset/
 .env.*
 !.env.example
 *.executed.ipynb
+
+# API comparison runs (raw responses, progress db)
+api_runs/

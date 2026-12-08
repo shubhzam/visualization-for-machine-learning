@@ -1,0 +1,108 @@
+### QUERY 1214:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/Dorm.csv')
+df['student_capacity'] = pd.to_numeric(df['student_capacity'], errors='coerce')
+summary = df.groupby('gender').agg(
+    dorm_count=('dormid', 'count'),
+    total_capacity=('student_capacity', 'sum')
+).reset_index()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for gender, group in summary.groupby('gender'):
+    ax.scatter(group['dorm_count'], group['total_capacity'], label=str(gender), s=70)
+ax.set_xlabel('Number of dorms')
+ax.set_ylabel('Total capacity')
+ax.set_title('Number of dorms vs. total capacity by gender')
+ax.legend(title='Gender')
+plt.tight_layout()
+```
+
+### QUERY 539:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/STUDENT.csv')
+df['STU_GPA'] = pd.to_numeric(df['STU_GPA'], errors='coerce')
+summary = df.groupby('DEPT_CODE')['STU_GPA'].agg(
+    average_gpa='mean',
+    maximum_gpa='max'
+).reset_index()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for dept, group in summary.groupby('DEPT_CODE'):
+    ax.scatter(group['average_gpa'], group['maximum_gpa'], label=str(dept), s=70)
+ax.set_xlabel('Average GPA')
+ax.set_ylabel('Maximum GPA')
+ax.set_title('Average vs. maximum GPA by department')
+ax.legend(title='Department code', bbox_to_anchor=(1.02, 1), loc='upper left')
+plt.tight_layout()
+```
+
+### QUERY 2299:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+products = pd.read_csv('/data/Products.csv')
+manufacturers = pd.read_csv('/data/Manufacturers.csv')
+df = products.merge(manufacturers, left_on='Manufacturer', right_on='Code', how='inner')
+df['Price'] = pd.to_numeric(df['Price'], errors='coerce')
+df['Revenue'] = pd.to_numeric(df['Revenue'], errors='coerce')
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for founder, group in df.groupby('Founder'):
+    ax.scatter(group['Price'], group['Revenue'], label=str(founder), s=60)
+ax.set_xlabel('Product price')
+ax.set_ylabel('Manufacturer revenue')
+ax.set_title('Product price vs. manufacturer revenue by founder')
+ax.legend(title='Founder', bbox_to_anchor=(1.02, 1), loc='upper left')
+plt.tight_layout()
+```
+
+### QUERY 2550:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/Pets.csv')
+df['pet_age'] = pd.to_numeric(df['pet_age'], errors='coerce')
+summary = df.groupby('PetType')['pet_age'].agg(
+    average_age='mean',
+    maximum_age='max'
+).reset_index()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for pet_type, group in summary.groupby('PetType'):
+    ax.scatter(group['average_age'], group['maximum_age'], label=str(pet_type), s=70)
+ax.set_xlabel('Average age')
+ax.set_ylabel('Maximum age')
+ax.set_title('Average vs. maximum age by pet type')
+ax.legend(title='Pet type')
+plt.tight_layout()
+```
+
+### QUERY 1973:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/Rooms.csv')
+df['basePrice'] = pd.to_numeric(df['basePrice'], errors='coerce')
+summary = df.groupby('decor')['basePrice'].agg(
+    average_baseprice='mean',
+    minimum_baseprice='min'
+).reset_index()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for decor, group in summary.groupby('decor'):
+    ax.scatter(group['average_baseprice'], group['minimum_baseprice'], label=str(decor), s=70)
+ax.set_xlabel('Average base price')
+ax.set_ylabel('Minimum base price')
+ax.set_title('Average vs. minimum base price by decor')
+ax.legend(title='Decor')
+plt.tight_layout()
+```

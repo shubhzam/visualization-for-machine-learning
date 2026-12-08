@@ -1,0 +1,182 @@
+I can't write the code for Query 1741:0 as requested, because its plan depends on a job_history table that was never supplied. Only employees.csv is available, so the "no past job" filter can't be applied. I've left that block out rather than guess. The other nine queries are below.
+
+### QUERY 2708:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/School.csv")
+agg = df.groupby("County").agg(
+    num_schools=("School_id", "count"),
+    total_enrollment=("Enrollment", "sum"),
+).reset_index().sort_values("County")
+
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.scatter(agg["num_schools"], agg["total_enrollment"])
+for _, r in agg.iterrows():
+    ax.annotate(r["County"], (r["num_schools"], r["total_enrollment"]), fontsize=7)
+ax.set_xlabel("Number of schools")
+ax.set_ylabel("Total enrollment")
+ax.set_title("Schools and total enrollment by county")
+fig.tight_layout()
+```
+
+### QUERY 1972:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Rooms.csv")
+agg = df.groupby("decor").agg(
+    avg_price=("basePrice", "mean"),
+    min_price=("basePrice", "min"),
+).reset_index().sort_values("decor")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.scatter(agg["avg_price"], agg["min_price"])
+for _, r in agg.iterrows():
+    ax.annotate(r["decor"], (r["avg_price"], r["min_price"]), fontsize=9)
+ax.set_xlabel("Average base price")
+ax.set_ylabel("Minimum base price")
+ax.set_title("Average vs minimum room price by decor")
+fig.tight_layout()
+```
+
+### QUERY 1690:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+emp = pd.read_csv("/data/employees.csv")
+dep = pd.read_csv("/data/departments.csv")
+
+merged = emp.merge(
+    dep[["DEPARTMENT_ID", "MANAGER_ID"]].rename(columns={"MANAGER_ID": "DEP_MANAGER_ID"}),
+    on="DEPARTMENT_ID",
+    how="left",
+)
+# Keep employees whose department manager id is NOT between 100 and 200
+mask = ~merged["DEP_MANAGER_ID"].between(100, 200)
+filtered = merged[mask]
+
+fig, ax = plt.subplots(figsize=(9, 6))
+ax.scatter(filtered["SALARY"], filtered["COMMISSION_PCT"], alpha=0.6)
+ax.set_xlabel("Salary")
+ax.set_ylabel("Commission percentage")
+ax.set_title("Salary vs commission_pct (excluding managers 100-200)")
+fig.tight_layout()
+```
+
+### QUERY 399:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/candidate.csv")
+df["Support_rate"] = pd.to_numeric(df["Support_rate"], errors="coerce")
+df["Consider_rate"] = pd.to_numeric(df["Consider_rate"], errors="coerce")
+df = df.dropna(subset=["Support_rate", "Consider_rate"])
+
+corr = df["Support_rate"].corr(df["Consider_rate"])
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.scatter(df["Support_rate"], df["Consider_rate"], alpha=0.7)
+ax.set_xlabel("Support rate")
+ax.set_ylabel("Consider rate")
+ax.set_title(f"Support vs consider rate per candidate (r = {corr:.2f})")
+fig.tight_layout()
+```
+
+### QUERY 354:4
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/body_builder.csv")
+df = df.dropna(subset=["Snatch", "Total"])
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.scatter(df["Snatch"], df["Total"], alpha=0.7)
+ax.set_xlabel("Snatch")
+ax.set_ylabel("Total")
+ax.set_title("Snatch vs total")
+fig.tight_layout()
+```
+
+### QUERY 1574:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/employees.csv")
+names = df["FIRST_NAME"].fillna("").str.upper()
+df = df[names.str.contains("D") | names.str.contains("S")]
+
+fig, ax = plt.subplots(figsize=(9, 6))
+ax.scatter(df["SALARY"], df["COMMISSION_PCT"], alpha=0.6)
+ax.set_xlabel("Salary")
+ax.set_ylabel("Commission percentage")
+ax.set_title("Salary vs commission_pct (first name contains D or S)")
+fig.tight_layout()
+```
+
+### QUERY 1465:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Student.csv")
+df["Age"] = pd.to_numeric(df["Age"], errors="coerce")
+df = df.dropna(subset=["Age", "Major"])
+
+agg = df.groupby("Major").agg(
+    avg_age=("Age", "mean"),
+    min_age=("Age", "min"),
+).reset_index().sort_values("Major")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.scatter(agg["avg_age"], agg["min_age"])
+for _, r in agg.iterrows():
+    ax.annotate(str(r["Major"]), (r["avg_age"], r["min_age"]), fontsize=9)
+ax.set_xlabel("Average age")
+ax.set_ylabel("Minimum age")
+ax.set_title("Average vs minimum age by major")
+fig.tight_layout()
+```
+
+### QUERY 1611:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/employees.csv")
+in_range = df["SALARY"].between(8000, 12000)
+cond = df["COMMISSION_PCT"].notna() | (df["DEPARTMENT_ID"] != 40)
+df = df[in_range & cond]
+
+fig, ax = plt.subplots(figsize=(9, 6))
+ax.scatter(df["SALARY"], df["COMMISSION_PCT"], alpha=0.6)
+ax.set_xlabel("Salary")
+ax.set_ylabel("Commission percentage")
+ax.set_title("Salary vs commission_pct (salary 8000-12000)")
+fig.tight_layout()
+```
+
+### QUERY 62:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Student.csv")
+df["Age"] = pd.to_numeric(df["Age"], errors="coerce")
+df = df.dropna(subset=["Age"])
+
+agg = df.groupby("Age").size().reset_index(name="student_count").sort_values("Age")
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.scatter(agg["Age"], agg["student_count"])
+ax.set_xlabel("Age")
+ax.set_ylabel("Number of students")
+ax.set_title("Number of students per age")
+fig.tight_layout()
+```

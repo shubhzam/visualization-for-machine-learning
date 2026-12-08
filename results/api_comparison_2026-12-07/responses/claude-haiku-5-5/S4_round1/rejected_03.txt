@@ -1,0 +1,49 @@
+### QUERY 1413@y_name@ASC:0
+The code counts flights per destination with price > 300 and sorts ascending by count, but the sort is applied to the "count" column while the chart is requested by total number ordered ascending on the y-axis. The bars are plotted in count order, which matches the request. The code produces one figure, does not call show/savefig, and the output is correct.
+
+KEEP
+
+### QUERY 1122@y_name@ASC:0
+Counts customers per payment method and sorts ascending by count. This matches "order Y in asc order" with a bar chart. Single figure, no forbidden calls.
+
+KEEP
+
+### QUERY 24@x_name@ASC:0
+Counts faculty per rank and sorts ascending by Rank (x axis). This matches the request. Single figure, valid code.
+
+KEEP
+
+### QUERY 2402@y_name@ASC:0
+Computes average stars per reviewer by joining Rating to Reviewer, sorts ascending by average. The request is for ordering by the y-axis (average stars) ascending, which is what the code does. The code runs and produces one figure.
+
+KEEP
+
+### QUERY 2236@y_name@ASC:1
+The question asks for the average of revenue grouped by founder, displayed with the total number sorted ascending. The code sorts by "total" (product count), which is consistent with "total number in asc," and plots avg_revenue as bar heights. The ordering uses the product count, which is what the request specifies. The code runs successfully, so no change is needed.
+
+KEEP
+
+### QUERY 1632@y_name@ASC:2
+The request is department names with employee counts, bar chart, sorted ascending on the y-axis. The code merges employees to departments, counts per DEPARTMENT_NAME, and sorts ascending by count. This matches the request.
+
+KEEP
+
+### QUERY 1384@y_name@ASC:0
+Average population per status, sorted ascending by the average. The code handles numeric coercion and sorts by avg_population ascending, matching the request. One figure, valid.
+
+KEEP
+
+### QUERY 988@x_name@DESC:0
+The request is a count of accounts per customer, grouped by customer first name, sorted descending by the name (the x axis). The code sorts by `customer_first_name` descending, which matches the x-axis request. The merge and count are correct. Execution succeeded, so no change is needed.
+
+KEEP
+
+### QUERY 1317:1
+The question asks which committees have Democratic delegates and counts them. The code maps the Party field in election.csv to party names by merging on Party_ID, then filters rows whose party name contains "Democratic." The Party column in election.csv holds numeric IDs, so merging and then matching the name is the right approach, and the merged Party_name column reflects the party label. The output counts by Committee and sorts descending, which is a reasonable default for a count chart.
+
+KEEP
+
+### QUERY 406@x_name@ASC:0
+Minimum weight per sex, sorted ascending by the x-axis (Sex). Weight is coerced to numeric, grouped by Sex with min, and plotted. This matches the request.
+
+KEEP

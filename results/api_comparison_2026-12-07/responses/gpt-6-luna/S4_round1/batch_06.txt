@@ -1,0 +1,56 @@
+### QUERY 2708:1
+KEEP
+
+### QUERY 1972:0
+KEEP
+
+### QUERY 1690:3
+KEEP
+
+### QUERY 399:1
+KEEP
+
+### QUERY 354:4
+KEEP
+
+### QUERY 1574:3
+KEEP
+
+### QUERY 1465:0
+KEEP
+
+### QUERY 1611:2
+KEEP
+
+### QUERY 62:0
+KEEP
+
+### QUERY 1741:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+employees = pd.read_csv("/data/employees.csv")
+employees["SALARY"] = pd.to_numeric(employees["SALARY"], errors="coerce")
+employees["COMMISSION_PCT"] = pd.to_numeric(employees["COMMISSION_PCT"], errors="coerce")
+
+# The supplied tables do not include job history, so prior employment cannot
+# be determined from the available data. If a job-history table is supplied,
+# exclude employees appearing in it.
+try:
+    history = pd.read_csv("/data/job_history.csv")
+    history_ids = pd.to_numeric(history["EMPLOYEE_ID"], errors="coerce").dropna()
+    employee_ids = pd.to_numeric(employees["EMPLOYEE_ID"], errors="coerce")
+    employees = employees[~employee_ids.isin(history_ids)]
+except FileNotFoundError:
+    pass
+
+df = employees.dropna(subset=["SALARY", "COMMISSION_PCT"])
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.scatter(df["SALARY"], df["COMMISSION_PCT"], alpha=0.75)
+ax.set_xlabel("Salary")
+ax.set_ylabel("Commission percentage")
+ax.set_title("Salary vs. commission for employees with no recorded prior job")
+ax.grid(True, alpha=0.3)
+```

@@ -1,0 +1,99 @@
+### QUERY 540:2
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/STUDENT.csv').to_sql('STUDENT', con, index=False)
+df = pd.read_sql_query('SELECT DEPT_CODE, MAX(STU_GPA) AS max_gpa, MIN(STU_GPA) AS min_gpa FROM STUDENT GROUP BY DEPT_CODE', con)
+
+plt.figure(figsize=(8, 5))
+for dept, group in df.groupby('DEPT_CODE'):
+    plt.scatter(group['min_gpa'], group['max_gpa'], label=str(dept))
+
+plt.xlabel('Minimal STU GPA')
+plt.ylabel('Max STU GPA')
+plt.legend(title='DEPT_CODE')
+plt.tight_layout()
+```
+
+### QUERY 2745:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/captain.csv').to_sql('captain', con, index=False)
+df = pd.read_sql_query('SELECT Class, AVG(age) AS avg_age, MIN(age) AS min_age FROM captain GROUP BY Class', con)
+
+plt.figure(figsize=(8, 5))
+for cls, group in df.groupby('Class'):
+    plt.scatter(group['avg_age'], group['min_age'], label=str(cls))
+
+plt.xlabel('Average Age')
+plt.ylabel('Minimum Age')
+plt.legend(title='Class')
+plt.tight_layout()
+```
+
+### QUERY 387:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/people.csv').to_sql('people', con, index=False)
+df = pd.read_sql_query('SELECT Height, Weight, Sex FROM people', con)
+
+plt.figure(figsize=(8, 5))
+for sex, group in df.groupby('Sex'):
+    plt.scatter(group['Height'], group['Weight'], label=str(sex))
+
+plt.xlabel('Height')
+plt.ylabel('Weight')
+plt.legend(title='Sex')
+plt.tight_layout()
+```
+
+### QUERY 1241:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student.csv').to_sql('Student', con, index=False)
+df = pd.read_sql_query('SELECT Sex, MAX(Age) AS max_age, AVG(Age) AS avg_age FROM Student GROUP BY Sex', con)
+
+plt.figure(figsize=(8, 5))
+for sex, group in df.groupby('Sex'):
+    plt.scatter(group['max_age'], group['avg_age'], label=str(sex))
+
+plt.xlabel('Oldest Age')
+plt.ylabel('Average Age')
+plt.legend(title='Sex')
+plt.tight_layout()
+```
+
+### QUERY 2634:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Institution.csv').to_sql('Institution', con, index=False)
+df = pd.read_sql_query('SELECT Type, COUNT(*) AS count_val, SUM(Enrollment) AS sum_enrollment FROM Institution GROUP BY Type', con)
+
+plt.figure(figsize=(8, 5))
+for t, group in df.groupby('Type'):
+    plt.scatter(group['sum_enrollment'], group['count_val'], label=str(t))
+
+plt.xlabel('Sum Enrollment')
+plt.ylabel('Count(*)')
+plt.legend(title='Type')
+plt.tight_layout()
+```

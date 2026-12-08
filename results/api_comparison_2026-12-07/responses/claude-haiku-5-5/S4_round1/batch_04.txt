@@ -1,0 +1,49 @@
+### QUERY 4026:0
+Line chart of models launched per year colored by WiFi. Code groups by year and WiFi, plots lines per WiFi value, and the year is numeric. Matches the question.
+
+KEEP
+
+### QUERY 4029:0
+Question asks for count of players born 1980–1989 (including 1980, excluding 1990) by preferred foot, binned by birth year. The code filters birth_year 1980–1989 inclusive, reindexes to 1980–1989, and plots lines per preferred foot. Preferred foot is taken from the latest attribute row per player, which is a reasonable interpretation. Matches the question.
+
+KEEP
+
+### QUERY 2781:0
+Question asks for players with overall_rating >= 75 and a line chart of birth year trends by preferred foot. The code filters attribute rows to rating >= 75 before taking the latest row per player, so a player's preferred foot comes from a 75+ rated record. Birth year is derived correctly and lines are split by foot. Matches the question.
+
+KEEP
+
+### QUERY 1349@x_name@ASC:0
+Question asks for a line chart of counts of Start_from by year, grouped by Is_full_time, with x-axis ascending. The code counts by Start_from and Is_full_time, sorts ascending by index, and plots one line per full-time value. Matches the question.
+
+KEEP
+
+### QUERY 1484@x_name@ASC:0
+Question asks for number of games per season grouped by away team, as a grouped line chart with x-axis ascending. The code groups by Season and Away_team, sorts by season, and plots one line per away team. Matches the question.
+
+KEEP
+
+### QUERY 4008:0
+Question asks for the average horsepower trend for 4- and 6-cylinder cars from 1975 to 1979, colored by Cylinders. The code filters to those cylinder counts and years, averages horsepower by year and cylinder, and plots one line per cylinder count. Matches the question.
+
+KEEP
+
+### QUERY 2005:0
+Question asks for a line chart of payment amounts over time by payment method, ordered by payment date ascending. The code parses dates, sorts ascending, and plots one line per payment method. Matches the question.
+
+KEEP
+
+### QUERY 942@x_name@DESC:0
+Question asks for the number of accounts opened per year, grouped by other account details, with x-axis ascending. The code extracts the year, counts by year and other_account_details, sorts ascending, and plots one line per detail. Matches the question.
+
+KEEP
+
+### QUERY 4033:0
+Question asks for the maximum acceleration per year for cars with 4, 6, and 8 cylinders from 1973 to 1979 as a line chart. The code filters to those cylinder counts and years, takes the max acceleration by year and cylinder, and plots one line per cylinder count. Matches the question.
+
+KEEP
+
+### QUERY 4027:0
+Question asks for a line chart of the annual count of launched chip models colored by slots. The code groups by Launch_year and Slots, sorts by year, and plots one line per slot value. Matches the question.
+
+KEEP

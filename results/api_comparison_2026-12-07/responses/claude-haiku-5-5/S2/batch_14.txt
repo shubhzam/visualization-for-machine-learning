@@ -1,0 +1,86 @@
+### QUERY 2750:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/captain.csv').to_sql('captain', con, index=False)
+df = pd.read_sql_query('SELECT Class , Rank , COUNT(*) AS total FROM captain GROUP BY Class , Rank ORDER BY Class ASC', con)
+pivot = df.pivot(index='Class', columns='Rank', values='total').fillna(0)
+plt.figure(figsize=(8, 5))
+pivot.plot(kind='bar', stacked=True, ax=plt.gca())
+plt.xlabel('Class')
+plt.ylabel('Number of captains')
+plt.tight_layout()
+```
+
+### QUERY 4002:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student.csv').to_sql('Student', con, index=False)
+df = pd.read_sql_query('SELECT city_code , Sex , COUNT(*) AS total FROM Student GROUP BY city_code , Sex ORDER BY city_code ASC', con)
+pivot = df.pivot(index='city_code', columns='Sex', values='total').fillna(0)
+plt.figure(figsize=(8, 5))
+pivot.plot(kind='bar', stacked=True, ax=plt.gca())
+plt.xlabel('City')
+plt.ylabel('Number of students')
+plt.tight_layout()
+```
+
+### QUERY 194:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student_Addresses.csv').to_sql('Student_Addresses', con, index=False)
+df = pd.read_sql_query('SELECT date_address_to , other_details , monthly_rental FROM Student_Addresses', con)
+df['date_address_to'] = pd.to_datetime(df['date_address_to'])
+df['month'] = df['date_address_to'].dt.to_period('M').astype(str)
+pivot = df.pivot_table(index='month', columns='other_details', values='monthly_rental', aggfunc='sum', fill_value=0).sort_index()
+plt.figure(figsize=(8, 5))
+pivot.plot(kind='bar', stacked=True, ax=plt.gca())
+plt.xlabel('Month of date_address_to')
+plt.ylabel('Sum of monthly_rental')
+plt.tight_layout()
+```
+
+### QUERY 2755@x_name@DESC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/ship.csv').to_sql('ship', con, index=False)
+df = pd.read_sql_query('SELECT Nationality , Type , COUNT(*) AS total FROM ship GROUP BY Nationality , Type ORDER BY Nationality DESC', con)
+pivot = df.pivot(index='Nationality', columns='Type', values='total').fillna(0).sort_index(ascending=False)
+plt.figure(figsize=(8, 5))
+pivot.plot(kind='bar', stacked=True, ax=plt.gca())
+plt.xlabel('Nationality')
+plt.ylabel('Number of ships')
+plt.tight_layout()
+```
+
+### QUERY 4017:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/buildings.csv').to_sql('buildings', con, index=False)
+df = pd.read_sql_query('SELECT City , Status , COUNT(*) AS total FROM buildings WHERE Height >= 100 AND City IN ("Mexico City", "Monterrey") GROUP BY City , Status', con)
+pivot = df.pivot(index='City', columns='Status', values='total').fillna(0)
+plt.figure(figsize=(8, 5))
+pivot.plot(kind='bar', stacked=True, ax=plt.gca())
+plt.xlabel('City')
+plt.ylabel('Number of buildings')
+plt.tight_layout()
+```

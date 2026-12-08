@@ -1,0 +1,90 @@
+### QUERY 1214:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Dorm.csv').to_sql('Dorm', con, index=False)
+df = pd.read_sql_query('SELECT count(dormid), sum(student_capacity), gender FROM Dorm GROUP BY gender', con)
+
+plt.figure(figsize=(8, 5))
+for gender, group in df.groupby(df.columns[2]):
+    plt.scatter(group.iloc[:, 0], group.iloc[:, 1], label=str(gender))
+
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 539:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/STUDENT.csv').to_sql('STUDENT', con, index=False)
+df = pd.read_sql_query('SELECT avg(STU_GPA), max(STU_GPA), DEPT_CODE FROM STUDENT GROUP BY DEPT_CODE', con)
+
+plt.figure(figsize=(8, 5))
+for dept, group in df.groupby(df.columns[2]):
+    plt.scatter(group.iloc[:, 0], group.iloc[:, 1], label=str(dept))
+
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 2299:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Manufacturers.csv').to_sql('Manufacturers', con, index=False)
+pd.read_csv('/data/Products.csv').to_sql('Products', con, index=False)
+df = pd.read_sql_query('SELECT T2.Price, T1.Revenue, T1.Founder FROM Manufacturers AS T1 JOIN Products AS T2 ON T1.Code = T2.Manufacturer', con)
+
+plt.figure(figsize=(8, 5))
+for founder, group in df.groupby(df.columns[2]):
+    plt.scatter(group.iloc[:, 0], group.iloc[:, 1], label=str(founder))
+
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 2550:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Pets.csv').to_sql('Pets', con, index=False)
+df = pd.read_sql_query('SELECT avg(pet_age), max(pet_age), PetType FROM Pets GROUP BY PetType', con)
+
+plt.figure(figsize=(8, 5))
+for pet_type, group in df.groupby(df.columns[2]):
+    plt.scatter(group.iloc[:, 0], group.iloc[:, 1], label=str(pet_type))
+
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 1973:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Rooms.csv').to_sql('Rooms', con, index=False)
+df = pd.read_sql_query('SELECT min(basePrice), avg(basePrice), decor FROM Rooms GROUP BY decor', con)
+
+plt.figure(figsize=(8, 5))
+for decor, group in df.groupby(df.columns[2]):
+    plt.scatter(group.iloc[:, 0], group.iloc[:, 1], label=str(decor))
+
+plt.legend()
+plt.tight_layout()
+```

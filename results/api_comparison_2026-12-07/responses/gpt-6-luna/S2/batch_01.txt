@@ -1,0 +1,80 @@
+### QUERY 1413@y_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/flight.csv')
+df['price'] = pd.to_numeric(df['price'], errors='coerce')
+counts = (
+    df[df['price'] > 300]
+    .groupby('destination')
+    .size()
+    .sort_values(ascending=True)
+)
+plt.figure(figsize=(8, 5))
+plt.bar(counts.index.astype(str), counts.values)
+plt.xlabel('Destination city')
+plt.ylabel('Number of flights priced over 300')
+plt.tight_layout()
+```
+
+### QUERY 1122@y_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/Customers.csv')
+counts = df.groupby('payment_method_code').size().sort_values(ascending=True)
+plt.figure(figsize=(8, 5))
+plt.bar(counts.index.astype(str), counts.values)
+plt.xlabel('Payment method')
+plt.ylabel('Number of customers')
+plt.tight_layout()
+```
+
+### QUERY 24@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/Faculty.csv')
+counts = df.groupby('Rank').size().sort_index(ascending=True)
+plt.figure(figsize=(8, 5))
+plt.bar(counts.index.astype(str), counts.values)
+plt.xlabel('Faculty rank')
+plt.ylabel('Number of faculty members')
+plt.tight_layout()
+```
+
+### QUERY 2402@y_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+reviewers = pd.read_csv('/data/Reviewer.csv')
+ratings = pd.read_csv('/data/Rating.csv')
+df = ratings.merge(reviewers, on='rID')
+averages = df.groupby('name')['stars'].mean().sort_values(ascending=True)
+plt.figure(figsize=(8, 5))
+plt.bar(averages.index.astype(str), averages.values)
+plt.xlabel('Reviewer')
+plt.ylabel('Average stars awarded')
+plt.tight_layout()
+```
+
+### QUERY 2236@y_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+manufacturers = pd.read_csv('/data/Manufacturers.csv')
+products = pd.read_csv('/data/Products.csv')
+df = products.merge(manufacturers, left_on='Manufacturer', right_on='Code')
+df['Revenue'] = pd.to_numeric(df['Revenue'], errors='coerce')
+averages = df.groupby('Founder')['Revenue'].mean().sort_values(ascending=True)
+plt.figure(figsize=(8, 5))
+plt.bar(averages.index.astype(str), averages.values)
+plt.xlabel('Founder')
+plt.ylabel('Average revenue')
+plt.tight_layout()
+```

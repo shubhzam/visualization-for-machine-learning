@@ -1,0 +1,262 @@
+### QUERY 1082:1
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+people = pd.read_csv("/data/people.csv")
+debate_people = pd.read_csv("/data/debate_people.csv")
+
+people["People_ID"] = people["People_ID"].astype(str)
+debate_people["Affirmative"] = debate_people["Affirmative"].astype(str)
+
+merged = debate_people.merge(
+    people, left_on="Affirmative", right_on="People_ID", how="inner"
+)
+counts = (
+    merged.groupby("Name").size().reset_index(name="Count")
+)
+counts = counts.sort_values(by="Count", ascending=False)
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.pie(
+    counts["Count"],
+    labels=counts["Name"],
+    autopct="%1.1f%%",
+    startangle=140,
+)
+ax.set_title("Affirmative Debates by Person")
+plt.tight_layout()
+```
+
+### QUERY 2350:0
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+photos = pd.read_csv("/data/photos.csv")
+
+color_counts = photos["color"].value_counts()
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.pie(
+    color_counts.values,
+    labels=color_counts.index,
+    autopct="%1.1f%%",
+    startangle=140,
+)
+ax.set_title("Distribution of Photo Color Schemes")
+plt.tight_layout()
+```
+
+### QUERY 2564:0
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+screen_mode = pd.read_csv("/data/screen_mode.csv")
+phone = pd.read_csv("/data/phone.csv")
+
+graphics_screens = screen_mode[
+    screen_mode["Type"].astype(str).str.strip().str.lower() == "graphics"
+].copy()
+
+graphics_screens["Graphics_mode"] = pd.to_numeric(
+    graphics_screens["Graphics_mode"], errors="coerce"
+)
+phone["screen_mode"] = pd.to_numeric(phone["screen_mode"], errors="coerce")
+
+merged = phone.merge(
+    graphics_screens, left_on="screen_mode", right_on="Graphics_mode", how="inner"
+)
+chip_counts = merged["Company_name"].value_counts()
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.pie(
+    chip_counts.values,
+    labels=chip_counts.index,
+    autopct="%1.1f%%",
+    startangle=140,
+)
+ax.set_title("Proportion of Chips by Company (Screen Mode: Graphics)")
+plt.tight_layout()
+```
+
+### QUERY 21:1
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+faculty = pd.read_csv("/data/Faculty.csv")
+
+asst_prof = faculty[
+    faculty["Rank"].astype(str).str.contains("asst", case=False, na=False)
+]
+
+counts = asst_prof["Sex"].value_counts()
+labels = [
+    "Male" if s == "M" else "Female" if s == "F" else s for s in counts.index
+]
+
+fig, ax = plt.subplots(figsize=(7, 6))
+ax.pie(
+    counts.values,
+    labels=labels,
+    autopct="%1.1f%%",
+    startangle=140,
+)
+ax.set_title("Assistant Professors by Gender")
+plt.tight_layout()
+```
+
+### QUERY 1234:0
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+student = pd.read_csv("/data/Student.csv")
+student["Age"] = pd.to_numeric(student["Age"], errors="coerce")
+student = student.dropna(subset=["Age", "Sex"])
+
+student["avg_age_sex"] = student.groupby("Sex")["Age"].transform("mean")
+older_students = student[student["Age"] > student["avg_age_sex"]]
+
+counts = older_students["Sex"].value_counts()
+labels = [
+    "Female" if s == "F" else "Male" if s == "M" else s for s in counts.index
+]
+
+fig, ax = plt.subplots(figsize=(7, 6))
+ax.pie(
+    counts.values,
+    labels=labels,
+    autopct="%1.1f%%",
+    startangle=140,
+)
+ax.set_title("Students Older Than Average Age for Their Gender")
+plt.tight_layout()
+```
+
+### QUERY 1968:0
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+rooms = pd.read_csv("/data/Rooms.csv")
+rooms["basePrice"] = pd.to_numeric(rooms["basePrice"], errors="coerce")
+
+avg_price_by_decor = (
+    rooms.groupby("decor")["basePrice"].mean().dropna().sort_values(ascending=False)
+)
+
+fig, ax = plt.subplots(figsize=(7, 6))
+ax.pie(
+    avg_price_by_decor.values,
+    labels=avg_price_by_decor.index,
+    autopct="%1.1f%%",
+    startangle=140,
+)
+ax.set_title("Average Room Base Price by Decor")
+plt.tight_layout()
+```
+
+### QUERY 3215:1
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+people = pd.read_csv("/data/people.csv")
+country_counts = people["Country"].dropna().value_counts()
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.pie(
+    country_counts.values,
+    labels=country_counts.index,
+    autopct="%1.1f%%",
+    startangle=140,
+)
+ax.set_title("Total Number of People by Country")
+plt.tight_layout()
+```
+
+### QUERY 747:2
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+docs = pd.read_csv("/data/Documents.csv")
+paras = pd.read_csv("/data/Paragraphs.csv")
+
+docs["Document_ID"] = docs["Document_ID"].astype(str)
+paras["Document_ID"] = paras["Document_ID"].astype(str)
+
+matched_docs = docs[
+    docs["Document_Name"].astype(str).str.strip().str.lower()
+    == "customer reviews"
+]
+
+merged = matched_docs.merge(paras, on="Document_ID", how="inner")
+text_counts = merged["Paragraph_Text"].value_counts()
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.pie(
+    text_counts.values,
+    labels=text_counts.index,
+    autopct="%1.1f%%",
+    startangle=140,
+)
+ax.set_title("Paragraph Texts for 'Customer reviews'")
+plt.tight_layout()
+```
+
+### QUERY 487:1
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+mountains = pd.read_csv("/data/mountain.csv")
+climbers = pd.read_csv("/data/climber.csv")
+
+mountains["Mountain_ID"] = mountains["Mountain_ID"].astype(str)
+climbers["Mountain_ID"] = climbers["Mountain_ID"].astype(str)
+
+merged = climbers.merge(mountains, on="Mountain_ID", how="inner")
+climber_counts = merged["Name_y"].value_counts()
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.pie(
+    climber_counts.values,
+    labels=climber_counts.index,
+    autopct="%1.1f%%",
+    startangle=140,
+)
+ax.set_title("Number of Climbers per Mountain")
+plt.tight_layout()
+```
+
+### QUERY 2787:1
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+player = pd.read_csv("/data/Player.csv")
+tryout = pd.read_csv("/data/Tryout.csv")
+
+player["pID"] = player["pID"].astype(str)
+tryout["pID"] = tryout["pID"].astype(str)
+player["HS"] = pd.to_numeric(player["HS"], errors="coerce")
+
+merged = tryout.merge(player, on="pID", how="inner")
+min_hs_by_pos = (
+    merged.groupby("pPos")["HS"].min().dropna().sort_values(ascending=False)
+)
+
+fig, ax = plt.subplots(figsize=(7, 6))
+ax.pie(
+    min_hs_by_pos.values,
+    labels=min_hs_by_pos.index,
+    autopct="%1.1f%%",
+    startangle=140,
+)
+ax.set_title("Minimum Practice Time by Position")
+plt.tight_layout()
+```

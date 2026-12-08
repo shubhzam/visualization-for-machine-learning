@@ -1,0 +1,116 @@
+### QUERY 4026:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/chip_model.csv').to_sql('chip_model', con, index=False)
+df = pd.read_sql_query("SELECT Launch_year, WiFi, COUNT(*) AS cnt FROM chip_model GROUP BY Launch_year, WiFi ORDER BY Launch_year ASC", con)
+pivot = df.pivot(index='Launch_year', columns='WiFi', values='cnt').fillna(0).sort_index()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for wifi in pivot.columns:
+    ax.plot(pivot.index, pivot[wifi], marker='o', label=str(wifi))
+ax.set_xlabel('Launch_year')
+ax.set_ylabel('Number of chip models')
+ax.legend(title='WiFi')
+plt.tight_layout()
+```
+
+### QUERY 4029:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Player.csv').to_sql('Player', con, index=False)
+pd.read_csv('/data/Player_Attributes.csv').to_sql('Player_Attributes', con, index=False)
+df = pd.read_sql_query("""
+SELECT CAST(substr(p.birthday, 1, 4) AS INTEGER) AS birth_year, pa.preferred_foot, COUNT(*) AS cnt
+FROM Player AS p
+JOIN Player_Attributes AS pa ON p.player_api_id = pa.player_api_id
+WHERE CAST(substr(p.birthday, 1, 4) AS INTEGER) >= 1980
+  AND CAST(substr(p.birthday, 1, 4) AS INTEGER) < 1990
+GROUP BY birth_year, pa.preferred_foot
+ORDER BY birth_year ASC
+""", con)
+pivot = df.pivot(index='birth_year', columns='preferred_foot', values='cnt').fillna(0).sort_index()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for foot in pivot.columns:
+    ax.plot(pivot.index, pivot[foot], marker='o', label=str(foot))
+ax.set_xlabel('Birth year')
+ax.set_ylabel('Number of players')
+ax.legend(title='Preferred foot')
+plt.tight_layout()
+```
+
+### QUERY 2781:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Player.csv').to_sql('Player', con, index=False)
+pd.read_csv('/data/Player_Attributes.csv').to_sql('Player_Attributes', con, index=False)
+df = pd.read_sql_query("""
+SELECT CAST(substr(p.birthday, 1, 4) AS INTEGER) AS birth_year, pa.preferred_foot, COUNT(*) AS cnt
+FROM Player AS p
+JOIN Player_Attributes AS pa ON p.player_api_id = pa.player_api_id
+WHERE pa.overall_rating >= 75
+GROUP BY birth_year, pa.preferred_foot
+ORDER BY birth_year ASC
+""", con)
+pivot = df.pivot(index='birth_year', columns='preferred_foot', values='cnt').fillna(0).sort_index()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for foot in pivot.columns:
+    ax.plot(pivot.index, pivot[foot], marker='o', label=str(foot))
+ax.set_xlabel('Birth year')
+ax.set_ylabel('Number of players')
+ax.legend(title='Preferred foot')
+plt.tight_layout()
+```
+
+### QUERY 1349@x_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/hiring.csv').to_sql('hiring', con, index=False)
+df = pd.read_sql_query("SELECT Start_from, Is_full_time, COUNT(Start_from) AS cnt FROM hiring GROUP BY Start_from, Is_full_time ORDER BY Start_from ASC", con)
+pivot = df.pivot(index='Start_from', columns='Is_full_time', values='cnt').fillna(0).sort_index()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for ft in pivot.columns:
+    ax.plot(pivot.index.astype(str), pivot[ft], marker='o', label=str(ft))
+ax.set_xlabel('Start_from')
+ax.set_ylabel('Count')
+ax.legend(title='Is_full_time')
+plt.tight_layout()
+```
+
+### QUERY 1484@x_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/game.csv').to_sql('game', con, index=False)
+df = pd.read_sql_query("SELECT Season, Away_team, COUNT(*) AS cnt FROM game GROUP BY Season, Away_team ORDER BY Season ASC", con)
+pivot = df.pivot(index='Season', columns='Away_team', values='cnt').fillna(0).sort_index()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for team in pivot.columns:
+    ax.plot(pivot.index, pivot[team], marker='o', label=str(team))
+ax.set_xlabel('Season')
+ax.set_ylabel('Number of games')
+ax.legend(title='Away team', fontsize='small')
+plt.tight_layout()
+```

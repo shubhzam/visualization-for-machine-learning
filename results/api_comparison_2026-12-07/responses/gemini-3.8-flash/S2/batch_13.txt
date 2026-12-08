@@ -1,0 +1,106 @@
+### QUERY 558@x_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/CLASS.csv').to_sql('CLASS', con, index=False)
+pd.read_csv('/data/COURSE.csv').to_sql('COURSE', con, index=False)
+pd.read_csv('/data/EMPLOYEE.csv').to_sql('EMPLOYEE', con, index=False)
+pd.read_csv('/data/PROFESSOR.csv').to_sql('PROFESSOR', con, index=False)
+
+query = """
+SELECT E.EMP_FNAME, C.CRS_DESCRIPTION, COUNT(*) as count
+FROM CLASS CL
+JOIN COURSE C ON CL.CRS_CODE = C.CRS_CODE
+JOIN EMPLOYEE E ON CL.PROF_NUM = E.EMP_NUM
+GROUP BY E.EMP_FNAME, C.CRS_DESCRIPTION
+ORDER BY E.EMP_FNAME ASC
+"""
+df = pd.read_sql_query(query, con)
+
+pivot_df = df.pivot_table(index='EMP_FNAME', columns='CRS_DESCRIPTION', values='count', fill_value=0)
+pivot_df = pivot_df.sort_index(ascending=True)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+pivot_df.plot(kind='bar', stacked=True, ax=ax)
+plt.tight_layout()
+```
+
+### QUERY 2750:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/captain.csv').to_sql('captain', con, index=False)
+
+df = pd.read_sql_query('SELECT Class, Rank, COUNT(*) as count FROM captain GROUP BY Class, Rank', con)
+pivot_df = df.pivot_table(index='Class', columns='Rank', values='count', fill_value=0)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+pivot_df.plot(kind='bar', stacked=True, ax=ax)
+plt.tight_layout()
+```
+
+### QUERY 4002:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student.csv').to_sql('Student', con, index=False)
+
+df = pd.read_sql_query('SELECT city_code, Sex, COUNT(*) as count FROM Student GROUP BY city_code, Sex', con)
+pivot_df = df.pivot_table(index='city_code', columns='Sex', values='count', fill_value=0)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+pivot_df.plot(kind='bar', stacked=True, ax=ax)
+plt.tight_layout()
+```
+
+### QUERY 194:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student_Addresses.csv').to_sql('Student_Addresses', con, index=False)
+
+query = """
+SELECT strftime('%Y-%m', date_address_to) AS month, other_details, SUM(monthly_rental) AS total_rental
+FROM Student_Addresses
+WHERE date_address_to IS NOT NULL
+GROUP BY month, other_details
+ORDER BY month ASC
+"""
+df = pd.read_sql_query(query, con)
+
+pivot_df = df.pivot_table(index='month', columns='other_details', values='total_rental', fill_value=0)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+pivot_df.plot(kind='bar', ax=ax)
+plt.tight_layout()
+```
+
+### QUERY 2755@x_name@DESC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/ship.csv').to_sql('ship', con, index=False)
+
+df = pd.read_sql_query('SELECT Nationality, Type, COUNT(*) as count FROM ship GROUP BY Nationality, Type', con)
+pivot_df = df.pivot_table(index='Nationality', columns='Type', values='count', fill_value=0)
+pivot_df = pivot_df.sort_index(ascending=False)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+pivot_df.plot(kind='bar', stacked=True, ax=ax)
+plt.tight_layout()
+```

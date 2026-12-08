@@ -1,0 +1,49 @@
+### QUERY 1413@y_name@ASC:0
+KEEP
+
+### QUERY 1122@y_name@ASC:0
+KEEP
+
+### QUERY 24@x_name@ASC:0
+KEEP
+
+### QUERY 2402@y_name@ASC:0
+KEEP
+
+### QUERY 2236@y_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+products = pd.read_csv("/data/Products.csv")
+manufacturers = pd.read_csv("/data/Manufacturers.csv")
+manufacturers["Revenue"] = pd.to_numeric(manufacturers["Revenue"], errors="coerce")
+data = products.merge(manufacturers, left_on="Manufacturer", right_on="Code", how="inner")
+grouped = data.groupby("Founder").agg(
+    average_revenue=("Revenue", "mean"),
+    total_count=("Revenue", "size"),
+).sort_values("total_count", ascending=True)
+
+fig, ax = plt.subplots()
+ax.bar(grouped.index, grouped["average_revenue"])
+ax.set_xlabel("Founder")
+ax.set_ylabel("Average manufacturer revenue")
+ax.set_title("Average revenue by founder for product manufacturers")
+ax.tick_params(axis="x", labelrotation=45)
+fig.tight_layout()
+```
+
+### QUERY 1632@y_name@ASC:2
+KEEP
+
+### QUERY 1384@y_name@ASC:0
+KEEP
+
+### QUERY 988@x_name@DESC:0
+KEEP
+
+### QUERY 1317:1
+KEEP
+
+### QUERY 406@x_name@ASC:0
+KEEP

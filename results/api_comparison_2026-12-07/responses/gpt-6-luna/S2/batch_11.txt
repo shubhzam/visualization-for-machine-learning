@@ -1,0 +1,100 @@
+### QUERY 2708:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/School.csv')
+summary = df.groupby('County', dropna=False).agg(
+    school_count=('School_id', 'count'),
+    total_enrollment=('Enrollment', 'sum')
+).reset_index()
+
+plt.figure(figsize=(8, 5))
+plt.scatter(summary['school_count'], summary['total_enrollment'])
+plt.xlabel('Number of Schools')
+plt.ylabel('Total Enrollment')
+plt.title('Schools and Enrollment by County')
+plt.tight_layout()
+```
+
+### QUERY 1972:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/Rooms.csv')
+df['basePrice'] = pd.to_numeric(df['basePrice'], errors='coerce')
+summary = df.groupby('decor', dropna=False)['basePrice'].agg(
+    average_price='mean',
+    minimum_price='min'
+).reset_index()
+
+plt.figure(figsize=(8, 5))
+plt.scatter(summary['average_price'], summary['minimum_price'])
+plt.xlabel('Average Room Price')
+plt.ylabel('Minimum Room Price')
+plt.title('Average and Minimum Room Prices by Decor')
+plt.tight_layout()
+```
+
+### QUERY 1690:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+departments = pd.read_csv('/data/departments.csv')
+employees = pd.read_csv('/data/employees.csv')
+departments['MANAGER_ID'] = pd.to_numeric(departments['MANAGER_ID'], errors='coerce')
+
+eligible_departments = departments[
+    ~departments['MANAGER_ID'].between(100, 200, inclusive='both')
+]
+df = employees.merge(
+    eligible_departments[['DEPARTMENT_ID']],
+    on='DEPARTMENT_ID',
+    how='inner'
+)
+df['SALARY'] = pd.to_numeric(df['SALARY'], errors='coerce')
+df['COMMISSION_PCT'] = pd.to_numeric(df['COMMISSION_PCT'], errors='coerce')
+
+plt.figure(figsize=(8, 5))
+plt.scatter(df['SALARY'], df['COMMISSION_PCT'])
+plt.xlabel('Salary')
+plt.ylabel('Commission Pct')
+plt.title('Salary and Commission for Employees in Eligible Departments')
+plt.tight_layout()
+```
+
+### QUERY 399:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/candidate.csv')
+df['Support_rate'] = pd.to_numeric(df['Support_rate'], errors='coerce')
+df['Consider_rate'] = pd.to_numeric(df['Consider_rate'], errors='coerce')
+
+plt.figure(figsize=(8, 5))
+plt.scatter(df['Support_rate'], df['Consider_rate'])
+plt.xlabel('Support Rate')
+plt.ylabel('Consider Rate')
+plt.title('Candidate Support and Consider Rates')
+plt.tight_layout()
+```
+
+### QUERY 354:4
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/data/body_builder.csv')
+df['Snatch'] = pd.to_numeric(df['Snatch'], errors='coerce')
+df['Total'] = pd.to_numeric(df['Total'], errors='coerce')
+
+plt.figure(figsize=(8, 5))
+plt.scatter(df['Snatch'], df['Total'])
+plt.xlabel('Snatch')
+plt.ylabel('Total')
+plt.title('Snatch vs. Total')
+plt.tight_layout()
+```

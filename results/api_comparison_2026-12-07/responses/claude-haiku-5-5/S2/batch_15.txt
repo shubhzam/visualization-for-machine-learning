@@ -1,0 +1,67 @@
+### QUERY 201:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student_Addresses.csv').to_sql('Student_Addresses', con, index=False)
+df = pd.read_sql_query("SELECT other_details , strftime('%Y', date_address_from) AS year_from, SUM(monthly_rental) FROM Student_Addresses GROUP BY other_details, year_from ORDER BY year_from ASC", con)
+pivot = df.pivot_table(index='year_from', columns='other_details', values=df.columns[2], aggfunc='sum', fill_value=0)
+pivot.plot(kind='bar', stacked=True, figsize=(8, 5))
+plt.xlabel('date_address_from (year)')
+plt.ylabel('sum of monthly_rental')
+plt.tight_layout()
+```
+
+### QUERY 4019:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Products.csv').to_sql('Products', con, index=False)
+pd.read_csv('/data/Actual_Orders.csv').to_sql('Actual_Orders', con, index=False)
+pd.read_csv('/data/Actual_Order_Products.csv').to_sql('Actual_Order_Products', con, index=False)
+df = pd.read_sql_query("SELECT T1.product_name , T3.order_status_code , COUNT(*) FROM Products AS T1 JOIN Actual_Order_Products AS T2 ON T1.product_id = T2.product_id JOIN Actual_Orders AS T3 ON T2.actual_order_id = T3.actual_order_id GROUP BY T1.product_name, T3.order_status_code", con)
+pivot = df.pivot_table(index='product_name', columns='order_status_code', values=df.columns[2], aggfunc='sum', fill_value=0)
+pivot.plot(kind='bar', stacked=True, figsize=(8, 5))
+plt.xlabel('product_name')
+plt.ylabel('number of orders')
+plt.tight_layout()
+```
+
+### QUERY 11@y_name@ASC:2
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Faculty.csv').to_sql('Faculty', con, index=False)
+df = pd.read_sql_query("SELECT Rank , Sex , COUNT(*) FROM Faculty GROUP BY Rank, Sex ORDER BY COUNT(*) ASC", con)
+pivot = df.pivot_table(index='Rank', columns='Sex', values=df.columns[2], aggfunc='sum', fill_value=0)
+pivot.plot(kind='bar', figsize=(8, 5))
+plt.xlabel('Rank')
+plt.ylabel('number of faculty')
+plt.tight_layout()
+```
+
+### QUERY 2600@y_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Catalogs.csv').to_sql('Catalogs', con, index=False)
+pd.read_csv('/data/Catalog_Structure.csv').to_sql('Catalog_Structure', con, index=False)
+df = pd.read_sql_query("SELECT T1.catalog_name , T1.date_of_publication , COUNT(*) FROM Catalogs AS T1 JOIN Catalog_Structure AS T2 ON T1.catalog_id = T2.catalog_id WHERE T2.catalog_level_number > 5 GROUP BY T1.catalog_name, T1.date_of_publication ORDER BY COUNT(*) ASC", con)
+df['year'] = pd.to_datetime(df['date_of_publication']).dt.year
+pivot = df.pivot_table(index='catalog_name', columns='year', values='COUNT(*)', aggfunc='sum', fill_value=0)
+pivot.plot(kind='bar', stacked=True, figsize=(8, 5))
+plt.xlabel('catalog_name')
+plt.ylabel('number of catalogs')
+plt.tight_layout()
+```

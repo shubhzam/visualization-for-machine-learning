@@ -1,0 +1,94 @@
+### QUERY 1214:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Dorm.csv').to_sql('Dorm', con, index=False)
+df = pd.read_sql_query('SELECT gender , COUNT(dormid) , SUM(student_capacity) FROM Dorm GROUP BY gender', con)
+df.columns = ['gender', 'num_dorms', 'total_capacity']
+plt.figure(figsize=(8, 5))
+for g, sub in df.groupby('gender'):
+    plt.scatter(sub['num_dorms'], sub['total_capacity'], label=str(g))
+plt.xlabel('Number of dorms')
+plt.ylabel('Total capacity')
+plt.legend(title='Gender')
+plt.tight_layout()
+```
+
+### QUERY 539:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/STUDENT.csv').to_sql('STUDENT', con, index=False)
+df = pd.read_sql_query('SELECT DEPT_CODE , AVG(STU_GPA) , MAX(STU_GPA) FROM STUDENT GROUP BY DEPT_CODE', con)
+df.columns = ['dept_code', 'avg_gpa', 'max_gpa']
+plt.figure(figsize=(8, 5))
+for d, sub in df.groupby('dept_code'):
+    plt.scatter(sub['avg_gpa'], sub['max_gpa'], label=str(d))
+plt.xlabel('Average GPA')
+plt.ylabel('Maximum GPA')
+plt.legend(title='Department')
+plt.tight_layout()
+```
+
+### QUERY 2299:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Products.csv').to_sql('Products', con, index=False)
+pd.read_csv('/data/Manufacturers.csv').to_sql('Manufacturers', con, index=False)
+df = pd.read_sql_query('SELECT T2.Revenue , T1.Price , T2.Founder FROM Products AS T1 JOIN Manufacturers AS T2 ON T1.Manufacturer = T2.Code', con)
+plt.figure(figsize=(8, 5))
+for f, sub in df.groupby('Founder'):
+    plt.scatter(sub['Revenue'], sub['Price'], label=str(f))
+plt.xlabel('Revenue')
+plt.ylabel('Price')
+plt.legend(title='Founder')
+plt.tight_layout()
+```
+
+### QUERY 2550:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Pets.csv').to_sql('Pets', con, index=False)
+df = pd.read_sql_query('SELECT PetType , AVG(pet_age) , MAX(pet_age) FROM Pets GROUP BY PetType', con)
+df.columns = ['pet_type', 'avg_age', 'max_age']
+plt.figure(figsize=(8, 5))
+for p, sub in df.groupby('pet_type'):
+    plt.scatter(sub['avg_age'], sub['max_age'], label=str(p))
+plt.xlabel('Average age')
+plt.ylabel('Maximum age')
+plt.legend(title='Pet type')
+plt.tight_layout()
+```
+
+### QUERY 1973:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Rooms.csv').to_sql('Rooms', con, index=False)
+df = pd.read_sql_query('SELECT decor , AVG(basePrice) , MIN(basePrice) FROM Rooms GROUP BY decor', con)
+df.columns = ['decor', 'avg_base_price', 'min_base_price']
+plt.figure(figsize=(8, 5))
+for d, sub in df.groupby('decor'):
+    plt.scatter(sub['avg_base_price'], sub['min_base_price'], label=str(d))
+plt.xlabel('Average base price')
+plt.ylabel('Minimum base price')
+plt.legend(title='Decor')
+plt.tight_layout()
+```

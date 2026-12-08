@@ -1,0 +1,3955 @@
+{
+ "1082": {
+  "vql": "Visualize PIE SELECT Name , COUNT(*) FROM debate_people AS T1 JOIN people AS T2 ON T1.Affirmative = T2.People_ID GROUP BY T2.Name",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Name",
+   "y_name": "COUNT(*)",
+   "x_data": [
+    [
+     "James Humphrey",
+     "Luther C. Carter",
+     "Thomas J. Barr",
+     "William B. Maclay"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     1,
+     2
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "1122@y_name@ASC": {
+  "vql": "Visualize BAR SELECT payment_method_code , count(*) FROM customers GROUP BY payment_method_code ORDER BY count(*) ASC",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "payment_method_code",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "Direct Debit",
+     "Credit Card"
+    ]
+   ],
+   "y_data": [
+    [
+     5,
+     10
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "11@y_name@ASC": {
+  "vql": "Visualize BAR SELECT Rank , count(*) FROM Faculty GROUP BY Sex ,  Rank ORDER BY count(*) ASC",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Rank",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "AssocProf",
+     "AsstProf",
+     "Instructor",
+     "Professor"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     3,
+     3,
+     0
+    ],
+    [
+     7,
+     12,
+     5,
+     27
+    ]
+   ],
+   "classify": [
+    "F",
+    "M"
+   ],
+   "describe": "GROUP BY Sex, GROUP BY Rank",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "1214": {
+  "vql": "Visualize SCATTER SELECT count(*) , sum(student_capacity) FROM dorm GROUP BY gender",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "count(*)",
+   "y_name": "sum(student_capacity)",
+   "x_data": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     5
+    ]
+   ],
+   "y_data": [
+    [
+     128
+    ],
+    [
+     116
+    ],
+    [
+     1136
+    ]
+   ],
+   "classify": [
+    "F",
+    "M",
+    "X"
+   ],
+   "describe": "GROUP BY gender",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "1234": {
+  "vql": "Visualize PIE SELECT Sex , count(*) FROM student WHERE age > (SELECT avg(age) FROM student) GROUP BY Sex",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Sex",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "F",
+     "M"
+    ]
+   ],
+   "y_data": [
+    [
+     5,
+     10
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "1241": {
+  "vql": "Visualize SCATTER SELECT avg(age) , max(age) FROM student GROUP BY Sex",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "avg(age)",
+   "y_name": "max(age)",
+   "x_data": [
+    [
+     19.7
+    ],
+    [
+     19.5
+    ]
+   ],
+   "y_data": [
+    [
+     26
+    ],
+    [
+     27
+    ]
+   ],
+   "classify": [
+    "F",
+    "M"
+   ],
+   "describe": "GROUP BY Sex",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "1254@x_name@ASC": {
+  "vql": "Visualize LINE SELECT date_of_enrolment , COUNT(date_of_enrolment) FROM Student_Course_Enrolment AS T1 JOIN Student_Tests_Taken AS T2 ON T1.registration_id = T2.registration_id WHERE T2.test_result = \"Pass\" GROUP BY date_of_enrolment ORDER BY date_of_enrolment ASC",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "date_of_enrolment",
+   "y_name": "COUNT(date_of_enrolment)",
+   "x_data": [
+    [
+     "2017-08-02",
+     "2017-09-06",
+     "2017-09-21",
+     "2017-10-10",
+     "2017-10-23",
+     "2017-10-29",
+     "2017-11-13"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY date_of_enrolment",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "1317": {
+  "vql": "Visualize BAR SELECT Committee , COUNT(Committee) FROM election AS T1 JOIN party AS T2 ON T1.Party = T2.Party_ID WHERE T2.Party = \"Democratic\" GROUP BY Committee",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Committee",
+   "y_name": "COUNT(Committee)",
+   "x_data": [
+    [
+     "Appropriations",
+     "Economic Matters",
+     "Environmental Matters"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Committee",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "1349@x_name@ASC": {
+  "vql": "Visualize LINE SELECT Start_from , COUNT(Start_from) FROM hiring GROUP BY Is_full_time ORDER BY Start_from ASC BIN Start_from BY YEAR",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Start_from",
+   "y_name": "COUNT(Start_from)",
+   "x_data": [
+    [
+     "2003",
+     "2004",
+     "2005",
+     "2006",
+     "2007",
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ]
+   ],
+   "classify": [
+    "F",
+    "T"
+   ],
+   "describe": "GROUP BY Is_full_time, BIN Start_from BY YEAR",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "1384@y_name@ASC": {
+  "vql": "Visualize BAR SELECT Status , avg(Population) FROM city GROUP BY Status ORDER BY avg(Population) ASC",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Status",
+   "y_name": "avg(Population)",
+   "x_data": [
+    [
+     "Village",
+     "Town"
+    ]
+   ],
+   "y_data": [
+    [
+     1009.75,
+     5706
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "1413@y_name@ASC": {
+  "vql": "Visualize BAR SELECT destination , COUNT(destination) FROM Flight WHERE price > 300 GROUP BY destination ORDER BY COUNT(destination) ASC",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "destination",
+   "y_name": "COUNT(destination)",
+   "x_data": [
+    [
+     "Tokyo",
+     "Honolulu"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     2
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY destination",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "1448@x_name@ASC": {
+  "vql": "Visualize LINE SELECT year , COUNT(year) FROM results AS T1 JOIN races AS T2 ON T1.raceid = T2.raceid JOIN drivers AS T3 ON T1.driverid = T3.driverid WHERE T3.forename = \"Lewis\"  ORDER BY year ASC BIN year BY YEAR",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "year",
+   "y_name": "COUNT(year)",
+   "x_data": [
+    [
+     "2007",
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017"
+    ]
+   ],
+   "y_data": [
+    [
+     17,
+     18,
+     17,
+     19,
+     19,
+     20,
+     19,
+     19,
+     19,
+     21,
+     20
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN year BY YEAR",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "1465": {
+  "vql": "Visualize SCATTER SELECT avg(age) , min(age) FROM Student GROUP BY major",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "avg(age)",
+   "y_name": "min(age)",
+   "x_data": [
+    [
+     22,
+     17,
+     19.33333333333333,
+     17.5,
+     19.8,
+     19.666666666666668
+    ]
+   ],
+   "y_data": [
+    [
+     18,
+     17,
+     18,
+     17,
+     18,
+     16
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "1484@x_name@ASC": {
+  "vql": "Visualize LINE SELECT Season , COUNT(Season) FROM game GROUP BY Away_team ,  Season ORDER BY Season ASC",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Season",
+   "y_name": "COUNT(Season)",
+   "x_data": [
+    [
+     "2007",
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     2,
+     1,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     1,
+     1,
+     1,
+     3,
+     1
+    ],
+    [
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "classify": [
+    "Bunyodkor",
+    "Pakhtakor",
+    "Quruvchi"
+   ],
+   "describe": "GROUP BY Away_team, GROUP BY Season",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "1556": {
+  "vql": "Visualize LINE SELECT HIRE_DATE , SALARY FROM employees WHERE first_name LIKE '%D%' OR first_name LIKE '%S%'",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "HIRE_DATE",
+   "y_name": "SALARY",
+   "x_data": [
+    [
+     "1987-06-17",
+     "1987-09-30",
+     "1987-08-24",
+     "1987-07-01",
+     "1987-08-04",
+     "1987-08-25",
+     "1987-08-07",
+     "1987-08-19",
+     "1987-06-20",
+     "1987-06-26",
+     "1987-08-31",
+     "1987-07-08",
+     "1987-08-09",
+     "1987-08-15",
+     "1987-06-29",
+     "1987-06-28",
+     "1987-08-16",
+     "1987-08-17",
+     "1987-06-30",
+     "1987-08-21",
+     "1987-07-10",
+     "1987-09-28",
+     "1987-08-22",
+     "1987-09-04",
+     "1987-08-29",
+     "1987-06-22",
+     "1987-06-24",
+     "1987-09-09",
+     "1987-09-10",
+     "1987-09-17",
+     "1987-07-24",
+     "1987-07-20",
+     "1987-07-25",
+     "1987-09-05",
+     "1987-09-19",
+     "1987-07-02",
+     "1987-07-29",
+     "1987-07-03",
+     "1987-07-04",
+     "1987-09-08",
+     "1987-07-30",
+     "1987-09-23",
+     "1987-09-24",
+     "1987-07-18",
+     "1987-07-27",
+     "1987-09-16",
+     "1987-07-14",
+     "1987-07-15"
+    ]
+   ],
+   "y_data": [
+    [
+     24000,
+     12000,
+     11500,
+     11000,
+     11000,
+     10000,
+     9500,
+     9500,
+     9000,
+     9000,
+     8800,
+     8200,
+     8000,
+     8000,
+     7800,
+     7700,
+     7500,
+     7000,
+     6900,
+     6800,
+     6500,
+     6500,
+     6400,
+     6200,
+     6100,
+     4800,
+     4200,
+     4200,
+     4100,
+     4000,
+     3600,
+     3300,
+     3200,
+     3200,
+     3200,
+     3100,
+     3100,
+     2900,
+     2800,
+     2800,
+     2600,
+     2600,
+     2600,
+     2500,
+     2500,
+     2500,
+     2400,
+     2200
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "1574": {
+  "vql": "Visualize SCATTER SELECT SALARY , COMMISSION_PCT FROM employees WHERE first_name LIKE '%D%' OR first_name LIKE '%S%'",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "SALARY",
+   "y_name": "COMMISSION_PCT",
+   "x_data": [
+    [
+     24000,
+     12000,
+     11500,
+     11000,
+     11000,
+     10000,
+     9500,
+     9500,
+     9000,
+     9000,
+     8800,
+     8200,
+     8000,
+     8000,
+     7800,
+     7700,
+     7500,
+     7000,
+     6900,
+     6800,
+     6500,
+     6500,
+     6400,
+     6200,
+     6100,
+     4800,
+     4200,
+     4200,
+     4100,
+     4000,
+     3600,
+     3300,
+     3200,
+     3200,
+     3200,
+     3100,
+     3100,
+     2900,
+     2800,
+     2800,
+     2600,
+     2600,
+     2600,
+     2500,
+     2500,
+     2500,
+     2400,
+     2200
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     0.25,
+     0,
+     0.3,
+     0.2,
+     0.25,
+     0.15,
+     0,
+     0,
+     0.25,
+     0,
+     0.2,
+     0.3,
+     0,
+     0,
+     0.3,
+     0.25,
+     0,
+     0.1,
+     0,
+     0,
+     0.1,
+     0.1,
+     0.1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "1611": {
+  "vql": "Visualize SCATTER SELECT SALARY , COMMISSION_PCT FROM employees WHERE salary BETWEEN 8000 AND 12000 AND commission_pct != \"null\" OR department_id != 40",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "SALARY",
+   "y_name": "COMMISSION_PCT",
+   "x_data": [
+    [
+     24000,
+     17000,
+     17000,
+     9000,
+     6000,
+     4800,
+     4800,
+     4200,
+     12000,
+     9000,
+     8200,
+     7700,
+     7800,
+     6900,
+     11000,
+     3100,
+     2900,
+     2800,
+     2600,
+     2500,
+     8000,
+     8200,
+     7900,
+     6500,
+     5800,
+     3200,
+     2700,
+     2400,
+     2200,
+     3300,
+     2800,
+     2500,
+     2100,
+     3300,
+     2900,
+     2400,
+     2200,
+     3600,
+     3200,
+     2700,
+     2500,
+     3500,
+     3100,
+     2600,
+     2500,
+     14000,
+     13500,
+     12000,
+     11000,
+     10500,
+     10000,
+     9500,
+     9000,
+     8000,
+     7500,
+     7000,
+     10000,
+     9500,
+     9000,
+     8000,
+     7500,
+     7000,
+     10500,
+     9500,
+     7200,
+     6800,
+     6400,
+     6200,
+     11500,
+     10000,
+     9600,
+     7400,
+     7300,
+     6100,
+     11000,
+     8800,
+     8600,
+     8400,
+     7000,
+     6200,
+     3200,
+     3100,
+     2500,
+     2800,
+     4200,
+     4100,
+     3400,
+     3000,
+     3800,
+     3600,
+     2900,
+     2500,
+     4000,
+     3900,
+     3200,
+     2800,
+     3100,
+     3000,
+     2600,
+     2600,
+     4400,
+     13000,
+     6000,
+     10000,
+     12000,
+     8300
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.4,
+     0.3,
+     0.3,
+     0.3,
+     0.2,
+     0.3,
+     0.25,
+     0.25,
+     0.2,
+     0.2,
+     0.15,
+     0.35,
+     0.35,
+     0.35,
+     0.3,
+     0.3,
+     0.25,
+     0.25,
+     0.15,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.25,
+     0.2,
+     0.2,
+     0.15,
+     0.15,
+     0.1,
+     0.3,
+     0.25,
+     0.2,
+     0.2,
+     0.15,
+     0.1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "1632@y_name@ASC": {
+  "vql": "Visualize BAR SELECT DEPARTMENT_NAME , COUNT(*) FROM employees AS T1 JOIN departments AS T2 ON T1.department_id = T2.department_id GROUP BY department_name ORDER BY COUNT(*) ASC",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "DEPARTMENT_NAME",
+   "y_name": "COUNT(*)",
+   "x_data": [
+    [
+     "Administration",
+     "Human Resources",
+     "Public Relations",
+     "Accounting",
+     "Marketing",
+     "Executive",
+     "IT",
+     "Finance",
+     "Purchasing",
+     "Sales",
+     "Shipping"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     1,
+     2,
+     2,
+     3,
+     5,
+     6,
+     6,
+     34,
+     45
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "1690": {
+  "vql": "Visualize SCATTER SELECT SALARY , COMMISSION_PCT FROM employees WHERE department_id NOT IN (SELECT department_id FROM departments WHERE manager_id BETWEEN 100 AND 200)",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "SALARY",
+   "y_name": "COMMISSION_PCT",
+   "x_data": [
+    [
+     7000,
+     13000,
+     6000,
+     6500,
+     10000,
+     12000,
+     8300
+    ]
+   ],
+   "y_data": [
+    [
+     0.15,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "1741": {
+  "vql": "Visualize SCATTER SELECT SALARY , COMMISSION_PCT FROM employees WHERE employee_id NOT IN (SELECT employee_id FROM job_history)",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "SALARY",
+   "y_name": "COMMISSION_PCT",
+   "x_data": [
+    [
+     24000,
+     9000,
+     6000,
+     4800,
+     4800,
+     4200,
+     12000,
+     9000,
+     8200,
+     7700,
+     7800,
+     6900,
+     3100,
+     2900,
+     2800,
+     2600,
+     2500,
+     8000,
+     8200,
+     6500,
+     5800,
+     3200,
+     2700,
+     2400,
+     2200,
+     3300,
+     2800,
+     2500,
+     2100,
+     3300,
+     2900,
+     2400,
+     2200,
+     3600,
+     3200,
+     2700,
+     2500,
+     3500,
+     3100,
+     2600,
+     2500,
+     14000,
+     13500,
+     12000,
+     11000,
+     10500,
+     10000,
+     9500,
+     9000,
+     8000,
+     7500,
+     7000,
+     10000,
+     9500,
+     9000,
+     8000,
+     7500,
+     7000,
+     10500,
+     9500,
+     7200,
+     6800,
+     6400,
+     6200,
+     11500,
+     10000,
+     9600,
+     7400,
+     7300,
+     6100,
+     11000,
+     8800,
+     8400,
+     7000,
+     6200,
+     3200,
+     3100,
+     2500,
+     2800,
+     4200,
+     4100,
+     3400,
+     3000,
+     3800,
+     3600,
+     2900,
+     2500,
+     4000,
+     3900,
+     3200,
+     2800,
+     3100,
+     3000,
+     2600,
+     2600,
+     6000,
+     6500,
+     10000,
+     12000,
+     8300
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.4,
+     0.3,
+     0.3,
+     0.3,
+     0.2,
+     0.3,
+     0.25,
+     0.25,
+     0.2,
+     0.2,
+     0.15,
+     0.35,
+     0.35,
+     0.35,
+     0.3,
+     0.3,
+     0.25,
+     0.25,
+     0.15,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.25,
+     0.2,
+     0.2,
+     0.15,
+     0.15,
+     0.1,
+     0.3,
+     0.25,
+     0.2,
+     0.15,
+     0.1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": [
+   "job_history"
+  ]
+ },
+ "1746@x_name@ASC": {
+  "vql": "Visualize LINE SELECT HIRE_DATE , SALARY FROM employees WHERE employee_id NOT IN (SELECT employee_id FROM job_history) ORDER BY HIRE_DATE ASC",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "HIRE_DATE",
+   "y_name": "SALARY",
+   "x_data": [
+    [
+     "1987-06-17",
+     "1987-06-20",
+     "1987-06-21",
+     "1987-06-22",
+     "1987-06-23",
+     "1987-06-24",
+     "1987-06-25",
+     "1987-06-26",
+     "1987-06-27",
+     "1987-06-28",
+     "1987-06-29",
+     "1987-06-30",
+     "1987-07-02",
+     "1987-07-03",
+     "1987-07-04",
+     "1987-07-05",
+     "1987-07-06",
+     "1987-07-07",
+     "1987-07-08",
+     "1987-07-10",
+     "1987-07-11",
+     "1987-07-12",
+     "1987-07-13",
+     "1987-07-14",
+     "1987-07-15",
+     "1987-07-16",
+     "1987-07-17",
+     "1987-07-18",
+     "1987-07-19",
+     "1987-07-20",
+     "1987-07-21",
+     "1987-07-22",
+     "1987-07-23",
+     "1987-07-24",
+     "1987-07-25",
+     "1987-07-26",
+     "1987-07-27",
+     "1987-07-28",
+     "1987-07-29",
+     "1987-07-30",
+     "1987-07-31",
+     "1987-08-01",
+     "1987-08-02",
+     "1987-08-03",
+     "1987-08-04",
+     "1987-08-05",
+     "1987-08-06",
+     "1987-08-07",
+     "1987-08-08",
+     "1987-08-09",
+     "1987-08-10",
+     "1987-08-11",
+     "1987-08-12",
+     "1987-08-13",
+     "1987-08-14",
+     "1987-08-15",
+     "1987-08-16",
+     "1987-08-17",
+     "1987-08-18",
+     "1987-08-19",
+     "1987-08-20",
+     "1987-08-21",
+     "1987-08-22",
+     "1987-08-23",
+     "1987-08-24",
+     "1987-08-25",
+     "1987-08-26",
+     "1987-08-27",
+     "1987-08-28",
+     "1987-08-29",
+     "1987-08-30",
+     "1987-08-31",
+     "1987-09-02",
+     "1987-09-03",
+     "1987-09-04",
+     "1987-09-05",
+     "1987-09-06",
+     "1987-09-07",
+     "1987-09-08",
+     "1987-09-09",
+     "1987-09-10",
+     "1987-09-11",
+     "1987-09-12",
+     "1987-09-13",
+     "1987-09-14",
+     "1987-09-15",
+     "1987-09-16",
+     "1987-09-17",
+     "1987-09-18",
+     "1987-09-19",
+     "1987-09-20",
+     "1987-09-21",
+     "1987-09-22",
+     "1987-09-23",
+     "1987-09-24",
+     "1987-09-27",
+     "1987-09-28",
+     "1987-09-29",
+     "1987-09-30",
+     "1987-10-01"
+    ]
+   ],
+   "y_data": [
+    [
+     24000,
+     9000,
+     6000,
+     4800,
+     4800,
+     4200,
+     12000,
+     9000,
+     8200,
+     7700,
+     7800,
+     6900,
+     3100,
+     2900,
+     2800,
+     2600,
+     2500,
+     8000,
+     8200,
+     6500,
+     5800,
+     3200,
+     2700,
+     2400,
+     2200,
+     3300,
+     2800,
+     2500,
+     2100,
+     3300,
+     2900,
+     2400,
+     2200,
+     3600,
+     3200,
+     2700,
+     2500,
+     3500,
+     3100,
+     2600,
+     2500,
+     14000,
+     13500,
+     12000,
+     11000,
+     10500,
+     10000,
+     9500,
+     9000,
+     8000,
+     7500,
+     7000,
+     10000,
+     9500,
+     9000,
+     8000,
+     7500,
+     7000,
+     10500,
+     9500,
+     7200,
+     6800,
+     6400,
+     6200,
+     11500,
+     10000,
+     9600,
+     7400,
+     7300,
+     6100,
+     11000,
+     8800,
+     8400,
+     7000,
+     6200,
+     3200,
+     3100,
+     2500,
+     2800,
+     4200,
+     4100,
+     3400,
+     3000,
+     3800,
+     3600,
+     2900,
+     2500,
+     4000,
+     3900,
+     3200,
+     2800,
+     3100,
+     3000,
+     2600,
+     2600,
+     6000,
+     6500,
+     10000,
+     12000,
+     8300
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": [
+   "job_history"
+  ]
+ },
+ "1835@x_name@ASC": {
+  "vql": "Visualize LINE SELECT HIRE_DATE , SALARY FROM employees WHERE first_name NOT LIKE '%M%' ORDER BY HIRE_DATE ASC",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "HIRE_DATE",
+   "y_name": "SALARY",
+   "x_data": [
+    [
+     "1987-06-17",
+     "1987-06-18",
+     "1987-06-19",
+     "1987-06-20",
+     "1987-06-21",
+     "1987-06-22",
+     "1987-06-23",
+     "1987-06-24",
+     "1987-06-25",
+     "1987-06-26",
+     "1987-06-27",
+     "1987-06-30",
+     "1987-07-01",
+     "1987-07-02",
+     "1987-07-03",
+     "1987-07-04",
+     "1987-07-05",
+     "1987-07-06",
+     "1987-07-10",
+     "1987-07-11",
+     "1987-07-12",
+     "1987-07-13",
+     "1987-07-15",
+     "1987-07-16",
+     "1987-07-19",
+     "1987-07-20",
+     "1987-07-22",
+     "1987-07-23",
+     "1987-07-24",
+     "1987-07-25",
+     "1987-07-26",
+     "1987-07-27",
+     "1987-07-28",
+     "1987-07-29",
+     "1987-07-30",
+     "1987-07-31",
+     "1987-08-01",
+     "1987-08-02",
+     "1987-08-03",
+     "1987-08-04",
+     "1987-08-05",
+     "1987-08-06",
+     "1987-08-07",
+     "1987-08-08",
+     "1987-08-09",
+     "1987-08-10",
+     "1987-08-11",
+     "1987-08-12",
+     "1987-08-13",
+     "1987-08-14",
+     "1987-08-15",
+     "1987-08-16",
+     "1987-08-17",
+     "1987-08-18",
+     "1987-08-19",
+     "1987-08-21",
+     "1987-08-22",
+     "1987-08-24",
+     "1987-08-25",
+     "1987-08-26",
+     "1987-08-28",
+     "1987-08-29",
+     "1987-08-30",
+     "1987-08-31",
+     "1987-09-01",
+     "1987-09-02",
+     "1987-09-04",
+     "1987-09-05",
+     "1987-09-06",
+     "1987-09-08",
+     "1987-09-09",
+     "1987-09-10",
+     "1987-09-11",
+     "1987-09-12",
+     "1987-09-13",
+     "1987-09-14",
+     "1987-09-16",
+     "1987-09-17",
+     "1987-09-18",
+     "1987-09-20",
+     "1987-09-21",
+     "1987-09-22",
+     "1987-09-23",
+     "1987-09-24",
+     "1987-09-25",
+     "1987-09-27",
+     "1987-09-28",
+     "1987-09-30"
+    ]
+   ],
+   "y_data": [
+    [
+     24000,
+     17000,
+     17000,
+     9000,
+     6000,
+     4800,
+     4800,
+     4200,
+     12000,
+     9000,
+     8200,
+     6900,
+     11000,
+     3100,
+     2900,
+     2800,
+     2600,
+     2500,
+     6500,
+     5800,
+     3200,
+     2700,
+     2200,
+     3300,
+     2100,
+     3300,
+     2400,
+     2200,
+     3600,
+     3200,
+     2700,
+     2500,
+     3500,
+     3100,
+     2600,
+     2500,
+     14000,
+     13500,
+     12000,
+     11000,
+     10500,
+     10000,
+     9500,
+     9000,
+     8000,
+     7500,
+     7000,
+     10000,
+     9500,
+     9000,
+     8000,
+     7500,
+     7000,
+     10500,
+     9500,
+     6800,
+     6400,
+     11500,
+     10000,
+     9600,
+     7300,
+     6100,
+     11000,
+     8800,
+     8600,
+     8400,
+     6200,
+     3200,
+     3100,
+     2800,
+     4200,
+     4100,
+     3400,
+     3000,
+     3800,
+     3600,
+     2500,
+     4000,
+     3900,
+     2800,
+     3100,
+     3000,
+     2600,
+     2600,
+     4400,
+     6000,
+     6500,
+     12000
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "1869@x_name@ASC": {
+  "vql": "Visualize LINE SELECT HIRE_DATE , SALARY FROM employees ORDER BY HIRE_DATE ASC",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "HIRE_DATE",
+   "y_name": "SALARY",
+   "x_data": [
+    [
+     "1987-06-17",
+     "1987-06-18",
+     "1987-06-19",
+     "1987-06-20",
+     "1987-06-21",
+     "1987-06-22",
+     "1987-06-23",
+     "1987-06-24",
+     "1987-06-25",
+     "1987-06-26",
+     "1987-06-27",
+     "1987-06-28",
+     "1987-06-29",
+     "1987-06-30",
+     "1987-07-01",
+     "1987-07-02",
+     "1987-07-03",
+     "1987-07-04",
+     "1987-07-05",
+     "1987-07-06",
+     "1987-07-07",
+     "1987-07-08",
+     "1987-07-09",
+     "1987-07-10",
+     "1987-07-11",
+     "1987-07-12",
+     "1987-07-13",
+     "1987-07-14",
+     "1987-07-15",
+     "1987-07-16",
+     "1987-07-17",
+     "1987-07-18",
+     "1987-07-19",
+     "1987-07-20",
+     "1987-07-21",
+     "1987-07-22",
+     "1987-07-23",
+     "1987-07-24",
+     "1987-07-25",
+     "1987-07-26",
+     "1987-07-27",
+     "1987-07-28",
+     "1987-07-29",
+     "1987-07-30",
+     "1987-07-31",
+     "1987-08-01",
+     "1987-08-02",
+     "1987-08-03",
+     "1987-08-04",
+     "1987-08-05",
+     "1987-08-06",
+     "1987-08-07",
+     "1987-08-08",
+     "1987-08-09",
+     "1987-08-10",
+     "1987-08-11",
+     "1987-08-12",
+     "1987-08-13",
+     "1987-08-14",
+     "1987-08-15",
+     "1987-08-16",
+     "1987-08-17",
+     "1987-08-18",
+     "1987-08-19",
+     "1987-08-20",
+     "1987-08-21",
+     "1987-08-22",
+     "1987-08-23",
+     "1987-08-24",
+     "1987-08-25",
+     "1987-08-26",
+     "1987-08-27",
+     "1987-08-28",
+     "1987-08-29",
+     "1987-08-30",
+     "1987-08-31",
+     "1987-09-01",
+     "1987-09-02",
+     "1987-09-03",
+     "1987-09-04",
+     "1987-09-05",
+     "1987-09-06",
+     "1987-09-07",
+     "1987-09-08",
+     "1987-09-09",
+     "1987-09-10",
+     "1987-09-11",
+     "1987-09-12",
+     "1987-09-13",
+     "1987-09-14",
+     "1987-09-15",
+     "1987-09-16",
+     "1987-09-17",
+     "1987-09-18",
+     "1987-09-19",
+     "1987-09-20",
+     "1987-09-21",
+     "1987-09-22",
+     "1987-09-23",
+     "1987-09-24",
+     "1987-09-25",
+     "1987-09-26",
+     "1987-09-27",
+     "1987-09-28",
+     "1987-09-29",
+     "1987-09-30",
+     "1987-10-01"
+    ]
+   ],
+   "y_data": [
+    [
+     24000,
+     17000,
+     17000,
+     9000,
+     6000,
+     4800,
+     4800,
+     4200,
+     12000,
+     9000,
+     8200,
+     7700,
+     7800,
+     6900,
+     11000,
+     3100,
+     2900,
+     2800,
+     2600,
+     2500,
+     8000,
+     8200,
+     7900,
+     6500,
+     5800,
+     3200,
+     2700,
+     2400,
+     2200,
+     3300,
+     2800,
+     2500,
+     2100,
+     3300,
+     2900,
+     2400,
+     2200,
+     3600,
+     3200,
+     2700,
+     2500,
+     3500,
+     3100,
+     2600,
+     2500,
+     14000,
+     13500,
+     12000,
+     11000,
+     10500,
+     10000,
+     9500,
+     9000,
+     8000,
+     7500,
+     7000,
+     10000,
+     9500,
+     9000,
+     8000,
+     7500,
+     7000,
+     10500,
+     9500,
+     7200,
+     6800,
+     6400,
+     6200,
+     11500,
+     10000,
+     9600,
+     7400,
+     7300,
+     6100,
+     11000,
+     8800,
+     8600,
+     8400,
+     7000,
+     6200,
+     3200,
+     3100,
+     2500,
+     2800,
+     4200,
+     4100,
+     3400,
+     3000,
+     3800,
+     3600,
+     2900,
+     2500,
+     4000,
+     3900,
+     3200,
+     2800,
+     3100,
+     3000,
+     2600,
+     2600,
+     4400,
+     13000,
+     6000,
+     6500,
+     10000,
+     12000,
+     8300
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "194": {
+  "vql": "Visualize BAR SELECT date_address_to , SUM(monthly_rental) FROM Student_Addresses GROUP BY other_details ORDER BY monthly_rental DESC BIN date_address_to BY MONTH",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "date_address_to",
+   "y_name": "SUM(monthly_rental)",
+   "x_data": [
+    [
+     "Feb",
+     "Mar"
+    ]
+   ],
+   "y_data": [
+    [
+     1297.3186,
+     6052.69338
+    ],
+    [
+     747.5312,
+     10726.4778
+    ]
+   ],
+   "classify": [
+    "apartment",
+    "house"
+   ],
+   "describe": "GROUP BY other_details, BIN date_address_to BY MONTH",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "1968": {
+  "vql": "Visualize PIE SELECT decor , avg(basePrice) FROM Rooms GROUP BY decor",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "decor",
+   "y_name": "avg(basePrice)",
+   "x_data": [
+    [
+     "modern",
+     "rustic",
+     "traditional"
+    ]
+   ],
+   "y_data": [
+    [
+     112.5,
+     162.5,
+     187.5
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "1972": {
+  "vql": "Visualize SCATTER SELECT avg(basePrice) , min(basePrice) FROM Rooms GROUP BY decor",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "avg(basePrice)",
+   "y_name": "min(basePrice)",
+   "x_data": [
+    [
+     112.5,
+     162.5,
+     187.5
+    ]
+   ],
+   "y_data": [
+    [
+     75,
+     150,
+     150
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "1973": {
+  "vql": "Visualize SCATTER SELECT avg(basePrice) , min(basePrice) FROM Rooms GROUP BY decor",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "avg(basePrice)",
+   "y_name": "min(basePrice)",
+   "x_data": [
+    [
+     112.5
+    ],
+    [
+     162.5
+    ],
+    [
+     187.5
+    ]
+   ],
+   "y_data": [
+    [
+     75
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ]
+   ],
+   "classify": [
+    "modern",
+    "rustic",
+    "traditional"
+   ],
+   "describe": "GROUP BY decor",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "2005": {
+  "vql": "Visualize LINE SELECT Date_Payment_Made , Amount_Payment FROM Payments GROUP BY Payment_Method_Code ,  Date_Payment_Made ORDER BY Date_Payment_Made ASC",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Date_Payment_Made",
+   "y_name": "Amount_Payment",
+   "x_data": [
+    [
+     "2017-05-03",
+     "2017-05-04",
+     "2017-05-28",
+     "2017-06-24",
+     "2017-07-31",
+     "2017-08-06",
+     "2017-10-07",
+     "2017-12-16",
+     "2018-01-10",
+     "2018-01-19",
+     "2018-01-28",
+     "2018-02-16",
+     "2018-02-18",
+     "2018-02-24"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     177130,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     123255,
+     0,
+     0,
+     0,
+     38324,
+     71246,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     448613,
+     456098,
+     423154,
+     0,
+     0,
+     0,
+     407235,
+     0,
+     319142,
+     241730,
+     235893,
+     0
+    ],
+    [
+     172309,
+     0,
+     155654,
+     0,
+     0,
+     0,
+     0,
+     459407,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7343
+    ]
+   ],
+   "classify": [
+    "American Express",
+    "Discover Card",
+    "MasterCard",
+    "Visa"
+   ],
+   "describe": "GROUP BY Payment_Method_Code, GROUP BY Date_Payment_Made",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "201": {
+  "vql": "Visualize BAR SELECT date_address_from , SUM(monthly_rental) FROM Student_Addresses GROUP BY other_details ORDER BY monthly_rental DESC BIN date_address_from BY YEAR",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "date_address_from",
+   "y_name": "SUM(monthly_rental)",
+   "x_data": [
+    [
+     "2017",
+     "2018"
+    ]
+   ],
+   "y_data": [
+    [
+     5019.3333,
+     2330.6787
+    ],
+    [
+     8296.2672,
+     3177.7418
+    ]
+   ],
+   "classify": [
+    "apartment",
+    "house"
+   ],
+   "describe": "GROUP BY other_details, BIN date_address_from BY YEAR",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "2015": {
+  "vql": "Visualize LINE SELECT Date_Payment_Made , AVG(Amount_Payment) FROM Payments GROUP BY Date_Payment_Made ORDER BY Date_Payment_Made ASC",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Date_Payment_Made",
+   "y_name": "AVG(Amount_Payment)",
+   "x_data": [
+    [
+     "2017-05-03",
+     "2017-05-04",
+     "2017-05-28",
+     "2017-06-24",
+     "2017-07-31",
+     "2017-08-06",
+     "2017-10-07",
+     "2017-12-16",
+     "2018-01-10",
+     "2018-01-19",
+     "2018-01-28",
+     "2018-02-16",
+     "2018-02-18",
+     "2018-02-24"
+    ]
+   ],
+   "y_data": [
+    [
+     172309,
+     123255,
+     302133.5,
+     456098,
+     423154,
+     38324,
+     71246,
+     459407,
+     407235,
+     177130,
+     319142,
+     241730,
+     235893,
+     7343
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Date_Payment_Made",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "2021": {
+  "vql": "Visualize LINE SELECT Date_Claim_Settled , COUNT(Date_Claim_Settled) FROM Settlements GROUP BY Date_Claim_Settled",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Date_Claim_Settled",
+   "y_name": "COUNT(Date_Claim_Settled)",
+   "x_data": [
+    [
+     "2017-10-06",
+     "2017-11-04",
+     "2017-11-15",
+     "2017-11-30",
+     "2017-12-24",
+     "2018-01-16",
+     "2018-01-27",
+     "2018-02-04",
+     "2018-02-11",
+     "2018-02-14",
+     "2018-02-15",
+     "2018-02-20",
+     "2018-03-02"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     3,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Date_Claim_Settled",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "21": {
+  "vql": "Visualize PIE SELECT Sex , count(*) FROM Faculty WHERE rank = \"AsstProf\" GROUP BY sex",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Sex",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "F",
+     "M"
+    ]
+   ],
+   "y_data": [
+    [
+     3,
+     12
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "2236@y_name@ASC": {
+  "vql": "Visualize BAR SELECT Founder , AVG(Revenue) FROM products AS T1 JOIN Manufacturers AS T2 ON T1.manufacturer = T2.code GROUP BY Founder ORDER BY AVG(Revenue) ASC",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Founder",
+   "y_name": "AVG(Revenue)",
+   "x_data": [
+    [
+     "Robert",
+     "James",
+     "Owen",
+     "Andy",
+     "John",
+     "Mary"
+    ]
+   ],
+   "y_data": [
+    [
+     30,
+     50,
+     100,
+     120,
+     130,
+     200
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Founder",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "2299": {
+  "vql": "Visualize SCATTER SELECT Price , Revenue FROM products AS T1 JOIN Manufacturers AS T2 ON T1.manufacturer = T2.code GROUP BY Founder",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "Price",
+   "y_name": "Revenue",
+   "x_data": [
+    [
+     240
+    ],
+    [
+     270,
+     66,
+     150
+    ],
+    [
+     240
+    ],
+    [
+     150
+    ],
+    [
+     180,
+     90,
+     180
+    ],
+    [
+     120,
+     5
+    ]
+   ],
+   "y_data": [
+    [
+     120
+    ],
+    [
+     50,
+     50,
+     50
+    ],
+    [
+     130
+    ],
+    [
+     200
+    ],
+    [
+     100,
+     100,
+     100
+    ],
+    [
+     30,
+     30
+    ]
+   ],
+   "classify": [
+    "Andy",
+    "James",
+    "John",
+    "Mary",
+    "Owen",
+    "Robert"
+   ],
+   "describe": "GROUP BY Founder",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "2350": {
+  "vql": "Visualize PIE SELECT color , COUNT(color) FROM photos GROUP BY color",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "color",
+   "y_name": "COUNT(color)",
+   "x_data": [
+    [
+     "Black/White",
+     "RBG"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     8
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY color",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "2402@y_name@ASC": {
+  "vql": "Visualize BAR SELECT name , avg(T1.stars) FROM Rating AS T1 JOIN Reviewer AS T2 ON T1.rID = T2.rID GROUP BY T2.name ORDER BY avg(T1.stars) ASC",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "name",
+   "y_name": "avg(T1.stars)",
+   "x_data": [
+    [
+     "Brittany Harris",
+     "Ashley White",
+     "Chris Jackson",
+     "Mike Anderson",
+     "Sarah Martinez",
+     "Daniel Lewis",
+     "Elizabeth Thomas",
+     "James Cameron"
+    ]
+   ],
+   "y_data": [
+    [
+     2.6666666666666665,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     5
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "24@x_name@ASC": {
+  "vql": "Visualize BAR SELECT Rank , count(*) FROM Faculty GROUP BY rank ORDER BY Rank ASC",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Rank",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "AssocProf",
+     "AsstProf",
+     "Instructor",
+     "Professor"
+    ]
+   ],
+   "y_data": [
+    [
+     8,
+     15,
+     8,
+     27
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "2550": {
+  "vql": "Visualize SCATTER SELECT avg(pet_age) , max(pet_age) FROM pets GROUP BY PetType",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "avg(pet_age)",
+   "y_name": "max(pet_age)",
+   "x_data": [
+    [
+     3
+    ],
+    [
+     1.5
+    ]
+   ],
+   "y_data": [
+    [
+     3
+    ],
+    [
+     2
+    ]
+   ],
+   "classify": [
+    "cat",
+    "dog"
+   ],
+   "describe": "GROUP BY PetType",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "2564": {
+  "vql": "Visualize PIE SELECT T2.Company_name , COUNT(T2.Company_name) FROM screen_mode AS T1 JOIN phone AS T2 ON T1.Graphics_mode = T2.screen_mode WHERE T1.Type = \"Graphics\" GROUP BY T2.Company_name",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Company_name",
+   "y_name": "COUNT(Company_name)",
+   "x_data": [
+    [
+     "Nokia Corporation",
+     "Samsung Electronics Co Ltd",
+     "Sony Mobile Communications"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     2,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Company_name",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "2600@y_name@ASC": {
+  "vql": "Visualize BAR SELECT date_of_publication , COUNT(date_of_publication) FROM catalogs AS t1 JOIN catalog_structure AS t2 ON t1.catalog_id = t2.catalog_id WHERE catalog_level_number > 5 GROUP BY catalog_name ORDER BY COUNT(date_of_publication) ASC BIN date_of_publication BY YEAR",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "date_of_publication",
+   "y_name": "COUNT(date_of_publication)",
+   "x_data": [
+    [
+     "2012",
+     "2011"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "classify": [
+    "Coffee Bean",
+    "Jam"
+   ],
+   "describe": "GROUP BY catalog_name, BIN date_of_publication BY YEAR",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "2634": {
+  "vql": "Visualize SCATTER SELECT count(*) , sum(enrollment) FROM institution GROUP BY Type",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "count(*)",
+   "y_name": "sum(enrollment)",
+   "x_data": [
+    [
+     7
+    ],
+    [
+     3
+    ],
+    [
+     1
+    ]
+   ],
+   "y_data": [
+    [
+     7868
+    ],
+    [
+     5267
+    ],
+    [
+     1000
+    ]
+   ],
+   "classify": [
+    "Private",
+    "Public",
+    "Tribal"
+   ],
+   "describe": "GROUP BY Type",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "2708": {
+  "vql": "Visualize SCATTER SELECT count(*) , sum(enrollment) FROM school GROUP BY county",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "count(*)",
+   "y_name": "sum(enrollment)",
+   "x_data": [
+    [
+     1,
+     1,
+     3,
+     2,
+     1
+    ]
+   ],
+   "y_data": [
+    [
+     601,
+     852,
+     1098,
+     984,
+     620
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "2745": {
+  "vql": "Visualize SCATTER SELECT avg(age) , min(age) FROM captain GROUP BY Class",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "avg(age)",
+   "y_name": "min(age)",
+   "x_data": [
+    [
+     45
+    ],
+    [
+     43
+    ],
+    [
+     38
+    ],
+    [
+     38
+    ],
+    [
+     51.33333333333334
+    ]
+   ],
+   "y_data": [
+    [
+     45
+    ],
+    [
+     43
+    ],
+    [
+     38
+    ],
+    [
+     38
+    ],
+    [
+     40
+    ]
+   ],
+   "classify": [
+    "Armed schooner",
+    "Cutter",
+    "Frigate",
+    "Sloop-of-war",
+    "Third-rate ship of the line"
+   ],
+   "describe": "GROUP BY Class",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "2750": {
+  "vql": "Visualize BAR SELECT Class , COUNT(Class) FROM captain GROUP BY Rank ,  Class",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Class",
+   "y_name": "COUNT(Class)",
+   "x_data": [
+    [
+     "Armed schooner",
+     "Cutter",
+     "Frigate",
+     "Sloop-of-war",
+     "Third-rate ship of the line"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     2
+    ]
+   ],
+   "classify": [
+    "Commander, junior captain",
+    "Lieutenant",
+    "Midshipman"
+   ],
+   "describe": "GROUP BY Rank, GROUP BY Class",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "2755@x_name@DESC": {
+  "vql": "Visualize BAR SELECT Nationality , COUNT(Nationality) FROM ship GROUP BY Type ,  Nationality ORDER BY Nationality DESC",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Nationality",
+   "y_name": "COUNT(Nationality)",
+   "x_data": [
+    [
+     "United States",
+     "United Kingdom"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "classify": [
+    "Battle ship",
+    "Cargo ship"
+   ],
+   "describe": "GROUP BY Type, GROUP BY Nationality",
+   "sort": {
+    "channel": "x",
+    "order": "descending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "2781": {
+  "vql": "Visualize LINE SELECT birthday , COUNT(birthday) FROM Player AS T1 JOIN Player_Attributes AS T2 ON T1.player_api_id = T2.player_api_id GROUP BY player_name ORDER BY potential DESC LIMIT 5 BIN birthday BY YEAR",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "birthday",
+   "y_name": "COUNT(birthday)",
+   "x_data": [
+    [
+     1967,
+     1968,
+     1969,
+     1970,
+     1971,
+     1972,
+     1973,
+     1974,
+     1975,
+     1976,
+     1977,
+     1978,
+     1979,
+     1980,
+     1981,
+     1982,
+     1983,
+     1984,
+     1985,
+     1986,
+     1987,
+     1988,
+     1989,
+     1990,
+     1991,
+     1992,
+     1993,
+     1994,
+     1995,
+     1996,
+     1997
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     7,
+     7,
+     16,
+     15,
+     19,
+     28,
+     35,
+     53,
+     58,
+     50,
+     58,
+     59,
+     57,
+     63,
+     53,
+     51,
+     50,
+     37,
+     35,
+     32,
+     24,
+     21,
+     10,
+     4,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     5,
+     6,
+     11,
+     22,
+     30,
+     49,
+     65,
+     79,
+     87,
+     141,
+     136,
+     162,
+     127,
+     152,
+     159,
+     150,
+     191,
+     171,
+     162,
+     158,
+     123,
+     97,
+     91,
+     62,
+     49,
+     20,
+     8,
+     4
+    ]
+   ],
+   "classify": [
+    "left",
+    "right"
+   ],
+   "describe": "GROUP BY player_name, BIN birthday BY YEAR",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "2787": {
+  "vql": "Visualize PIE SELECT pPos , min(T2.HS) FROM tryout AS T1 JOIN player AS T2 ON T1.pID = T2.pID GROUP BY pPos",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "pPos",
+   "y_name": "min(T2.HS)",
+   "x_data": [
+    [
+     "goalie",
+     "mid",
+     "striker"
+    ]
+   ],
+   "y_data": [
+    [
+     1200,
+     300,
+     1600
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "3215": {
+  "vql": "Visualize PIE SELECT Country , count(*) FROM people GROUP BY country",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Country",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "Australia",
+     "Canada",
+     "Northern Ireland",
+     "Sweden",
+     "United States"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     1,
+     1,
+     8
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "354": {
+  "vql": "Visualize SCATTER SELECT Snatch , Total FROM body_builder",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "Snatch",
+   "y_name": "Total",
+   "x_data": [
+    [
+     142.5,
+     137.5,
+     140,
+     137.5,
+     130
+    ]
+   ],
+   "y_data": [
+    [
+     317.5,
+     315,
+     315,
+     312.5,
+     292.5
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "387": {
+  "vql": "Visualize SCATTER SELECT Height , Weight FROM people GROUP BY Sex",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "Height",
+   "y_name": "Weight",
+   "x_data": [
+    [
+     200,
+     195
+    ],
+    [
+     188,
+     197,
+     202,
+     196,
+     193,
+     194,
+     196
+    ]
+   ],
+   "y_data": [
+    [
+     94,
+     90
+    ],
+    [
+     83,
+     85,
+     92,
+     88,
+     89,
+     88,
+     82
+    ]
+   ],
+   "classify": [
+    "F",
+    "M"
+   ],
+   "describe": "GROUP BY Sex",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "399": {
+  "vql": "Visualize SCATTER SELECT Support_rate , Consider_rate FROM candidate",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "Support_rate",
+   "y_name": "Consider_rate",
+   "x_data": [
+    [
+     0.25,
+     0.33,
+     0.24,
+     0.18,
+     0.24,
+     0.17
+    ]
+   ],
+   "y_data": [
+    [
+     0.3,
+     0.2,
+     0.27,
+     0.34,
+     0.3,
+     0.42
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "4002": {
+  "vql": "Visualize BAR SELECT city_code, count(*), Sex FROM Student GROUP BY city_code, Sex",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "city_code",
+   "y_name": "count(stuid)",
+   "x_data": [
+    [
+     "ATL",
+     "BAL",
+     "BOS",
+     "CHI",
+     "DAL",
+     "DET",
+     "HKG",
+     "HOU",
+     "LON",
+     "LOS",
+     "NAR",
+     "NYC",
+     "PEK",
+     "PHL",
+     "PIT",
+     "ROC",
+     "WAS",
+     "YYZ",
+     "SFO"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     2,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     3,
+     1,
+     2,
+     3,
+     1,
+     1,
+     2,
+     0
+    ]
+   ],
+   "classify": [
+    "F",
+    "M"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "4008": {
+  "vql": "Visualize LINE SELECT Year, avg(Horsepower), Cylinders FROM cars_data where Cylinders in (4,6) and year > 1974 and year < 1980 GROUP BY Year, Cylinders",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Year",
+   "y_name": "avg(Horsepower)",
+   "x_data": [
+    [
+     1975,
+     1976,
+     1977,
+     1978,
+     1979
+    ]
+   ],
+   "y_data": [
+    [
+     84.91666666666667,
+     75.6,
+     78.78571428571429,
+     79.70588235294117,
+     75.75
+    ],
+    [
+     96.75,
+     98.7,
+     102.0,
+     109.83333333333333,
+     105.0,
+     111.0
+    ]
+   ],
+   "classify": [
+    "4",
+    "6"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "4017": {
+  "vql": "Visualize BAR SELECT City, count(*), Status FROM buildings WHERE Height >= 100 GROUP BY City, Status",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "City",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "Mexico City",
+     "Monterrey"
+    ]
+   ],
+   "y_data": [
+    [
+     4,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "classify": [
+    "on-hold",
+    "proposed",
+    "under construction"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "4019": {
+  "vql": "Visualize BAR SELECT a.product_name, count(*),c.order_status_code FROM Products a JOIN Actual_Order_Products b ON a.product_id=b.product_id JOIN Actual_Orders c ON b.actual_order_id = c.actual_order_id GROUP BY a.product_name, c.order_status_code",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "product_name",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "books",
+     "cloth",
+     "dvds",
+     "electronics",
+     "food",
+     "gift"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     2,
+     3,
+     2,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     0,
+     2,
+     0,
+     1
+    ]
+   ],
+   "classify": [
+    "Cancel",
+    "Success"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "4026": {
+  "vql": "Visualize LINE SELECT Launch_year, count(*), WiFi FROM chip_model GROUP BY Launch_year, WiFi",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Launch_year",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     2002.0,
+     2003.0,
+     2004.0,
+     2005.0
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     2,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     4,
+     2
+    ]
+   ],
+   "classify": [
+    "No",
+    "802.11b"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "4027": {
+  "vql": "Visualize LINE SELECT Launch_year, Launch_year, Slots FROM chip_model GROUP BY Launch_year, Slots",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Launch_year",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     2002,
+     2003,
+     2004,
+     2005
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     0,
+     3,
+     3
+    ],
+    [
+     0,
+     3,
+     3,
+     0
+    ]
+   ],
+   "classify": [
+    "1CFII,1SD",
+    "1SD"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "4029": {
+  "vql": "Visualize LINE SELECT a.birthday, count(distinct a.player_api_id),  b.preferred_foot from Player a JOIN player_attributes b ON a.player_api_id = b.player_api_id WHERE a.birthday >= '1980-01-01 00:00:00'and a.birthday <'1990-01-01 00:00:00' GROUP BY birthday, preferred_foot",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "year",
+   "y_name": "count(a.player_api_id)",
+   "x_data": [
+    [
+     1980,
+     1981,
+     1982,
+     1983,
+     1984,
+     1985,
+     1986,
+     1987,
+     1988,
+     1989
+    ]
+   ],
+   "y_data": [
+    [
+     129,
+     148,
+     140,
+     164,
+     181,
+     188,
+     236,
+     223,
+     240,
+     201
+    ],
+    [
+     345,
+     370,
+     399,
+     452,
+     509,
+     487,
+     571,
+     602,
+     657,
+     599
+    ]
+   ],
+   "classify": [
+    "left",
+    "right"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "4033": {
+  "vql": "Visualize LINE SELECT Year, max(Accelerate), Cylinders FROM cars_data where year >=1973 and year<1980 and Cylinders in (4,6,8) GROUP BY Year, Cylinders",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Year",
+   "y_name": "max(Accelerate)",
+   "x_data": [
+    [
+     1973,
+     1974,
+     1975,
+     1976,
+     1977,
+     1978,
+     1979
+    ]
+   ],
+   "y_data": [
+    [
+     21.0,
+     21.0,
+     18.5,
+     22.2,
+     18.6,
+     21.5,
+     24.8
+    ],
+    [
+     18.0,
+     18.0,
+     21.0,
+     21.0,
+     19.0,
+     19.2,
+     18.2
+    ],
+    [
+     14.5,
+     16.0,
+     14.5,
+     15.0,
+     19.0,
+     15.5,
+     22.2
+    ]
+   ],
+   "classify": [
+    "4",
+    "6",
+    "8"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "406@x_name@ASC": {
+  "vql": "Visualize BAR SELECT Sex , min(weight) FROM people GROUP BY Sex ORDER BY Sex ASC",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Sex",
+   "y_name": "min(weight)",
+   "x_data": [
+    [
+     "F",
+     "M"
+    ]
+   ],
+   "y_data": [
+    [
+     90,
+     82
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "415@x_name@DESC": {
+  "vql": "Visualize LINE SELECT Year , avg(Weight) FROM CARS_DATA GROUP BY YEAR ORDER BY Year DESC",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Year",
+   "y_name": "avg(Weight)",
+   "x_data": [
+    [
+     "1982",
+     "1981",
+     "1980",
+     "1979",
+     "1978",
+     "1977",
+     "1976",
+     "1975",
+     "1974",
+     "1973",
+     "1972",
+     "1971",
+     "1970"
+    ]
+   ],
+   "y_data": [
+    [
+     2453.548387096774,
+     2532.1666666666665,
+     2436.655172413793,
+     3055.3448275862074,
+     2861.805555555556,
+     2997.357142857143,
+     3078.7352941176473,
+     3176.8,
+     2877.925925925926,
+     3419.025,
+     3237.714285714286,
+     2960.3448275862074,
+     3441.3142857142852
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "487": {
+  "vql": "Visualize PIE SELECT T2.Name , COUNT(T2.Name) FROM climber AS T1 JOIN mountain AS T2 ON T1.Mountain_ID = T2.Mountain_ID GROUP BY T2.Name",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Name",
+   "y_name": "COUNT(Name)",
+   "x_data": [
+    [
+     "Duwoni / Mt Speke (Vittorio Emanuele Pk)",
+     "Kibo (Uhuru Pk)",
+     "Mawenzi (Hans Meyer Pk)",
+     "Mount Kenya (Batian)",
+     "Mount Kenya (Lenana)"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     2,
+     1,
+     3,
+     2
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Name",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "539": {
+  "vql": "Visualize SCATTER SELECT max(stu_gpa) , avg(stu_gpa) FROM student GROUP BY DEPT_CODE",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "max(stu_gpa)",
+   "y_name": "avg(stu_gpa)",
+   "x_data": [
+    [
+     3.15
+    ],
+    [
+     2.84
+    ],
+    [
+     3.27
+    ],
+    [
+     3.87
+    ],
+    [
+     2.11
+    ]
+   ],
+   "y_data": [
+    [
+     2.776666666666667
+    ],
+    [
+     2.84
+    ],
+    [
+     3.18
+    ],
+    [
+     3.87
+    ],
+    [
+     2.11
+    ]
+   ],
+   "classify": [
+    "ACCT",
+    "BIOL",
+    "CIS",
+    "EDU",
+    "ENGL"
+   ],
+   "describe": "GROUP BY DEPT_CODE",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "540": {
+  "vql": "Visualize SCATTER SELECT max(stu_gpa) , min(stu_gpa) FROM student GROUP BY DEPT_CODE",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "max(stu_gpa)",
+   "y_name": "min(stu_gpa)",
+   "x_data": [
+    [
+     3.15
+    ],
+    [
+     2.84
+    ],
+    [
+     3.27
+    ],
+    [
+     3.87
+    ],
+    [
+     2.11
+    ]
+   ],
+   "y_data": [
+    [
+     2.26
+    ],
+    [
+     2.84
+    ],
+    [
+     3.09
+    ],
+    [
+     3.87
+    ],
+    [
+     2.11
+    ]
+   ],
+   "classify": [
+    "ACCT",
+    "BIOL",
+    "CIS",
+    "EDU",
+    "ENGL"
+   ],
+   "describe": "GROUP BY DEPT_CODE",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "558@x_name@ASC": {
+  "vql": "Visualize BAR SELECT EMP_FNAME , COUNT(EMP_FNAME) FROM CLASS AS T1 JOIN employee AS T2 ON T1.prof_num = T2.emp_num JOIN course AS T3 ON T1.crs_code = T3.crs_code JOIN professor AS T4 ON T2.emp_num = T4.emp_num GROUP BY CRS_DESCRIPTION ,  EMP_FNAME ORDER BY EMP_FNAME ASC",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "EMP_FNAME",
+   "y_name": "COUNT(EMP_FNAME)",
+   "x_data": [
+    [
+     "Arnelle",
+     "Carlos",
+     "Gerald",
+     "Ismael",
+     "Peter",
+     "Robert"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     2,
+     0
+    ]
+   ],
+   "classify": [
+    "Accounting I",
+    "Accounting II",
+    "Database Design and Implementation",
+    "Intro. to Microcomputing",
+    "Intro. to Statistics",
+    "Statistical Applications"
+   ],
+   "describe": "GROUP BY CRS_DESCRIPTION, GROUP BY EMP_FNAME",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "62": {
+  "vql": "Visualize SCATTER SELECT Age , count(*) FROM Student GROUP BY age",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "Age",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     26,
+     27
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     4,
+     10,
+     4,
+     8,
+     2,
+     2,
+     2,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "747": {
+  "vql": "Visualize PIE SELECT Paragraph_Text , COUNT(Paragraph_Text) FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id = T2.document_id WHERE T2.document_name = \"Customer reviews\" GROUP BY Paragraph_Text",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Paragraph_Text",
+   "y_name": "COUNT(Paragraph_Text)",
+   "x_data": [
+    [
+     "Korea",
+     "Ukraine"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Paragraph_Text",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "868": {
+  "vql": "Visualize LINE SELECT Order_Date , COUNT(Order_Date) FROM Customer_Orders AS T1 JOIN ORDER_ITEMS AS T2 ON T1.Order_ID = T2.Order_ID JOIN Products AS T3 ON T2.Product_ID = T3.Product_ID WHERE T3.Product_price > 1000 GROUP BY Order_Date",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Order_Date",
+   "y_name": "COUNT(Order_Date)",
+   "x_data": [
+    [
+     "1981-06-20",
+     "1985-05-29",
+     "1988-11-13",
+     "1994-08-03",
+     "1998-03-10",
+     "1999-11-20",
+     "2000-07-03",
+     "2008-04-02",
+     "2011-01-05",
+     "2014-07-10"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     3,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Order_Date",
+   "sort": null
+  },
+  "tables_not_given": []
+ },
+ "942@x_name@DESC": {
+  "vql": "Visualize LINE SELECT date_account_opened , COUNT(date_account_opened) FROM Accounts GROUP BY other_account_details ORDER BY date_account_opened DESC BIN date_account_opened BY YEAR",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "date_account_opened",
+   "y_name": "COUNT(date_account_opened)",
+   "x_data": [
+    [
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     1,
+     2,
+     0,
+     1,
+     0,
+     2,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "classify": [
+    "Regular",
+    "VIP"
+   ],
+   "describe": "GROUP BY other_account_details, BIN date_account_opened BY YEAR",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "tables_not_given": []
+ },
+ "988@x_name@DESC": {
+  "vql": "Visualize BAR SELECT customer_first_name , count(*) FROM Accounts AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_id ORDER BY customer_first_name DESC",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "customer_first_name",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "Vesta",
+     "Ruby",
+     "Meaghan",
+     "Kieran",
+     "Joesph",
+     "Jensen",
+     "Abbey"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     3,
+     4,
+     4,
+     1,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "descending"
+   }
+  },
+  "tables_not_given": []
+ }
+}

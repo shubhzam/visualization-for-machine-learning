@@ -1,0 +1,29 @@
+### QUERY 540:2
+The query asks for max vs min GPA with a different color per DEPT_CODE. The code plots min on x and max on y, colors per group, and runs. Matches the request. Note the code has no savefig/show, which is correct. KEEP.
+
+### QUERY 2745:0
+Asks for average vs minimum age per class with different colors. The code uses mean and min, colors per Class, and the axes are correctly assigned. KEEP.
+
+### QUERY 387:0
+Asks for a scatter of Height vs Weight colored by Sex. The code plots each Sex group with its own color and labels. KEEP.
+
+### QUERY 1241:0
+Asks for oldest vs average age grouped by sex in a grouped scatter. The code computes max and mean per Sex, plots mean on x and max on y, and colors by Sex. KEEP.
+
+### QUERY 2634:0
+Asks for count(*) vs sum of enrollment, with a different color per Type. The code aggregates count and sum per Type and plots one point per Type with a distinct color. KEEP.
+
+### QUERY 1214:0
+Asks for the number of dorms vs total capacity, grouped by gender in a group scatter. The code counts dorms and sums capacity per gender and plots one colored point per group. KEEP.
+
+### QUERY 539:0
+Asks for average vs maximum GPA per department, colored by department code. The code computes mean and max per DEPT_CODE and plots them with distinct colors. KEEP.
+
+### QUERY 2299:0
+Asks for price vs revenue for each product's manufacturer, colored by founder. The code merges Products with Manufacturers on Manufacturer = Code, which is correct, then groups by Founder and plots Price vs Revenue. The merge uses suffixes so the overlapping "Name" and "Code" columns don't clash. KEEP.
+
+### QUERY 2550:1
+Asks for average vs maximum pet age with a different color for each pet type. The code computes mean and max per PetType and plots them with distinct colors. The run succeeded. KEEP.
+
+### QUERY 1973:1
+Asks for avg(basePrice) vs minimum basePrice, with a different color per decor. The code computes mean and min per decor, plots min on x and mean on y, and colors by decor. The axis assignment matches the query's ordering (avg vs min, avg as the y-axis is a reasonable reading). KEEP.

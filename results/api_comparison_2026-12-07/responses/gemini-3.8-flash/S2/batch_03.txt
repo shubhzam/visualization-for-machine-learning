@@ -1,0 +1,155 @@
+### QUERY 4026:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/chip_model.csv').to_sql('chip_model', con, index=False)
+df = pd.read_sql_query("SELECT Launch_year, WiFi, COUNT(*) as count FROM chip_model GROUP BY Launch_year, WiFi ORDER BY Launch_year ASC", con)
+
+pivot_df = df.pivot(index='Launch_year', columns='WiFi', values='count').fillna(0)
+
+plt.figure(figsize=(8, 5))
+for col in pivot_df.columns:
+    plt.plot(pivot_df.index, pivot_df[col], marker='o', label=str(col))
+
+plt.xlabel('Launch Year')
+plt.ylabel('Number of Models')
+plt.title('Number of Chip Models Launched Each Year by WiFi')
+plt.legend(title='WiFi')
+plt.tight_layout()
+```
+
+### QUERY 4029:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Player.csv').to_sql('Player', con, index=False)
+pd.read_csv('/data/Player_Attributes.csv').to_sql('Player_Attributes', con, index=False)
+
+query = """
+SELECT 
+    CAST(SUBSTR(p.birthday, 1, 4) AS INT) AS birth_year,
+    pa.preferred_foot,
+    COUNT(DISTINCT p.player_api_id) AS player_count
+FROM Player p
+JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id
+WHERE CAST(SUBSTR(p.birthday, 1, 4) AS INT) >= 1980 
+  AND CAST(SUBSTR(p.birthday, 1, 4) AS INT) < 1990
+  AND pa.preferred_foot IS NOT NULL
+GROUP BY birth_year, pa.preferred_foot
+ORDER BY birth_year ASC
+"""
+df = pd.read_sql_query(query, con)
+pivot_df = df.pivot(index='birth_year', columns='preferred_foot', values='player_count').fillna(0)
+
+plt.figure(figsize=(8, 5))
+for col in pivot_df.columns:
+    plt.plot(pivot_df.index, pivot_df[col], marker='o', label=str(col))
+
+plt.xlabel('Birth Year')
+plt.ylabel('Count of Players')
+plt.title('Count of Players Born 1980-1989 by Preferred Foot')
+plt.legend(title='Preferred Foot')
+plt.tight_layout()
+```
+
+### QUERY 2781:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Player.csv').to_sql('Player', con, index=False)
+pd.read_csv('/data/Player_Attributes.csv').to_sql('Player_Attributes', con, index=False)
+
+query = """
+SELECT 
+    CAST(SUBSTR(p.birthday, 1, 4) AS INT) AS birth_year,
+    pa.preferred_foot,
+    COUNT(DISTINCT p.player_api_id) AS player_count
+FROM Player p
+JOIN Player_Attributes pa ON p.player_api_id = pa.player_api_id
+WHERE pa.overall_rating >= 75
+  AND pa.preferred_foot IS NOT NULL
+  AND p.birthday IS NOT NULL
+GROUP BY birth_year, pa.preferred_foot
+ORDER BY birth_year ASC
+"""
+df = pd.read_sql_query(query, con)
+pivot_df = df.pivot(index='birth_year', columns='preferred_foot', values='player_count').fillna(0)
+
+plt.figure(figsize=(8, 5))
+for col in pivot_df.columns:
+    plt.plot(pivot_df.index, pivot_df[col], marker='o', label=str(col))
+
+plt.xlabel('Birth Year')
+plt.ylabel('Count of Players')
+plt.title('Trend in Year of Birth for Players (Overall Rating >= 75)')
+plt.legend(title='Preferred Foot')
+plt.tight_layout()
+```
+
+### QUERY 1349@x_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/hiring.csv').to_sql('hiring', con, index=False)
+
+query = """
+SELECT 
+    Start_from,
+    Is_full_time,
+    COUNT(Start_from) AS cnt
+FROM hiring
+GROUP BY Start_from, Is_full_time
+ORDER BY Start_from ASC
+"""
+df = pd.read_sql_query(query, con)
+pivot_df = df.pivot(index='Start_from', columns='Is_full_time', values='cnt').fillna(0)
+
+plt.figure(figsize=(8, 5))
+for col in pivot_df.columns:
+    plt.plot(pivot_df.index.astype(str), pivot_df[col], marker='o', label=str(col))
+
+plt.xlabel('Start_from')
+plt.ylabel('Amount')
+plt.legend(title='Is_full_time')
+plt.tight_layout()
+```
+
+### QUERY 1484@x_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/game.csv').to_sql('game', con, index=False)
+
+query = """
+SELECT Season, Away_team, COUNT(*) AS game_count
+FROM game
+GROUP BY Season, Away_team
+ORDER BY Season ASC
+"""
+df = pd.read_sql_query(query, con)
+pivot_df = df.pivot(index='Season', columns='Away_team', values='game_count').fillna(0)
+
+plt.figure(figsize=(8, 5))
+for col in pivot_df.columns:
+    plt.plot(pivot_df.index.astype(str), pivot_df[col], marker='o', label=str(col))
+
+plt.xlabel('Season')
+plt.ylabel('Number of Games')
+plt.legend(title='Away Team')
+plt.tight_layout()
+```

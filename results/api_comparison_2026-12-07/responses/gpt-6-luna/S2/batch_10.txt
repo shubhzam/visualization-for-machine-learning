@@ -1,0 +1,79 @@
+### QUERY 1968:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+rooms = pd.read_csv('/data/Rooms.csv')
+df = rooms.groupby('decor', as_index=False)['basePrice'].mean()
+
+plt.figure(figsize=(8, 5))
+plt.pie(df['basePrice'], labels=df['decor'].astype(str), autopct='%1.1f%%')
+plt.title('Average Room Price by Decor')
+plt.tight_layout()
+```
+
+### QUERY 3215:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+people = pd.read_csv('/data/people.csv')
+df = people.groupby('Country', as_index=False).size()
+
+plt.figure(figsize=(8, 5))
+plt.pie(df['size'], labels=df['Country'].astype(str), autopct='%1.1f%%')
+plt.title('People by Country')
+plt.tight_layout()
+```
+
+### QUERY 747:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+documents = pd.read_csv('/data/Documents.csv')
+paragraphs = pd.read_csv('/data/Paragraphs.csv')
+matches = documents.loc[documents['Document_Name'] == 'Customer reviews', ['Document_ID']].merge(
+    paragraphs, on='Document_ID'
+)
+df = matches.groupby('Paragraph_Text', as_index=False).size()
+
+plt.figure(figsize=(8, 5))
+plt.pie(df['size'], labels=df['Paragraph_Text'].astype(str), autopct='%1.1f%%')
+plt.title('Paragraph Texts in Customer Reviews')
+plt.tight_layout()
+```
+
+### QUERY 487:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+mountains = pd.read_csv('/data/mountain.csv')
+climbers = pd.read_csv('/data/climber.csv')
+df = climbers.merge(mountains[['Mountain_ID', 'Name']], on='Mountain_ID').groupby(
+    'Name', as_index=False
+).size()
+
+plt.figure(figsize=(8, 5))
+plt.pie(df['size'], labels=df['Name'].astype(str), autopct='%1.1f%%')
+plt.title('Climbers by Mountain')
+plt.tight_layout()
+```
+
+### QUERY 2787:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+players = pd.read_csv('/data/Player.csv')
+tryouts = pd.read_csv('/data/Tryout.csv')
+df = tryouts.merge(players[['pID', 'HS']], on='pID')
+df['HS'] = pd.to_numeric(df['HS'], errors='coerce')
+df = df.groupby('pPos', as_index=False)['HS'].min().dropna()
+
+plt.figure(figsize=(8, 5))
+plt.pie(df['HS'], labels=df['pPos'].astype(str), autopct='%1.1f%%')
+plt.title('Minimum Practice Time by Position')
+plt.tight_layout()
+```

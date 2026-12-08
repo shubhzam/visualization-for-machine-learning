@@ -1,0 +1,76 @@
+### QUERY 1413@y_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/flight.csv').to_sql('flight', con, index=False)
+df = pd.read_sql_query('SELECT destination , COUNT(destination) FROM flight WHERE price > 300 GROUP BY destination ORDER BY COUNT(destination) ASC', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.bar(x.astype(str), y)
+plt.tight_layout()
+```
+
+### QUERY 1122@y_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Customers.csv').to_sql('Customers', con, index=False)
+df = pd.read_sql_query('SELECT payment_method_code , count(*) FROM Customers GROUP BY payment_method_code ORDER BY count(*) ASC', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.bar(x.astype(str), y)
+plt.tight_layout()
+```
+
+### QUERY 24@x_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Faculty.csv').to_sql('Faculty', con, index=False)
+df = pd.read_sql_query('SELECT Rank , COUNT(Rank) FROM Faculty GROUP BY Rank ORDER BY Rank ASC', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.bar(x.astype(str), y)
+plt.tight_layout()
+```
+
+### QUERY 2402@y_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Reviewer.csv').to_sql('Reviewer', con, index=False)
+pd.read_csv('/data/Rating.csv').to_sql('Rating', con, index=False)
+df = pd.read_sql_query('SELECT T1.name , AVG(T2.stars) FROM Reviewer AS T1 JOIN Rating AS T2 ON T1.rID = T2.rID GROUP BY T1.name ORDER BY AVG(T2.stars) ASC', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.bar(x.astype(str), y)
+plt.tight_layout()
+```
+
+### QUERY 2236@y_name@ASC:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Manufacturers.csv').to_sql('Manufacturers', con, index=False)
+pd.read_csv('/data/Products.csv').to_sql('Products', con, index=False)
+df = pd.read_sql_query('SELECT T1.Founder , AVG(T1.Revenue) FROM Manufacturers AS T1 JOIN Products AS T2 ON T1.Code = T2.Manufacturer GROUP BY T1.Founder ORDER BY AVG(T1.Revenue) ASC', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.bar(x.astype(str), y)
+plt.tight_layout()
+```

@@ -1,0 +1,109 @@
+### QUERY 4008:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/cars_data.csv")
+df["Year"] = pd.to_numeric(df["Year"], errors="coerce")
+df["Cylinders"] = pd.to_numeric(df["Cylinders"], errors="coerce")
+df["Horsepower"] = pd.to_numeric(df["Horsepower"], errors="coerce")
+df = df[df["Cylinders"].isin([4, 6]) & df["Year"].between(1975, 1979)]
+trend = df.groupby(["Year", "Cylinders"])["Horsepower"].mean().reset_index()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for cylinders, group in trend.groupby("Cylinders"):
+    ax.plot(group["Year"], group["Horsepower"], marker="o", label=f"{int(cylinders)} cylinders")
+ax.set(xlabel="Year", ylabel="Average horsepower", title="Average Horsepower by Year and Cylinder Count (1975–1979)")
+ax.legend(title="Cylinders")
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```
+
+### QUERY 2005:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Payments.csv")
+df["Date_Payment_Made"] = pd.to_datetime(df["Date_Payment_Made"], errors="coerce")
+df["Amount_Payment"] = pd.to_numeric(df["Amount_Payment"], errors="coerce")
+df = df.dropna(subset=["Date_Payment_Made", "Amount_Payment"]).sort_values("Date_Payment_Made")
+
+fig, ax = plt.subplots(figsize=(10, 5))
+for method, group in df.groupby("Payment_Method_Code"):
+    ax.plot(group["Date_Payment_Made"], group["Amount_Payment"], marker="o", linewidth=1, label=str(method))
+ax.set(xlabel="Payment date", ylabel="Payment amount", title="Payment Amounts by Method Over Time")
+ax.legend(title="Payment method")
+ax.grid(True, alpha=0.3)
+fig.autofmt_xdate()
+fig.tight_layout()
+```
+
+### QUERY 942@x_name@DESC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/Accounts.csv")
+df["date_account_opened"] = pd.to_datetime(df["date_account_opened"], errors="coerce")
+df["Year"] = df["date_account_opened"].dt.year
+counts = (
+    df.dropna(subset=["Year"])
+      .groupby(["Year", "other_account_details"])
+      .size()
+      .reset_index(name="Account count")
+      .sort_values("Year")
+)
+
+fig, ax = plt.subplots(figsize=(9, 5))
+for detail, group in counts.groupby("other_account_details"):
+    ax.plot(group["Year"], group["Account count"], marker="o", label=str(detail))
+ax.set(xlabel="Year", ylabel="Accounts opened", title="Accounts Opened per Year by Account Details")
+ax.legend(title="Other account details")
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```
+
+### QUERY 4033:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/cars_data.csv")
+for col in ["Year", "Cylinders", "Accelerate"]:
+    df[col] = pd.to_numeric(df[col], errors="coerce")
+df = df[df["Year"].between(1973, 1979) & df["Cylinders"].isin([4, 6, 8])]
+trend = df.groupby(["Year", "Cylinders"])["Accelerate"].max().reset_index()
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for cylinders, group in trend.groupby("Cylinders"):
+    ax.plot(group["Year"], group["Accelerate"], marker="o", label=f"{int(cylinders)} cylinders")
+ax.set(xlabel="Year", ylabel="Maximum acceleration", title="Maximum Car Acceleration by Year and Cylinder Count (1973–1979)")
+ax.legend(title="Cylinders")
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```
+
+### QUERY 4027:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("/data/chip_model.csv")
+df["Launch_year"] = pd.to_numeric(df["Launch_year"], errors="coerce")
+counts = (
+    df.dropna(subset=["Launch_year"])
+      .groupby(["Launch_year", "Slots"])
+      .size()
+      .reset_index(name="Model count")
+      .sort_values("Launch_year")
+)
+
+fig, ax = plt.subplots(figsize=(10, 5))
+for slots, group in counts.groupby("Slots", dropna=False):
+    ax.plot(group["Launch_year"], group["Model count"], marker="o", label=str(slots))
+ax.set(xlabel="Launch year", ylabel="Launched chip models", title="Annual Chip Model Launches by Slots")
+ax.legend(title="Slots")
+ax.grid(True, alpha=0.3)
+fig.tight_layout()
+```

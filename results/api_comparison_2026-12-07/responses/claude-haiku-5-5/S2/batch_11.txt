@@ -1,0 +1,85 @@
+### QUERY 2708:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/school.csv').to_sql('school', con, index=False)
+
+df = pd.read_sql_query('SELECT County , COUNT(*) , SUM(Enrollment) FROM school GROUP BY County', con)
+x, y = df.iloc[:, 1], df.iloc[:, 2]
+
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```
+
+### QUERY 1972:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Rooms.csv').to_sql('Rooms', con, index=False)
+
+df = pd.read_sql_query('SELECT decor , AVG(basePrice) , MIN(basePrice) FROM Rooms GROUP BY decor', con)
+x, y = df.iloc[:, 1], df.iloc[:, 2]
+
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```
+
+### QUERY 1690:3
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+pd.read_csv('/data/departments.csv').to_sql('departments', con, index=False)
+
+df = pd.read_sql_query('SELECT SALARY , COMMISSION_PCT FROM employees WHERE DEPARTMENT_ID NOT IN (SELECT DEPARTMENT_ID FROM departments WHERE MANAGER_ID BETWEEN 100 AND 200)', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```
+
+### QUERY 399:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/candidate.csv').to_sql('candidate', con, index=False)
+
+df = pd.read_sql_query('SELECT Support_rate , Consider_rate FROM candidate', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```
+
+### QUERY 354:4
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/body_builder.csv').to_sql('body_builder', con, index=False)
+
+df = pd.read_sql_query('SELECT Snatch , Total FROM body_builder', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.tight_layout()
+```

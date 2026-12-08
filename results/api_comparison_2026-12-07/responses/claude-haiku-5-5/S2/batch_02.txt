@@ -1,0 +1,79 @@
+### QUERY 1632@y_name@ASC:2
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Physician.csv').to_sql('Physician', con, index=False)
+pd.read_csv('/data/Appointment.csv').to_sql('Appointment', con, index=False)
+pd.read_csv('/data/departments.csv').to_sql('departments', con, index=False)
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+df = pd.read_sql_query("SELECT d.DEPARTMENT_NAME , COUNT(e.EMPLOYEE_ID) FROM departments AS d JOIN employees AS e ON d.DEPARTMENT_ID = e.DEPARTMENT_ID GROUP BY d.DEPARTMENT_NAME ORDER BY COUNT(e.EMPLOYEE_ID) ASC", con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.bar(x.astype(str), y)
+plt.tight_layout()
+```
+
+### QUERY 1384@y_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/city.csv').to_sql('city', con, index=False)
+df = pd.read_sql_query("SELECT Status , AVG(Population) FROM city GROUP BY Status ORDER BY AVG(Population) ASC", con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.bar(x.astype(str), y)
+plt.tight_layout()
+```
+
+### QUERY 988@x_name@DESC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Customers.csv').to_sql('Customers', con, index=False)
+pd.read_csv('/data/Accounts.csv').to_sql('Accounts', con, index=False)
+df = pd.read_sql_query("SELECT c.customer_first_name , COUNT(a.account_id) FROM Customers AS c JOIN Accounts AS a ON c.customer_id = a.customer_id GROUP BY c.customer_first_name ORDER BY c.customer_first_name DESC", con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.bar(x.astype(str), y)
+plt.tight_layout()
+```
+
+### QUERY 1317:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/party.csv').to_sql('party', con, index=False)
+pd.read_csv('/data/election.csv').to_sql('election', con, index=False)
+df = pd.read_sql_query("SELECT e.Committee , COUNT(e.Committee) FROM election AS e JOIN party AS p ON e.Party = p.Party_ID WHERE p.Party = 'Democratic' GROUP BY e.Committee ORDER BY COUNT(e.Committee) DESC", con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.bar(x.astype(str), y)
+plt.tight_layout()
+```
+
+### QUERY 406@x_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/people.csv').to_sql('people', con, index=False)
+df = pd.read_sql_query("SELECT Sex , MIN(Weight) FROM people GROUP BY Sex ORDER BY Sex ASC", con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.bar(x.astype(str), y)
+plt.tight_layout()
+```

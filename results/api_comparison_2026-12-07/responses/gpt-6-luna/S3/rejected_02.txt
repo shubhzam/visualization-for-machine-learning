@@ -1,0 +1,177 @@
+### QUERY 1413
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+flights = pd.read_csv("/data/flight.csv")
+counts = (
+    flights[flights["price"] > 300]
+    .groupby("destination")
+    .size()
+    .sort_values()
+)
+
+fig, ax = plt.subplots()
+ax.bar(counts.index, counts.values)
+ax.set_xlabel("Destination city")
+ax.set_ylabel("Number of flights")
+ax.tick_params(axis="x", rotation=45)
+fig.tight_layout()
+```
+
+### QUERY 1122
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+customers = pd.read_csv("/data/Customers.csv")
+counts = customers.groupby("payment_method_code").size().sort_values()
+
+fig, ax = plt.subplots()
+ax.bar(counts.index, counts.values)
+ax.set_xlabel("Payment method")
+ax.set_ylabel("Number of customers")
+ax.tick_params(axis="x", rotation=45)
+fig.tight_layout()
+```
+
+### QUERY 24
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+faculty = pd.read_csv("/data/Faculty.csv")
+counts = faculty.groupby("Rank").size().sort_index()
+
+fig, ax = plt.subplots()
+ax.bar(counts.index, counts.values)
+ax.set_xlabel("Faculty rank")
+ax.set_ylabel("Number of faculty members")
+ax.tick_params(axis="x", rotation=45)
+fig.tight_layout()
+```
+
+### QUERY 2402
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+reviewers = pd.read_csv("/data/Reviewer.csv")
+ratings = pd.read_csv("/data/Rating.csv")
+data = ratings.merge(reviewers, on="rID")
+averages = data.groupby("name")["stars"].mean().sort_values()
+
+fig, ax = plt.subplots()
+ax.bar(averages.index, averages.values)
+ax.set_xlabel("Reviewer")
+ax.set_ylabel("Average stars")
+ax.tick_params(axis="x", rotation=45)
+fig.tight_layout()
+```
+
+### QUERY 2236
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+products = pd.read_csv("/data/Products.csv")
+manufacturers = pd.read_csv("/data/Manufacturers.csv")
+data = products.merge(manufacturers, left_on="Manufacturer", right_on="Code")
+data["Revenue"] = pd.to_numeric(data["Revenue"], errors="coerce")
+averages = data.groupby("Founder")["Revenue"].mean().sort_values()
+
+fig, ax = plt.subplots()
+ax.bar(averages.index, averages.values)
+ax.set_xlabel("Founder")
+ax.set_ylabel("Average revenue")
+ax.tick_params(axis="x", rotation=45)
+fig.tight_layout()
+```
+
+### QUERY 1632
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+departments = pd.read_csv("/data/departments.csv")
+employees = pd.read_csv("/data/employees.csv")
+data = employees.merge(departments, on="DEPARTMENT_ID", how="inner")
+counts = data.groupby("DEPARTMENT_NAME").size().sort_values()
+
+fig, ax = plt.subplots()
+ax.bar(counts.index, counts.values)
+ax.set_xlabel("Department")
+ax.set_ylabel("Number of employees")
+ax.tick_params(axis="x", rotation=45)
+fig.tight_layout()
+```
+
+### QUERY 1384
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+cities = pd.read_csv("/data/city.csv")
+cities["Population"] = pd.to_numeric(cities["Population"], errors="coerce")
+averages = cities.groupby("Status")["Population"].mean().sort_values()
+
+fig, ax = plt.subplots()
+ax.bar(averages.index, averages.values)
+ax.set_xlabel("City status")
+ax.set_ylabel("Average population")
+ax.tick_params(axis="x", rotation=45)
+fig.tight_layout()
+```
+
+### QUERY 988
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+customers = pd.read_csv("/data/Customers.csv")
+accounts = pd.read_csv("/data/Accounts.csv")
+data = accounts.merge(customers, on="customer_id", how="inner")
+counts = data.groupby("customer_first_name").size().sort_index(ascending=False)
+
+fig, ax = plt.subplots()
+ax.bar(counts.index, counts.values)
+ax.set_xlabel("Customer first name")
+ax.set_ylabel("Number of accounts")
+ax.tick_params(axis="x", rotation=45)
+fig.tight_layout()
+```
+
+### QUERY 1317
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+parties = pd.read_csv("/data/party.csv")
+elections = pd.read_csv("/data/election.csv")
+democratic_ids = parties.loc[parties["Party"] == "Democratic", "Party_ID"]
+data = elections[elections["Party"].astype(str).isin(democratic_ids.astype(str))]
+counts = data.groupby("Committee").size().sort_values()
+
+fig, ax = plt.subplots()
+ax.bar(counts.index, counts.values)
+ax.set_xlabel("Committee")
+ax.set_ylabel("Number of Democratic delegates")
+ax.tick_params(axis="x", rotation=45)
+fig.tight_layout()
+```
+
+### QUERY 406
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+people = pd.read_csv("/data/people.csv")
+people["Weight"] = pd.to_numeric(people["Weight"], errors="coerce")
+minimums = people.groupby("Sex")["Weight"].min().sort_index()
+
+fig, ax = plt.subplots()
+ax.bar(minimums.index, minimums.values)
+ax.set_xlabel("Sex")
+ax.set_ylabel("Minimum weight")
+fig.tight_layout()
+```

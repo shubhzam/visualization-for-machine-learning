@@ -62,6 +62,19 @@ client through an accessible HTTPS endpoint or a localhost SSH tunnel. Set `temp
 to `null` only if the provider does not accept it; record that deviation in the report.
 Do not put actual keys directly in JSON configuration.
 
+## Dashboard
+
+`web/` holds the four linked D3 views (V1 to V4) for the exported API run in
+`results/api_comparison_2026-12-07/`. Serve the repository root, then open http://localhost:8000/web/:
+
+```bash
+python -m http.server 8000
+```
+
+D3 and jsdiff load from jsDelivr, so the first load needs internet. The URL keeps the current
+view, so a link reopens the same comparison and query. After a new export, rebuild the case
+view's ground truth with `python scripts/export_ground_truth.py <run folder>`.
+
 ## Implemented
 
 - **S1:** question, table columns, five preview rows, full CSVs available to generated code.
@@ -109,15 +122,16 @@ notebooks/         Main runnable notebook
 sandbox/           Container and execution/checker workers
 scripts/           Dataset setup and integration smoke test
 tests/             Experiment logic tests
+web/               D3 dashboard (V1 to V4) for exported runs
 outputs/<run-id>/  Results and per-case artifacts (ignored by Git)
 ```
 
 Each run contains `manifest.json`, `results.jsonl`, `results.csv`, `summary.json`, and
 `dashboard.json`. The last file supplies summaries, slices, transitions, and case details
-for a future D3 frontend. A result is keyed by query ID, model, and strategy. All strategies
+for the dashboard in `web/`. A result is keyed by query ID, model, and strategy. All strategies
 receive the same selected evaluation queries; paraphrases share their chart ID.
 
-The proposal's full research deliverables still require a linked D3 frontend,
+The proposal's full research deliverables still require
 CoML4VIS reference runs, few-shot examples for stacked and grouped charts, readability
 sampling, paired significance tests with multiple-comparison correction, rerun churn, a
 checker audit, and usage scenarios with a notebook baseline plus formative expert feedback
