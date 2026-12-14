@@ -1,0 +1,27 @@
+### QUERY 1556:2
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Payments.csv').to_sql('Payments', con, index=False)
+
+# Extract the day of the month from the Date_Payment_Made column
+df = pd.read_sql_query("""
+    SELECT 
+        CAST(SUBSTR(Date_Payment_Made, -2) AS INTEGER) AS Payment_Day,
+        AVG(Amount_Payment) AS Average_Amount
+    FROM Payments
+    GROUP BY Payment_Day
+    ORDER BY Payment_Day ASC
+""", con)
+
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.plot(x, y, marker='o')
+plt.xlabel('Payment Day')
+plt.ylabel('Average Amount')
+plt.title('Average Payment Amount by Payment Day')
+plt.tight_layout()
+```

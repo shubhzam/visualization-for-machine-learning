@@ -1,0 +1,62 @@
+### QUERY 1556:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('/data/Products.csv')
+df_filtered = df[(df['product_price'] > 1000) | (df['product_price'] < 500)]
+df_grouped = df_filtered.groupby('product_name').size().reset_index(name='count')
+plt.figure(figsize=(8, 5))
+plt.pie(df_grouped['count'], labels=df_grouped['product_name'].astype(str))
+plt.tight_layout()
+```
+
+### QUERY 1746@x_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('/data/employees.csv')
+df_filtered = df[df['FIRST_NAME'].str.contains('D|S')]
+df_grouped = df_filtered.groupby('HIRE_DATE')['SALARY'].sum().reset_index()
+plt.figure(figsize=(8, 5))
+plt.plot(df_grouped['HIRE_DATE'], df_grouped['SALARY'])
+plt.tight_layout()
+```
+
+### QUERY 1254@x_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('/data/employees.csv')
+df_filtered = df[df['JOB_ID'].isnull()]
+df_grouped = df_filtered.groupby('HIRE_DATE')['SALARY'].sum().reset_index()
+df_grouped = df_grouped.sort_values(by='HIRE_DATE')
+plt.figure(figsize=(8, 5))
+plt.plot(df_grouped['HIRE_DATE'], df_grouped['SALARY'])
+plt.tight_layout()
+```
+
+### QUERY 1835@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('/data/Student_Course_Enrolment.csv')
+df_filtered = df[df['test_result'] == 'Pass']
+df_grouped = df_filtered.groupby('date_of_enrolment').size().reset_index(name='count')
+df_grouped = df_grouped.sort_values(by='date_of_enrolment')
+plt.figure(figsize=(8, 5))
+plt.plot(df_grouped['date_of_enrolment'], df_grouped['count'])
+plt.tight_layout()
+```
+
+### QUERY 1869@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('/data/employees.csv')
+df_filtered = df[~df['FIRST_NAME'].str.contains('M')]
+df_grouped = df_filtered.groupby('HIRE_DATE')['SALARY'].sum().reset_index()
+df_grouped = df_grouped.sort_values(by='HIRE_DATE')
+plt.figure(figsize=(8, 5))
+plt.plot(df_grouped['HIRE_DATE'], df_grouped['SALARY'])
+plt.tight_layout()
+```

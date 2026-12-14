@@ -1,0 +1,81 @@
+### QUERY 1448@x_name@ASC:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/races.csv').to_sql('races', con, index=False)
+pd.read_csv('/data/drivers.csv').to_sql('drivers', con, index=False)
+pd.read_csv('/data/results.csv').to_sql('results', con, index=False)
+
+df = pd.read_sql_query("""
+    SELECT r.year, COUNT(DISTINCT r.raceId) as race_count
+    FROM races r
+    JOIN results res ON r.raceId = res.raceId
+    JOIN drivers d ON res.driverId = d.driverId
+    WHERE d.forename = 'Lewis'
+    GROUP BY r.year
+    ORDER BY r.year ASC
+""", con)
+
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.plot(x, y, marker='o')
+plt.xlabel('Year')
+plt.ylabel('Number of Races')
+plt.title('Number of Races with Lewis as a Driver Over the Years')
+plt.tight_layout()
+```
+
+### QUERY 2015:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Payments.csv').to_sql('Payments', con, index=False)
+
+df = pd.read_sql_query("""
+    SELECT Date_Payment_Made, AVG(Amount_Payment) as avg_amount
+    FROM Payments
+    GROUP BY Date_Payment_Made
+    ORDER BY Date_Payment_Made ASC
+""", con)
+
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.plot(x, y, marker='o')
+plt.xlabel('Payment Date')
+plt.ylabel('Average Payment Amount')
+plt.title('Average Payment Amount by Payment Date')
+plt.xticks(rotation=45)
+plt.tight_layout()
+```
+
+### QUERY 1746@x_name@ASC:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+
+df = pd.read_sql_query("""
+    SELECT hire_date, salary
+    FROM employees
+    WHERE employee_id NOT IN (SELECT employee_id FROM job_history)
+    ORDER BY hire_date ASC
+""", con)
+
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.plot(x, y, marker='o')
+plt.xlabel('Hire Date')
+plt.ylabel('Salary')
+plt.title('Salary Change Over Hire Date for Employees Without Past Jobs')
+plt.xticks(rotation=45)
+plt.tight_layout()
+```

@@ -1,0 +1,208 @@
+### QUERY 1082:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+people = pd.read_csv('/data/people.csv')
+debate_people = pd.read_csv('/data/debate_people.csv')
+
+# Merge data
+merged = pd.merge(debate_people, people, left_on='Affirmative', right_on='People_ID')
+
+# Count the number of times each person has been on the affirmative side
+affirmative_counts = merged['Name'].value_counts()
+
+# Create a pie chart
+plt.figure(figsize=(10,6))
+plt.pie(affirmative_counts, labels = affirmative_counts.index, autopct='%1.1f%%')
+plt.title('Number of Times on Affirmative Side')
+plt.show()
+```
+
+### QUERY 2350:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+photos = pd.read_csv('/data/photos.csv')
+
+# Count the number of photos for each color scheme
+color_counts = photos['color'].value_counts()
+
+# Create a pie chart
+plt.figure(figsize=(10,6))
+plt.pie(color_counts, labels = color_counts.index, autopct='%1.1f%%')
+plt.title('Color Scheme Distribution')
+plt.show()
+```
+
+### QUERY 2564:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+screen_mode = pd.read_csv('/data/screen_mode.csv')
+phone = pd.read_csv('/data/phone.csv')
+
+# Filter phone data for 'Graphics' screen mode type
+graphics_phone = phone[phone['screen_mode'].isin(screen_mode[screen_mode['Type'] == 'Graphics']['Graphics_mode'])]
+
+# Count the number of chips from different company names
+company_counts = graphics_phone['Company_name'].value_counts()
+
+# Create a pie chart
+plt.figure(figsize=(10,6))
+plt.pie(company_counts, labels = company_counts.index, autopct='%1.1f%%')
+plt.title('Company Name Distribution for Graphics Screen Mode')
+plt.show()
+```
+
+### QUERY 21:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+faculty = pd.read_csv('/data/Faculty.csv')
+
+# Filter data for assistant professors
+assistant_professors = faculty[faculty['Rank'] == 'AssocProf']
+
+# Count the number of male and female assistant professors
+sex_counts = assistant_professors['Sex'].value_counts()
+
+# Create a pie chart
+plt.figure(figsize=(10,6))
+plt.pie(sex_counts, labels = sex_counts.index, autopct='%1.1f%%')
+plt.title('Sex Distribution of Assistant Professors')
+plt.show()
+```
+
+### QUERY 1234:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+student = pd.read_csv('/data/Student.csv')
+
+# Calculate the average age for each gender
+average_ages = student.groupby('Sex')['Age'].mean()
+
+# Filter data for students older than the average age for their gender
+older_students = student[student.apply(lambda row: row['Age'] > average_ages[row['Sex']], axis=1)]
+
+# Count the number of students older than the average age for each gender
+sex_counts = older_students['Sex'].value_counts()
+
+# Create a pie chart
+plt.figure(figsize=(10,6))
+plt.pie(sex_counts, labels = sex_counts.index, autopct='%1.1f%%')
+plt.title('Sex Distribution of Students Older than Average Age')
+plt.show()
+```
+
+### QUERY 1968:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+rooms = pd.read_csv('/data/Rooms.csv')
+
+# Group data by decor and calculate the average price
+average_prices = rooms.groupby('decor')['basePrice'].mean()
+
+# Create a pie chart
+plt.figure(figsize=(10,6))
+plt.pie(average_prices, labels = average_prices.index, autopct='%1.1f%%')
+plt.title('Average Price Distribution by Decor')
+plt.show()
+```
+
+### QUERY 3215:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+people = pd.read_csv('/data/people.csv')
+
+# Count the number of people from each country
+country_counts = people['Country'].value_counts()
+
+# Create a pie chart
+plt.figure(figsize=(10,6))
+plt.pie(country_counts, labels = country_counts.index, autopct='%1.1f%%')
+plt.title('Country Distribution')
+plt.show()
+```
+
+### QUERY 747:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+documents = pd.read_csv('/data/Documents.csv')
+paragraphs = pd.read_csv('/data/Paragraphs.csv')
+
+# Filter data for the document with the name 'Customer reviews'
+customer_reviews = documents[documents['Document_Name'] == 'Customer reviews']
+
+# Merge data
+merged = pd.merge(paragraphs, customer_reviews, on='Document_ID')
+
+# Count the number of paragraph texts
+paragraph_counts = merged['Paragraph_Text'].count()
+
+# Create a pie chart
+plt.figure(figsize=(10,6))
+plt.pie([paragraph_counts], labels = ['Customer reviews'], autopct='%1.1f%%')
+plt.title('Number of Paragraph Texts for Customer Reviews')
+plt.show()
+```
+
+### QUERY 487:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+mountain = pd.read_csv('/data/mountain.csv')
+climber = pd.read_csv('/data/climber.csv')
+
+# Count the number of climbers for each mountain
+mountain_counts = climber['Mountain_ID'].value_counts()
+
+# Create a pie chart
+plt.figure(figsize=(10,6))
+plt.pie(mountain_counts, labels = mountain_counts.index, autopct='%1.1f%%')
+plt.title('Number of Climbers for Each Mountain')
+plt.show()
+```
+
+### QUERY 2787:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+player = pd.read_csv('/data/Player.csv')
+tryout = pd.read_csv('/data/Tryout.csv')
+
+# Merge data
+merged = pd.merge(tryout, player, on='pID')
+
+# Group data by position and calculate the minimum time spent practicing
+min_times = merged.groupby('pPos')['HS'].min()
+
+# Create a pie chart
+plt.figure(figsize=(10,6))
+plt.pie(min_times, labels = min_times.index, autopct='%1.1f%%')
+plt.title('Minimum Time Spent Practicing for Each Position')
+plt.show()
+```

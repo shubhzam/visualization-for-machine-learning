@@ -1,0 +1,68 @@
+### QUERY 1972:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Rooms.csv').to_sql('Rooms', con, index=False)
+df = pd.read_sql_query('SELECT decor, AVG(basePrice) AS avg_price, MIN(basePrice) AS min_price FROM Rooms GROUP BY decor', con)
+x, y1, y2 = df.iloc[:, 1], df.iloc[:, 2], df.iloc[:, 0]
+plt.figure(figsize=(8, 5))
+plt.scatter(y1, y2)
+plt.xlabel('Average Price')
+plt.ylabel('Minimum Price')
+plt.title('Average vs Minimum Price by Decor')
+plt.tight_layout()
+```
+
+### QUERY 1690:3
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/departments.csv').to_sql('departments', con, index=False)
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+df = pd.read_sql_query('SELECT salary, commission_pct FROM employees WHERE department_id NOT IN (SELECT department_id FROM departments WHERE manager_id BETWEEN100 AND 200)', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.xlabel('Salary')
+plt.ylabel('Commission Pct')
+plt.title('Correlation between Salary and Commission Pct for Employees Not in Departments with Managers ID 100-200')
+plt.tight_layout()
+```
+
+### QUERY 399:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/candidate.csv').to_sql('candidate', con, index=False)
+df = pd.read_sql_query('SELECT Support_rate, Consider_rate FROM candidate', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.xlabel('Support Rate')
+plt.ylabel('Consider Rate')
+plt.title('Correlation between Support Rate and Consider Rate for Each Candidate')
+plt.tight_layout()
+```
+
+### QUERY 354:4
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/body_builder.csv').to_sql('body_builder', con, index=False)
+df = pd.read_sql_query('SELECT Snatch, Total FROM body_builder', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.scatter(x, y)
+plt.xlabel('Snatch')
+plt.ylabel('Total')
+plt.title('Scatter Plot of Snatch vs Total')
+plt.tight_layout()
+```

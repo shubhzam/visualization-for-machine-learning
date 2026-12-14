@@ -1,0 +1,255 @@
+### QUERY 1413@y_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the flight data
+flight_data = pd.read_csv('/data/flight.csv')
+
+# Filter flights with price higher than 300
+filtered_flights = flight_data[flight_data['price'] > 300]
+
+# Group by destination and count the number of flights
+destination_counts = filtered_flights.groupby('destination').size().reset_index(name='count')
+
+# Sort by the count in ascending order
+destination_counts_sorted = destination_counts.sort_values(by='count', ascending=True)
+
+# Create a bar chart
+plt.figure(figsize=(10, 6))
+plt.bar(destination_counts_sorted['destination'], destination_counts_sorted['count'])
+plt.xlabel('Destination City')
+plt.ylabel('Number of Flights')
+plt.title('Number of Flights with Price Higher than 300 by Destination City')
+plt.xticks(rotation=45)
+```
+
+### QUERY 1122@y_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the Customers data
+customers_data = pd.read_csv('/data/Customers.csv')
+
+# Count the number of customers using each payment method
+payment_counts = customers_data['payment_method_code'].value_counts().reset_index()
+payment_counts.columns = ['Payment Method', 'Count']
+
+# Sort by the count in ascending order
+payment_counts_sorted = payment_counts.sort_values(by='Count', ascending=True)
+
+# Create a bar chart
+plt.figure(figsize=(10, 6))
+plt.bar(payment_counts_sorted['Payment Method'], payment_counts_sorted['Count'])
+plt.xlabel('Payment Method')
+plt.ylabel('Number of Customers')
+plt.title('Number of Customers Using Each Payment Method')
+plt.xticks(rotation=45)
+```
+
+### QUERY 24@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the Faculty data
+faculty_data = pd.read_csv('/data/Faculty.csv')
+
+# Count the number of faculty members for each rank
+rank_counts = faculty_data['Rank'].value_counts().reset_index()
+rank_counts.columns = ['Rank', 'Count']
+
+# Sort by rank in ascending order
+rank_counts_sorted = rank_counts.sort_values(by='Rank', ascending=True)
+
+# Create a bar chart
+plt.figure(figsize=(10, 6))
+plt.bar(rank_counts_sorted['Rank'], rank_counts_sorted['Count'])
+plt.xlabel('Faculty Rank')
+plt.ylabel('Number of Faculty Members')
+plt.title('Number of Faculty Members by Rank')
+plt.xticks(rotation=45)
+```
+
+### QUERY 2402@y_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the Reviewer and Rating data
+reviewer_data = pd.read_csv('/data/Reviewer.csv')
+rating_data = pd.read_csv('/data/Rating.csv')
+
+# Merge the Reviewer and Rating data on rID
+merged_data = pd.merge(rating_data, reviewer_data, on='rID')
+
+# Calculate the average number of stars awarded by each reviewer
+average_stars = merged_data.groupby('name')['stars'].mean().reset_index()
+average_stars.columns = ['Reviewer', 'Average Stars']
+
+# Sort by the average stars in ascending order
+average_stars_sorted = average_stars.sort_values(by='Average Stars', ascending=True)
+
+# Create a bar chart
+plt.figure(figsize=(10, 6))
+plt.bar(average_stars_sorted['Reviewer'], average_stars_sorted['Average Stars'])
+plt.xlabel('Reviewer')
+plt.ylabel('Average Number of Stars')
+plt.title('Average Number of Stars Awarded by Each Reviewer')
+plt.xticks(rotation=45)
+```
+
+### QUERY 2236@y_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the Manufacturers and Products data
+manufacturers_data = pd.read_csv('/data/Manufacturers.csv')
+products_data = pd.read_csv('/data/Products.csv')
+
+# Merge the Manufacturers and Products data on Manufacturer Code
+merged_data = pd.merge(products_data, manufacturers_data, left_on='Manufacturer', right_on='Code')
+
+# Group by founder and calculate the average revenue
+average_revenue = merged_data.groupby('Founder')['Revenue'].mean().reset_index()
+
+# Sort by the average revenue in ascending order
+average_revenue_sorted = average_revenue.sort_values(by='Revenue', ascending=True)
+
+# Create a bar chart
+plt.figure(figsize=(10, 6))
+plt.bar(average_revenue_sorted['Founder'], average_revenue_sorted['Revenue'])
+plt.xlabel('Founder')
+plt.ylabel('Average Revenue')
+plt.title('Average Revenue by Founder')
+plt.xticks(rotation=45)
+```
+
+### QUERY 1632@y_name@ASC:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the Departments and Employees data
+departments_data = pd.read_csv('/data/departments.csv')
+employees_data = pd.read_csv('/data/employees.csv')
+
+# Merge the Departments and Employees data on DEPARTMENT_ID
+merged_data = pd.merge(employees_data, departments_data, on='DEPARTMENT_ID')
+
+# Count the number of employees in each department
+department_counts = merged_data['DEPARTMENT_NAME'].value_counts().reset_index()
+department_counts.columns = ['Department Name', 'Employee Count']
+
+# Sort by the employee count in ascending order
+department_counts_sorted = department_counts.sort_values(by='Employee Count', ascending=True)
+
+# Create a bar chart
+plt.figure(figsize=(10, 6))
+plt.bar(department_counts_sorted['Department Name'], department_counts_sorted['Employee Count'])
+plt.xlabel('Department Name')
+plt.ylabel('Number of Employees')
+plt.title('Number of Employees in Each Department')
+plt.xticks(rotation=45)
+```
+
+### QUERY 1384@y_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the City data
+city_data = pd.read_csv('/data/city.csv')
+
+# Group by status and calculate the average population
+average_population = city_data.groupby('Status')['Population'].mean().reset_index()
+
+# Sort by the average population in ascending order
+average_population_sorted = average_population.sort_values(by='Population', ascending=True)
+
+# Create a bar chart
+plt.figure(figsize=(10, 6))
+plt.bar(average_population_sorted['Status'], average_population_sorted['Population'])
+plt.xlabel('Status')
+plt.ylabel('Average Population')
+plt.title('Average Population by City Status')
+plt.xticks(rotation=45)
+```
+
+### QUERY 988@x_name@DESC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the Customers and Accounts data
+customers_data = pd.read_csv('/data/Customers.csv')
+accounts_data = pd.read_csv('/data/Accounts.csv')
+
+# Merge the Customers and Accounts data on customer_id
+merged_data = pd.merge(accounts_data, customers_data, on='customer_id')
+
+# Count the number of accounts for each customer's first name
+account_counts = merged_data['customer_first_name'].value_counts().reset_index()
+account_counts.columns = ['Customer First Name', 'Account Count']
+
+# Sort by the customer first name in descending order
+account_counts_sorted = account_counts.sort_values(by='Customer First Name', ascending=False)
+
+# Create a bar chart
+plt.figure(figsize=(10, 6))
+plt.bar(account_counts_sorted['Customer First Name'], account_counts_sorted['Account Count'])
+plt.xlabel('Customer First Name')
+plt.ylabel('Number of Accounts')
+plt.title('Number of Accounts for Each Customer by First Name')
+plt.xticks(rotation=45)
+```
+
+### QUERY 1317:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the Party and Election data
+party_data = pd.read_csv('/data/party.csv')
+election_data = pd.read_csv('/data/election.csv')
+
+# Filter the election data for Democratic party delegates
+democratic_delegates = election_data[election_data['Party'] == 'Democratic']
+
+# Count the number of delegates in each committee
+committee_counts = democratic_delegates['Committee'].value_counts().reset_index()
+committee_counts.columns = ['Committee', 'Delegate Count']
+
+# Create a bar chart
+plt.figure(figsize=(10, 6))
+plt.bar(committee_counts['Committee'], committee_counts['Delegate Count'])
+plt.xlabel('Committee')
+plt.ylabel('Number of Delegates')
+plt.title('Number of Democratic Party Delegates in Each Committee')
+plt.xticks(rotation=45)
+```
+
+### QUERY 406@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the People data
+people_data = pd.read_csv('/data/people.csv')
+
+# Find the minimum weight by sex
+min_weight_by_sex = people_data.groupby('Sex')['Weight'].min().reset_index()
+
+# Sort by sex in ascending order
+min_weight_by_sex_sorted = min_weight_by_sex.sort_values(by='Sex', ascending=True)
+
+# Create a bar chart
+plt.figure(figsize=(10, 6))
+plt.bar(min_weight_by_sex_sorted['Sex'], min_weight_by_sex_sorted['Weight'])
+plt.xlabel('Sex')
+plt.ylabel('Minimum Weight')
+plt.title('Minimum Weight by Sex')
+plt.xticks(rotation=45)
+```

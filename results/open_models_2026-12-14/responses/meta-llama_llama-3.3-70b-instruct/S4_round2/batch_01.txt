@@ -1,0 +1,60 @@
+### QUERY 2781:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the player data
+player_df = pd.read_csv('/data/Player.csv')
+player_attributes_df = pd.read_csv('/data/Player_Attributes.csv')
+
+# Merge the two dataframes
+merged_df = pd.merge(player_df, player_attributes_df, on='player_api_id')
+
+# Filter players with overall rating greater than or equal to 75
+filtered_df = merged_df[merged_df['overall_rating'] >= 75]
+
+# Convert birthday to datetime
+merged_df['birthday'] = pd.to_datetime(merged_df['birthday'])
+merged_df['birth_year'] = merged_df['birthday'].dt.year
+filtered_df['birth_year'] = filtered_df['birthday'].dt.year
+
+# Group by birth year and preferred foot, and count the number of players
+grouped_df = filtered_df.groupby(['birth_year', 'preferred_foot']).size().reset_index(name='count')
+
+# Plot the line chart
+plt.figure(figsize=(10,6))
+for foot in grouped_df['preferred_foot'].unique():
+    foot_df = grouped_df[grouped_df['preferred_foot'] == foot]
+    plt.plot(foot_df['birth_year'], foot_df['count'], label=foot)
+
+plt.xlabel('Birth Year')
+plt.ylabel('Count')
+plt.title('Number of Players with Overall Rating >= 75 by Birth Year and Preferred Foot')
+plt.legend()
+```
+
+### QUERY 62:0
+KEEP
+
+### QUERY 1741:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/employees.csv')
+
+# Filter employees whose job id is null
+filtered_employees = df[df['JOB_ID'].isnull()]
+
+# Create a scatter chart
+plt.figure(figsize=(10,6))
+if not filtered_employees.empty:
+    plt.scatter(filtered_employees['SALARY'], filtered_employees['COMMISSION_PCT'])
+    plt.xlabel('Salary')
+    plt.ylabel('Commission Pct')
+    plt.title('Correlation between Salary and Commission Pct')
+else:
+    plt.text(0.5, 0.5, 'No employees without a job id.', ha='center')
+    plt.axis('off')
+```

@@ -1,0 +1,72 @@
+### QUERY 415@x_name@DESC:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/cars_data.csv').to_sql('cars_data', con, index=False)
+df = pd.read_sql_query('SELECT Year , AVG(Weight) FROM cars_data GROUP BY Year ORDER BY Year ASC', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.plot(x, y)
+plt.tight_layout()
+```
+
+### QUERY 2021:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Settlements.csv').to_sql('Settlements', con, index=False)
+df = pd.read_sql_query('SELECT Date_Claim_Settled , COUNT(Date_Claim_Settled) FROM Settlements GROUP BY Date_Claim_Settled ORDER BY Date_Claim_Settled ASC', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.plot(x, y)
+plt.tight_layout()
+```
+
+### QUERY 1448@x_name@ASC:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/results.csv').to_sql('results', con, index=False)
+pd.read_csv('/data/drivers.csv').to_sql('drivers', con, index=False)
+df = pd.read_sql_query("SELECT r.raceId , COUNT(r.raceId) FROM results AS r JOIN drivers AS d ON r.driverId = d.driverId WHERE d.forename = 'Lewis' GROUP BY r.raceId ORDER BY r.raceId ASC", con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.plot(x, y)
+plt.tight_layout()
+```
+
+### QUERY 868:3
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Products.csv').to_sql('Products', con, index=False)
+pd.read_csv('/data/Customer_Orders.csv').to_sql('Customer_Orders', con, index=False)
+pd.read_csv('/data/Order_Items.csv').to_sql('Order_Items', con, index=False)
+df = pd.read_sql_query('SELECT T2.Order_Date , COUNT(T2.Order_Date) FROM Products AS T1 JOIN Order_Items AS T3 ON T1.Product_ID = T3.Product_ID JOIN Customer_Orders AS T2 ON T3.Order_ID = T2.Order_ID WHERE T1.Product_Price > 1000 OR T1.Product_Price < 500 GROUP BY T2.Order_Date ORDER BY T2.Order_Date ASC', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.plot(x, y)
+plt.tight_layout()
+```
+
+### QUERY 2015:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Payments.csv').to_sql('Payments', con, index=False)
+df = pd.read_sql_query('SELECT Date_Payment_Made , AVG(Amount_Payment) FROM Payments GROUP BY Date_Payment_Made ORDER BY Date_Payment_Made ASC', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.plot(x, y)
+plt.tight_layout()
+```

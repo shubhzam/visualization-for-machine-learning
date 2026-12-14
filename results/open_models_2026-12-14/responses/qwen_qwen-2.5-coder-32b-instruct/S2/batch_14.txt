@@ -1,0 +1,90 @@
+### QUERY 2564:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/screen_mode.csv').to_sql('screen_mode', con, index=False)
+pd.read_csv('/data/phone.csv').to_sql('phone', con, index=False)
+
+df = pd.read_sql_query('''
+    SELECT Company_name, COUNT(*) as count 
+    FROM phone AS P 
+    JOIN screen_mode AS SM ON P.screen_mode = SM.Graphics_mode 
+    WHERE SM.Type = 'Graphics' 
+    GROUP BY Company_name
+''', con)
+
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8,5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```
+
+### QUERY 21:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Faculty.csv').to_sql('Faculty', con, index=False)
+
+df = pd.read_sql_query('''
+    SELECT Sex, COUNT(*) as count 
+    FROM Faculty 
+    WHERE Rank = 'AsstProf' 
+    GROUP BY Sex
+''', con)
+
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8,5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```
+
+### QUERY 1234:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student.csv').to_sql('Student', con, index=False)
+
+avg_age = pd.read_sql_query('SELECT AVG(Age) as avg_age FROM Student', con).iloc[0, 0]
+
+df = pd.read_sql_query(f'''
+    SELECT Sex, COUNT(*) as count 
+    FROM Student 
+    WHERE Age > {avg_age} 
+    GROUP BY Sex
+''', con)
+
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8,5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```
+
+### QUERY 1968:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Rooms.csv').to_sql('Rooms', con, index=False)
+
+df = pd.read_sql_query('''
+    SELECT decor, AVG(basePrice) as avg_price 
+    FROM Rooms 
+    GROUP BY decor
+''', con)
+
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8,5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```

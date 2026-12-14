@@ -1,0 +1,239 @@
+### QUERY 4026:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+chip_model = pd.read_csv('/data/chip_model.csv')
+
+# Group by launch year and WiFi, count the number of models
+grouped = chip_model.groupby(['Launch_year', 'WiFi']).size().unstack(fill_value=0)
+
+# Plot line chart
+grouped.plot(kind='line', marker='o')
+plt.title('Number of Chip Models Launched Each Year Colored by WiFi')
+plt.xlabel('Launch Year')
+plt.ylabel('Number of Models')
+plt.legend(title='WiFi')
+```
+
+### QUERY 4029:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+player_attributes = pd.read_csv('/data/Player_Attributes.csv')
+player = pd.read_csv('/data/Player.csv')
+
+# Merge datasets
+merged = pd.merge(player_attributes, player, on='player_api_id')
+
+# Convert birthday to datetime and extract year
+merged['birth_year'] = pd.to_datetime(merged['birthday']).dt.year
+
+# Filter birthdays between 1980 and 1989
+filtered = merged[(merged['birth_year'] >= 1980) & (merged['birth_year'] < 1990)]
+
+# Group by year and preferred foot, count the number of players
+grouped = filtered.groupby(['birth_year', 'preferred_foot']).size().unstack(fill_value=0)
+
+# Plot line chart
+grouped.plot(kind='line', marker='o')
+plt.title('Count of Players Born 1980-1989 by Preferred Foot')
+plt.xlabel('Birth Year')
+plt.ylabel('Number of Players')
+plt.legend(title='Preferred Foot')
+```
+
+### QUERY 2781:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+player_attributes = pd.read_csv('/data/Player_Attributes.csv')
+player = pd.read_csv('/data/Player.csv')
+
+# Merge datasets
+merged = pd.merge(player_attributes, player, on='player_api_id')
+
+# Convert birthday to datetime and extract year
+merged['birth_year'] = pd.to_datetime(merged['birthday']).dt.year
+
+# Filter players with overall rating >=75
+filtered = merged[merged['overall_rating'] >= 75]
+
+# Group by year and preferred foot, count the number of players
+grouped = filtered.groupby(['birth_year', 'preferred_foot']).size().unstack(fill_value=0)
+
+# Plot line chart
+grouped.plot(kind='line', marker='o')
+plt.title('Trend in Year of Birth for High-Rated Players by Preferred Foot')
+plt.xlabel('Birth Year')
+plt.ylabel('Number of Players')
+plt.legend(title='Preferred Foot')
+```
+
+### QUERY 1349@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+hiring = pd.read_csv('/data/hiring.csv')
+
+# Group by Start_from and Is_full_time, count the number of entries
+grouped = hiring.groupby(['Start_from', 'Is_full_time']).size().unstack(fill_value=0)
+
+# Sort by Start_from in ascending order
+grouped = grouped.sort_index()
+
+# Plot line chart
+grouped.plot(kind='line', marker='o')
+plt.title('Change of the Amount of Start_from Over Start_from, Grouped by Is_full_time')
+plt.xlabel('Start From Year')
+plt.ylabel('Number of Entries')
+plt.legend(title='Is Full Time')
+```
+
+### QUERY 1484@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+game = pd.read_csv('/data/game.csv')
+
+# Group by Season and Away_team, count the number of games
+grouped = game.groupby(['Season', 'Away_team']).size().unstack(fill_value=0)
+
+# Sort by Season in ascending order
+grouped = grouped.sort_index()
+
+# Plot line chart
+grouped.plot(kind='line', marker='o')
+plt.title('Number of Games in Each Season Grouped by Away Team')
+plt.xlabel('Season')
+plt.ylabel('Number of Games')
+plt.legend(title='Away Team')
+```
+
+### QUERY 4008:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+cars_data = pd.read_csv('/data/cars_data.csv')
+
+# Filter cars with 4 or 6 cylinders
+filtered = cars_data[cars_data['Cylinders'].isin([4, 6])]
+
+# Group by Year and Cylinders, calculate the average horsepower
+grouped = filtered.groupby(['Year', 'Cylinders'])['Horsepower'].mean().unstack(fill_value=0)
+
+# Filter years from 1975 to 1979
+grouped = grouped.loc[1975:1979]
+
+# Plot line chart
+grouped.plot(kind='line', marker='o')
+plt.title('Average Horsepower Changes Over the Years for Cars with 4 or6Cylinders')
+plt.xlabel('Year')
+plt.ylabel('Average Horsepower')
+plt.legend(title='Cylinders')
+```
+
+### QUERY 2005:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+payments = pd.read_csv('/data/Payments.csv')
+
+# Convert Date_Payment_Made to datetime and extract year
+payments['payment_year'] = pd.to_datetime(payments['Date_Payment_Made']).dt.year
+
+# Group by payment_year and Payment_Method_Code, sum the Amount_Payment
+grouped = payments.groupby(['payment_year', 'Payment_Method_Code'])['Amount_Payment'].sum().unstack(fill_value=0)
+
+# Sort by payment_year in ascending order
+grouped = grouped.sort_index()
+
+# Plot line chart
+grouped.plot(kind='line', marker='o')
+plt.title('Trend of the Amount of Each Payment of Different Payment Methods')
+plt.xlabel('Payment Year')
+plt.ylabel('Total Amount Payment')
+plt.legend(title='Payment Method Code')
+```
+
+### QUERY 942@x_name@DESC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+accounts = pd.read_csv('/data/Accounts.csv')
+
+# Convert date_account_opened to datetime and extract year
+accounts['open_year'] = pd.to_datetime(accounts['date_account_opened']).dt.year
+
+# Group by open_year and other_account_details, count the number of accounts
+grouped = accounts.groupby(['open_year', 'other_account_details']).size().unstack(fill_value=0)
+
+# Sort by open_year in ascending order
+grouped = grouped.sort_index()
+
+# Plot line chart
+grouped.plot(kind='line', marker='o')
+plt.title('Number of Accounts Opened in Each Year Grouped by Other Account Details')
+plt.xlabel('Year')
+plt.ylabel('Number of Accounts')
+plt.legend(title='Other Account Details')
+```
+
+### QUERY 4033:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+cars_data = pd.read_csv('/data/cars_data.csv')
+
+# Filter cars with 4, 6, or 8 cylinders
+filtered = cars_data[cars_data['Cylinders'].isin([4, 6, 8])]
+
+# Group by Year and Cylinders, find the maximum acceleration
+grouped = filtered.groupby(['Year', 'Cylinders'])['Accelerate'].max().unstack(fill_value=0)
+
+# Filter years from 1973 to 1979
+grouped = grouped.loc[1973:1979]
+
+# Plot line chart
+grouped.plot(kind='line', marker='o')
+plt.title('Maximum Acceleration of Cars with4, 6, and 8 Cylinders Each Year')
+plt.xlabel('Year')
+plt.ylabel('Maximum Acceleration')
+plt.legend(title='Cylinders')
+```
+
+### QUERY 4027:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+chip_model = pd.read_csv('/data/chip_model.csv')
+
+# Group by Launch_year and Slots, count the number of models
+grouped = chip_model.groupby(['Launch_year', 'Slots']).size().unstack(fill_value=0)
+
+# Plot line chart
+grouped.plot(kind='line', marker='o')
+plt.title('Annual Count of Launched Chip Models Colored by Slots')
+plt.xlabel('Launch Year')
+plt.ylabel('Number of Models')
+plt.legend(title='Slots')
+```

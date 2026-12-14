@@ -1,0 +1,257 @@
+### QUERY 399:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+candidate = pd.read_csv('/data/candidate.csv')
+
+# Create a scatter plot
+plt.figure(figsize=(10,6))
+plt.scatter(candidate['Support_rate'], candidate['Consider_rate'])
+
+# Set the title and labels
+plt.title('Correlation between Support and Consider Rates')
+plt.xlabel('Support Rate')
+plt.ylabel('Consider Rate')
+
+# Show the plot
+```
+
+### QUERY 558@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+class_table = pd.read_csv('/data/CLASS.csv')
+employee = pd.read_csv('/data/EMPLOYEE.csv')
+professor = pd.read_csv('/data/PROFESSOR.csv')
+course = pd.read_csv('/data/COURSE.csv')
+
+# Merge the tables
+merged = pd.merge(class_table, employee, left_on='PROF_NUM', right_on='EMP_NUM')
+merged = pd.merge(merged, professor, left_on='PROF_NUM', right_on='EMP_NUM')
+merged = pd.merge(merged, course, left_on='CRS_CODE', right_on='CRS_CODE')
+
+# Group by instructor's first name and course description, and count the number of courses
+grouped = merged.groupby(['EMP_FNAME', 'CRS_DESCRIPTION']).size().reset_index(name='count')
+
+# Pivot the data
+pivoted = grouped.pivot(index='EMP_FNAME', columns='CRS_DESCRIPTION', values='count')
+
+# Create a stacked bar chart
+pivoted.plot(kind='bar', stacked=True, figsize=(10,6))
+
+# Set the title and labels
+plt.title('Number of Courses for Each Instructor')
+plt.xlabel('Instructor\'s First Name')
+plt.ylabel('Count of Courses')
+
+# Sort the x-axis in ascending order
+plt.xticks(range(len(pivoted.index)), pivoted.index, rotation=90)
+```
+
+### QUERY 2750:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+captain = pd.read_csv('/data/captain.csv')
+
+# Group by class and rank, and count the number of captains
+grouped = captain.groupby(['Class', 'Rank']).size().reset_index(name='count')
+
+# Pivot the data
+pivoted = grouped.pivot(index='Class', columns='Rank', values='count')
+
+# Create a stacked bar chart
+pivoted.plot(kind='bar', stacked=True, figsize=(10,6))
+
+# Set the title and labels
+plt.title('Total Number of Captains in Each Rank and Class')
+plt.xlabel('Class')
+plt.ylabel('Count of Captains')
+```
+
+### QUERY 4002:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+student = pd.read_csv('/data/Student.csv')
+
+# Group by city and sex, and count the number of students
+grouped = student.groupby(['city_code', 'Sex']).size().reset_index(name='count')
+
+# Pivot the data
+pivoted = grouped.pivot(index='city_code', columns='Sex', values='count')
+
+# Create a stacked bar chart
+pivoted.plot(kind='bar', stacked=True, figsize=(10,6))
+
+# Set the title and labels
+plt.title('Number of Students from Different Cities and Genders')
+plt.xlabel('City')
+plt.ylabel('Count of Students')
+```
+
+### QUERY 194:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+student_addresses = pd.read_csv('/data/Student_Addresses.csv')
+
+# Convert date_address_to to datetime and extract the month
+student_addresses['date_address_to'] = pd.to_datetime(student_addresses['date_address_to'])
+student_addresses['month'] = student_addresses['date_address_to'].dt.month
+
+# Group by other_details and month, and sum the monthly_rental
+grouped = student_addresses.groupby(['other_details', 'month'])['monthly_rental'].sum().reset_index()
+
+# Pivot the data
+pivoted = grouped.pivot(index='month', columns='other_details', values='monthly_rental')
+
+# Create a bar chart
+pivoted.plot(kind='bar', figsize=(10,6))
+
+# Set the title and labels
+plt.title('Distribution of Date Address To and Sum of Monthly Rental')
+plt.xlabel('Month')
+plt.ylabel('Sum of Monthly Rental')
+```
+
+### QUERY 2755@x_name@DESC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+ship = pd.read_csv('/data/ship.csv')
+
+# Group by nationality and type, and count the number of ships
+grouped = ship.groupby(['Nationality', 'Type']).size().reset_index(name='count')
+
+# Pivot the data
+pivoted = grouped.pivot(index='Nationality', columns='Type', values='count')
+
+# Create a stacked bar chart
+pivoted.plot(kind='bar', stacked=True, figsize=(10,6))
+
+# Set the title and labels
+plt.title('Total Number of Different Nationality and Ship Type')
+plt.xlabel('Nationality')
+plt.ylabel('Count of Ships')
+
+# Sort the x-axis in descending order
+plt.xticks(range(len(pivoted.index)), pivoted.index, rotation=90)
+```
+
+### QUERY 4017:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+buildings = pd.read_csv('/data/buildings.csv')
+
+# Filter the data for Mexico City and Monterrey, and height >= 100 meters
+filtered = buildings[(buildings['City'].isin(['Mexico City', 'Monterrey'])) & (buildings['Height'] >= 100)]
+
+# Group by status, and count the number of buildings
+grouped = filtered.groupby('Status').size().reset_index(name='count')
+
+# Create a stacked bar chart
+grouped.plot(x='Status', y='count', kind='bar', stacked=True, figsize=(10,6))
+
+# Set the title and labels
+plt.title('Count of Buildings in Mexico City and Monterrey')
+plt.xlabel('Status')
+plt.ylabel('Count of Buildings')
+```
+
+### QUERY 201:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+student_addresses = pd.read_csv('/data/Student_Addresses.csv')
+
+# Convert date_address_from to datetime and extract the year
+student_addresses['date_address_from'] = pd.to_datetime(student_addresses['date_address_from'])
+student_addresses['year'] = student_addresses['date_address_from'].dt.year
+
+# Group by other_details and year, and sum the monthly_rental
+grouped = student_addresses.groupby(['other_details', 'year'])['monthly_rental'].sum().reset_index()
+
+# Pivot the data
+pivoted = grouped.pivot(index='year', columns='other_details', values='monthly_rental')
+
+# Create a bar chart
+pivoted.plot(kind='bar', figsize=(10,6))
+
+# Set the title and labels
+plt.title('Distribution of Date Address From and Sum of Monthly Rental')
+plt.xlabel('Year')
+plt.ylabel('Sum of Monthly Rental')
+```
+
+### QUERY 4019:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+actual_orders = pd.read_csv('/data/Actual_Orders.csv')
+actual_order_products = pd.read_csv('/data/Actual_Order_Products.csv')
+products = pd.read_csv('/data/Products.csv')
+
+# Merge the tables
+merged = pd.merge(actual_orders, actual_order_products, on='actual_order_id')
+merged = pd.merge(merged, products, on='product_id')
+
+# Group by product_name and order_status_code, and count the number of orders
+grouped = merged.groupby(['product_name', 'order_status_code']).size().reset_index(name='count')
+
+# Pivot the data
+pivoted = grouped.pivot(index='product_name', columns='order_status_code', values='count')
+
+# Create a stacked bar chart
+pivoted.plot(kind='bar', stacked=True, figsize=(10,6))
+
+# Set the title and labels
+plt.title('Number of Orders for Each Product')
+plt.xlabel('Product Name')
+plt.ylabel('Count of Orders')
+```
+
+### QUERY 11@y_name@ASC:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+faculty = pd.read_csv('/data/Faculty.csv')
+
+# Group by rank and sex, and count the number of faculty
+grouped = faculty.groupby(['Rank', 'Sex']).size().reset_index(name='count')
+
+# Pivot the data
+pivoted = grouped.pivot(index='Rank', columns='Sex', values='count')
+
+# Create a bar chart
+pivoted.plot(kind='bar', figsize=(10,6))
+
+# Set the title and labels
+plt.title('Number of Male and Female Faculty for Each Rank')
+plt.xlabel('Rank')
+plt.ylabel('Count of Faculty')
+
+# Sort the y-axis in ascending order
+plt.xticks(range(len(pivoted.index)), pivoted.index, rotation=90)
+```

@@ -54,6 +54,11 @@ PROVIDERS = {
     'gemini': ('GEMINI_API_KEY', 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
                'CHARTBREAK_GEMINI_URL'),
     'vllm': ('VLLM_API_KEY', 'http://localhost:8000/v1/chat/completions', 'CHARTBREAK_VLLM_URL'),
+    # openrouter, one key per model (each key has its own credit limit)
+    'openrouter_qwen': ('OPENROUTER_QWEN_API_KEY', 'https://openrouter.ai/api/v1/chat/completions',
+                        'CHARTBREAK_OPENROUTER_URL'),
+    'openrouter_llama': ('OPENROUTER_LLAMA_API_KEY', 'https://openrouter.ai/api/v1/chat/completions',
+                         'CHARTBREAK_OPENROUTER_URL'),
 }
 # out of credit means stop, not retry
 OUT_OF_MONEY = ('insufficient_quota', 'credit balance', 'billing', 'exceeded your current quota')
@@ -244,6 +249,25 @@ def restore_ids(text, ids):
     return re.sub(r'^([#\t *`]*QUERY\s+)([^\s*`:]+)([\t *:`]*)$', fix, text, flags=re.M)
 
 
+def fix_query_space(text, ids, where=''):
+    """Put back the missing space in a header, e.g. '### QUERY988@x_name@DESC:0' for '988@x_name@DESC:0'.
+
+    Seen with Qwen2.5-Coder: the same reply comes back on every re-ask at temperature 0, so without this
+    the run stops. Only a header whose id is exactly one of the requested ids is rewritten, anything else
+    stays unparsed as before. The raw reply stays untouched in call_*.json. Every fix is logged, also to
+    api_runs/header_fixes.tsv, so they can be counted.
+    """
+    def fix(match):
+        if match.group(2) not in ids:
+            return match.group(0)
+        log.info(f'header fix: added the space after QUERY for {match.group(2)} ({where})')
+        if where:
+            with (ApiConfig.work_dir / 'header_fixes.tsv').open('a', encoding='utf-8') as out:
+                out.write('\t'.join([now(), *where.split('/'), match.group(2)]) + '\n')
+        return f'{match.group(1)} {match.group(2)}{match.group(3)}'
+    return re.sub(r'^([#\t *`]*QUERY)([^\s*`]+:\d+)([\t *:`]*)$', fix, text, flags=re.M)
+
+
 def answered(text, ids, allow_keep):
     parsed = web.parse_reply(text)
     return [qid for qid in ids if web.is_answer(parsed.get(qid, ''), allow_keep)]
@@ -260,7 +284,8 @@ def recover(folder, allow_keep):
         text = reply_text(saved['provider'], saved['response'])[0]
         prompt = folder / f'prompt_{number}.md'
         if prompt.exists():
-            text = restore_ids(text, list(web.parse_reply(prompt.read_text(encoding='utf-8'))))
+            asked = list(web.parse_reply(prompt.read_text(encoding='utf-8')))
+            text = restore_ids(fix_query_space(text, asked, f'{folder.parent.name}/{folder.name}/{number}'), asked)
         ids = list(web.parse_reply(text))
         kind = 'batch' if answered(text, ids, allow_keep) else 'rejected'
         (folder / f'{kind}_{number}.txt').write_text(text, encoding='utf-8')
@@ -303,7 +328,8 @@ def make_collect(config, client, progress):
                     plan = client.chat(messages, plan_file)
                 messages += [{'role': 'assistant', 'content': plan},
                              {'role': 'user', 'content': web.PLAN_FOLLOW_UP}]
-            reply = restore_ids(client.chat(messages, folder / f'call_{number:02d}.json'), ids)
+            reply = client.chat(messages, folder / f'call_{number:02d}.json')
+            reply = restore_ids(fix_query_space(reply, ids, f'{folder.parent.name}/{strategy}/{number:02d}'), ids)
             found = answered(reply, ids, allow_keep)
             if not found:
                 stalls += 1

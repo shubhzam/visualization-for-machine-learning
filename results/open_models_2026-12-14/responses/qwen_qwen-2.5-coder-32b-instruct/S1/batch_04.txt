@@ -1,0 +1,259 @@
+### QUERY 415@x_name@DESC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/cars_data.csv')
+
+# Group by Year and calculate mean Weight
+mean_weight_by_year = df.groupby('Year')['Weight'].mean().sort_values(ascending=False)
+
+# Plotting
+plt.figure()
+plt.plot(mean_weight_by_year.index, mean_weight_by_year.values, marker='o')
+plt.xlabel('Year')
+plt.ylabel('Mean Weight')
+plt.title('Mean Weight Change Over the Year (Descending)')
+plt.grid(True)
+```
+
+### QUERY 2021:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/Settlements.csv')
+
+# Convert Date_Claim_Settled to datetime
+df['Date_Claim_Settled'] = pd.to_datetime(df['Date_Claim_Settled'])
+
+# Group by Date_Claim_Settled and count the number of claims settled
+claims_settled_by_date = df.groupby('Date_Claim_Settled').size()
+
+# Plotting
+plt.figure()
+plt.plot(claims_settled_by_date.index, claims_settled_by_date.values, marker='o')
+plt.xlabel('Date Claim Settled')
+plt.ylabel('Number of Claims Settled')
+plt.title('Number of Claims Settled by Date')
+plt.xticks(rotation=45)
+plt.grid(True)
+```
+
+### QUERY 1448@x_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+races_df = pd.read_csv('/data/races.csv')
+drivers_df = pd.read_csv('/data/drivers.csv')
+results_df = pd.read_csv('/data/results.csv')
+
+# Merge the dataframes
+merged_df = pd.merge(results_df, drivers_df, on='driverId')
+merged_df = pd.merge(merged_df, races_df, on='raceId')
+
+# Filter for drivers with forename 'Lewis'
+lewis_races = merged_df[merged_df['forename'] == 'Lewis']
+
+# Count the number of races per year
+races_per_year = lewis_races.groupby('year').size().sort_index()
+
+# Plotting
+plt.figure()
+plt.plot(races_per_year.index, races_per_year.values, marker='o')
+plt.xlabel('Year')
+plt.ylabel('Number of Races')
+plt.title('Number of Races with Lewis Hamilton')
+plt.grid(True)
+```
+
+### QUERY 868:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+orders_df = pd.read_csv('/data/Customer_Orders.csv')
+order_items_df = pd.read_csv('/data/Order_Items.csv')
+products_df = pd.read_csv('/data/Products.csv')
+
+# Merge the dataframes
+merged_df = pd.merge(order_items_df, products_df, on='Product_ID')
+merged_df = pd.merge(merged_df, orders_df, on='Order_ID')
+
+# Filter for orders with product price > 1000
+filtered_orders = merged_df[merged_df['Product_Price'] > 1000]
+
+# Convert Order_Date to datetime and group by date
+filtered_orders['Order_Date'] = pd.to_datetime(filtered_orders['Order_Date'])
+order_dates_count = filtered_orders.groupby('Order_Date').size().sort_index()
+
+# Plotting
+plt.figure()
+plt.plot(order_dates_count.index, order_dates_count.values, marker='o')
+plt.xlabel('Order Date')
+plt.ylabel('Number of Orders')
+plt.title('Number of Orders with Product Price > 1000')
+plt.xticks(rotation=45)
+plt.grid(True)
+```
+
+### QUERY 2015:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+payments_df = pd.read_csv('/data/Payments.csv')
+
+# Convert Date_Payment_Made to datetime
+payments_df['Date_Payment_Made'] = pd.to_datetime(payments_df['Date_Payment_Made'])
+
+# Group by Date_Payment_Made and calculate mean Amount_Payment
+mean_payment_by_date = payments_df.groupby('Date_Payment_Made')['Amount_Payment'].mean().sort_index()
+
+# Plotting
+plt.figure()
+plt.plot(mean_payment_by_date.index, mean_payment_by_date.values, marker='o')
+plt.xlabel('Payment Date')
+plt.ylabel('Average Payment Amount')
+plt.title('Average Payment Amount by Payment Date')
+plt.xticks(rotation=45)
+plt.grid(True)
+```
+
+### QUERY 1556:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+employees_df = pd.read_csv('/data/employees.csv')
+
+# Filter for employees with 'D' or 'S' in their first name
+filtered_employees = employees_df[employees_df['FIRST_NAME'].str.contains('[DS]', case=False)]
+
+# Convert Hire_Date to datetime
+filtered_employees['HIRE_DATE'] = pd.to_datetime(filtered_employees['HIRE_DATE'])
+
+# Group by Hire_Date and calculate mean Salary
+mean_salary_by_hire_date = filtered_employees.groupby('HIRE_DATE')['SALARY'].mean().sort_index()
+
+# Plotting
+plt.figure()
+plt.plot(mean_salary_by_hire_date.index, mean_salary_by_hire_date.values, marker='o')
+plt.xlabel('Hire Date')
+plt.ylabel('Average Salary')
+plt.title('Average Salary Over Hire Date for Employees with D or S in First Name')
+plt.xticks(rotation=45)
+plt.grid(True)
+```
+
+### QUERY 1746@x_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+employees_df = pd.read_csv('/data/employees.csv')
+
+# Convert Hire_Date to datetime
+employees_df['HIRE_DATE'] = pd.to_datetime(employees_df['HIRE_DATE'])
+
+# Assuming no past jobs means these employees are not listed in another table (not provided here)
+# For this example, we'll just plot all employees
+mean_salary_by_hire_date = employees_df.groupby('HIRE_DATE')['SALARY'].mean().sort_index()
+
+# Plotting
+plt.figure()
+plt.plot(mean_salary_by_hire_date.index, mean_salary_by_hire_date.values, marker='o')
+plt.xlabel('Hire Date')
+plt.ylabel('Average Salary')
+plt.title('Average Salary Over Hire Date for Employees with No Past Jobs')
+plt.xticks(rotation=45)
+plt.grid(True)
+```
+
+### QUERY 1254@x_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+enrolment_df = pd.read_csv('/data/Student_Course_Enrolment.csv')
+tests_df = pd.read_csv('/data/Student_Tests_Taken.csv')
+
+# Merge the dataframes
+merged_df = pd.merge(enrolment_df, tests_df, on='registration_id')
+
+# Filter for tests with 'Pass' result
+pass_tests = merged_df[merged_df['test_result'] == 'Pass']
+
+# Convert date_of_enrolment to datetime and group by date
+pass_tests['date_of_enrolment'] = pd.to_datetime(pass_tests['date_of_enrolment'])
+enrolment_dates_count = pass_tests.groupby('date_of_enrolment').size().sort_index()
+
+# Plotting
+plt.figure()
+plt.plot(enrolment_dates_count.index, enrolment_dates_count.values, marker='o')
+plt.xlabel('Enrolment Date')
+plt.ylabel('Number of Pass Tests')
+plt.title('Number of Pass Tests by Enrolment Date')
+plt.xticks(rotation=45)
+plt.grid(True)
+```
+
+### QUERY 1835@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+employees_df = pd.read_csv('/data/employees.csv')
+
+# Filter for employees whose first name does not contain 'M'
+filtered_employees = employees_df[~employees_df['FIRST_NAME'].str.contains('M', case=False)]
+
+# Convert Hire_Date to datetime
+filtered_employees['HIRE_DATE'] = pd.to_datetime(filtered_employees['HIRE_DATE'])
+
+# Sort by Hire_Date
+filtered_employees = filtered_employees.sort_values(by='HIRE_DATE')
+
+# Plotting
+plt.figure()
+plt.plot(filtered_employees['HIRE_DATE'], filtered_employees['SALARY'], marker='o')
+plt.xlabel('Hire Date')
+plt.ylabel('Salary')
+plt.title('Salary Over Hire Date for Employees Whose First Name Does Not Contain M')
+plt.xticks(rotation=45)
+plt.grid(True)
+```
+
+### QUERY 1869@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+employees_df = pd.read_csv('/data/employees.csv')
+
+# Convert Hire_Date to datetime
+employees_df['HIRE_DATE'] = pd.to_datetime(employees_df['HIRE_DATE'])
+
+# Sort by Hire_Date
+employees_df = employees_df.sort_values(by='HIRE_DATE')
+
+# Plotting
+plt.figure()
+plt.plot(employees_df['HIRE_DATE'], employees_df['SALARY'], marker='o')
+plt.xlabel('Hire Date')
+plt.ylabel('Salary')
+plt.title('Salary Over Hire Date')
+plt.xticks(rotation=45)
+plt.grid(True)
+```

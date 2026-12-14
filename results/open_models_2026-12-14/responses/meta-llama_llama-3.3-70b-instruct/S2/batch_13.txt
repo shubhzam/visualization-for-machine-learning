@@ -1,0 +1,99 @@
+### QUERY 558@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+region = pd.read_csv('/data/region.csv')
+affected_region = pd.read_csv('/data/affected_region.csv')
+
+# Merge data
+df = pd.merge(region, affected_region, on='Region_id')
+
+# Group by Region_name and count the number of storms
+df = df.groupby('Region_name')['Storm_ID'].count().reset_index()
+
+# Sort by Region_name in ascending order
+df = df.sort_values('Region_name')
+
+# Plot bar chart
+plt.figure(figsize=(8, 5))
+plt.bar(df['Region_name'], df['Storm_ID'])
+plt.tight_layout()
+```
+
+### QUERY 2750:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+CLASS = pd.read_csv('/data/CLASS.csv')
+COURSE = pd.read_csv('/data/COURSE.csv')
+EMPLOYEE = pd.read_csv('/data/EMPLOYEE.csv')
+PROFESSOR = pd.read_csv('/data/PROFESSOR.csv')
+
+# Merge data
+df = pd.merge(CLASS, COURSE, on='CRS_CODE')
+df = pd.merge(df, EMPLOYEE, on='EMP_NUM')
+df = pd.merge(df, PROFESSOR, on='EMP_NUM')
+
+# Group by instructor's first name and course description, and count the number of courses
+df = df.groupby([df['EMP_FNAME'], df['CRS_DESCRIPTION']]).size().unstack()
+
+# Plot stacked bar chart
+plt.figure(figsize=(8, 5))
+df.plot(kind='bar', stacked=True)
+plt.tight_layout()
+```
+
+### QUERY 4002:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+captain = pd.read_csv('/data/captain.csv')
+
+# Group by Class and Rank, and count the number of captains
+df = captain.groupby(['Class', 'Rank']).size().unstack()
+
+# Plot stacked bar chart
+plt.figure(figsize=(8, 5))
+df.plot(kind='bar', stacked=True)
+plt.tight_layout()
+```
+
+### QUERY 194:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+Student = pd.read_csv('/data/Student.csv')
+
+# Group by city_code and Sex, and count the number of students
+df = Student.groupby(['city_code', 'Sex']).size().unstack()
+
+# Plot stacked bar chart
+plt.figure(figsize=(8, 5))
+df.plot(kind='bar', stacked=True)
+plt.tight_layout()
+```
+
+### QUERY 2755@x_name@DESC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+ship = pd.read_csv('/data/ship.csv')
+
+# Group by Nationality and Type, and count the number of ships
+df = ship.groupby(['Nationality', 'Type']).size().unstack()
+
+# Plot stacked bar chart
+plt.figure(figsize=(8, 5))
+df.plot(kind='bar', stacked=True)
+plt.tight_layout()
+```

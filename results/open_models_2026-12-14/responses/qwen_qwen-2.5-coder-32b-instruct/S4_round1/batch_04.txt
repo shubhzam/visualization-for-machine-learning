@@ -1,0 +1,21 @@
+### QUERY 415@x_name@DESC:1
+The query asks for a line chart showing the mean weight change over the year, sorted in ascending order by the Year. However, the provided code sorts the years in descending order. Here is the corrected code:
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/cars_data.csv')
+
+# Group by Year and calculate mean Weight
+mean_weight_by_year = df.groupby('Year')['Weight'].mean().sort_values(ascending=True)
+
+# Plotting
+plt.figure()
+plt.plot(mean_weight_by_year.index, mean_weight_by_year.values, marker='o')
+plt.xlabel('Year')
+plt.ylabel('Mean Weight')
+plt.title('Mean Weight Change Over the Year (Ascending)')
+plt.grid(True)
+```

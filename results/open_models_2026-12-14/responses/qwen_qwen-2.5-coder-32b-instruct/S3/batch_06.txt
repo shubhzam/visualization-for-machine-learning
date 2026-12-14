@@ -1,0 +1,197 @@
+### QUERY 2708:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+school_data = pd.read_csv('/data/School.csv')
+
+# Aggregate data
+county_data = school_data.groupby('County').agg(
+    num_schools=pd.NamedAgg(column='School_id', aggfunc='count'),
+    total_enrollment=pd.NamedAgg(column='Enrollment', aggfunc='sum')
+).reset_index()
+
+# Plot
+plt.scatter(county_data['num_schools'], county_data['total_enrollment'])
+plt.xlabel('Number of Schools')
+plt.ylabel('Total Enrollment')
+plt.title('Number of Schools vs Total Enrollment by County')
+```
+
+### QUERY 1972:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+rooms_data = pd.read_csv('/data/Rooms.csv')
+
+# Aggregate data
+decor_data = rooms_data.groupby('decor').agg(
+    avg_price=pd.NamedAgg(column='basePrice', aggfunc='mean'),
+    min_price=pd.NamedAgg(column='basePrice', aggfunc='min')
+).reset_index()
+
+# Plot
+plt.scatter(decor_data['avg_price'], decor_data['min_price'])
+plt.xlabel('Average Price')
+plt.ylabel('Minimum Price')
+plt.title('Average Price vs Minimum Price by Decor')
+```
+
+### QUERY 1690:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+departments_data = pd.read_csv('/data/departments.csv')
+employees_data = pd.read_csv('/data/employees.csv')
+
+# Filter departments
+filtered_departments = departments_data[~departments_data['MANAGER_ID'].between(100, 200)]
+
+# Join with employees
+filtered_employees = employees_data.merge(filtered_departments, on='DEPARTMENT_ID', how='inner')
+
+# Plot
+plt.scatter(filtered_employees['SALARY'], filtered_employees['COMMISSION_PCT'])
+plt.xlabel('Salary')
+plt.ylabel('Commission Pct')
+plt.title('Correlation between Salary and Commission Pct for Employees in Departments without Managers ID 100-200')
+```
+
+### QUERY 399:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+candidate_data = pd.read_csv('/data/candidate.csv')
+
+# Aggregate data
+candidate_stats = candidate_data.groupby('Candidate_ID').agg(
+    avg_support_rate=pd.NamedAgg(column='Support_rate', aggfunc='mean'),
+    avg_consider_rate=pd.NamedAgg(column='Consider_rate', aggfunc='mean')
+).reset_index()
+
+# Plot
+plt.scatter(candidate_stats['avg_support_rate'], candidate_stats['avg_consider_rate'])
+plt.xlabel('Average Support Rate')
+plt.ylabel('Average Consider Rate')
+plt.title('Correlation between Average Support Rate and Average Consider Rate for Each Candidate')
+```
+
+### QUERY 354:4
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+body_builder_data = pd.read_csv('/data/body_builder.csv')
+
+# Plot
+plt.scatter(body_builder_data['Snatch'], body_builder_data['Total'])
+plt.xlabel('Snatch')
+plt.ylabel('Total')
+plt.title('Correlation between Snatch and Total')
+```
+
+### QUERY 1574:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+employees_data = pd.read_csv('/data/employees.csv')
+
+# Filter employees
+filtered_employees = employees_data[employees_data['FIRST_NAME'].str.contains('[DS]', na=False)]
+
+# Plot
+plt.scatter(filtered_employees['SALARY'], filtered_employees['COMMISSION_PCT'])
+plt.xlabel('Salary')
+plt.ylabel('Commission Pct')
+plt.title('Correlation between Salary and Commission Pct for Employees with D or S in First Name')
+```
+
+### QUERY 1465:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+student_data = pd.read_csv('/data/Student.csv')
+
+# Aggregate data
+major_stats = student_data.groupby('Major').agg(
+    avg_age=pd.NamedAgg(column='Age', aggfunc='mean'),
+    min_age=pd.NamedAgg(column='Age', aggfunc='min')
+).reset_index()
+
+# Plot
+plt.scatter(major_stats['avg_age'], major_stats['min_age'])
+plt.xlabel('Average Age')
+plt.ylabel('Minimum Age')
+plt.title('Correlation between Average Age and Minimum Age for Different Majors')
+```
+
+### QUERY 1611:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+employees_data = pd.read_csv('/data/employees.csv')
+
+# Filter employees
+filtered_employees = employees_data[
+    (employees_data['SALARY'].between(8000, 12000)) &
+    ((employees_data['COMMISSION_PCT'].notna()) | (employees_data['DEPARTMENT_ID'] != 40))
+]
+
+# Plot
+plt.scatter(filtered_employees['SALARY'], filtered_employees['COMMISSION_PCT'])
+plt.xlabel('Salary')
+plt.ylabel('Commission Pct')
+plt.title('Correlation between Salary and Commission Pct for Specific Employees')
+```
+
+### QUERY 62:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+student_data = pd.read_csv('/data/Student.csv')
+
+# Aggregate data
+age_stats = student_data.groupby('Age').agg(
+    num_students=pd.NamedAgg(column='StuID', aggfunc='count')
+).reset_index()
+
+# Plot
+plt.scatter(age_stats['Age'], age_stats['num_students'])
+plt.xlabel('Age')
+plt.ylabel('Number of Students')
+plt.title('Number of Students by Age')
+```
+
+### QUERY 1741:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+employees_data = pd.read_csv('/data/employees.csv')
+
+# Filter employees
+filtered_employees = employees_data[employees_data['JOB_ID'].isna()]
+
+# Plot
+plt.scatter(filtered_employees['SALARY'], filtered_employees['COMMISSION_PCT'])
+plt.xlabel('Salary')
+plt.ylabel('Commission Pct')
+plt.title('Correlation between Salary and Commission Pct for Employees with No Past Job')
+```

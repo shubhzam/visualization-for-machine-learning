@@ -1,0 +1,181 @@
+### QUERY 2708:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/School.csv')
+
+# Group by county and calculate the number of schools and total enrollment
+county_data = df.groupby('County').agg({'School_id': 'count', 'Enrollment': 'sum'}).reset_index()
+
+# Create a scatter chart
+plt.figure(figsize=(10,6))
+plt.scatter(county_data['School_id'], county_data['Enrollment'])
+plt.xlabel('Number of Schools')
+plt.ylabel('Total Enrollment')
+plt.title('Number of Schools and Total Enrollment in Each County')
+```
+
+### QUERY 1972:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/Rooms.csv')
+
+# Group by decor and calculate the average and minimum price
+decor_data = df.groupby('decor').agg({'basePrice': ['mean', 'min']}).reset_index()
+
+# Create a scatter chart
+plt.figure(figsize=(10,6))
+plt.scatter(decor_data[('basePrice', 'mean')], decor_data[('basePrice', 'min')])
+plt.xlabel('Average Price')
+plt.ylabel('Minimum Price')
+plt.title('Average and Minimum Price of Rooms in Different Decor')
+```
+
+### QUERY 1690:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+departments = pd.read_csv('/data/departments.csv')
+employees = pd.read_csv('/data/employees.csv')
+
+# Filter employees whose managers' ids are not between 100 and 200
+filtered_employees = employees[~employees['MANAGER_ID'].between(100, 200)]
+
+# Create a scatter chart
+plt.figure(figsize=(10,6))
+plt.scatter(filtered_employees['SALARY'], filtered_employees['COMMISSION_PCT'])
+plt.xlabel('Salary')
+plt.ylabel('Commission Pct')
+plt.title('Correlation between Salary and Commission Pct')
+```
+
+### QUERY 399:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/candidate.csv')
+
+# Create a scatter chart
+plt.figure(figsize=(10,6))
+plt.scatter(df['Support_rate'], df['Consider_rate'])
+plt.xlabel('Support Rate')
+plt.ylabel('Consider Rate')
+plt.title('Correlation between Support Rate and Consider Rate')
+```
+
+### QUERY 354:4
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/body_builder.csv')
+
+# Create a scatter chart
+plt.figure(figsize=(10,6))
+plt.scatter(df['Snatch'], df['Total'])
+plt.xlabel('Snatch')
+plt.ylabel('Total')
+plt.title('Correlation between Snatch and Total')
+```
+
+### QUERY 1574:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/employees.csv')
+
+# Filter employees whose first name contains D or S
+filtered_employees = df[df['FIRST_NAME'].str.contains('[DS]')]
+
+# Create a scatter chart
+plt.figure(figsize=(10,6))
+plt.scatter(filtered_employees['SALARY'], filtered_employees['COMMISSION_PCT'])
+plt.xlabel('Salary')
+plt.ylabel('Commission Pct')
+plt.title('Correlation between Salary and Commission Pct')
+```
+
+### QUERY 1465:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/Student.csv')
+
+# Group by major and calculate the average and minimum age
+major_data = df.groupby('Major').agg({'Age': ['mean', 'min']}).reset_index()
+
+# Create a scatter chart
+plt.figure(figsize=(10,6))
+plt.scatter(major_data[('Age', 'mean')], major_data[('Age', 'min')])
+plt.xlabel('Average Age')
+plt.ylabel('Minimum Age')
+plt.title('Average and Minimum Age for Different Majors')
+```
+
+### QUERY 1611:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/employees.csv')
+
+# Filter employees whose salary is between 8000 and 12000 and commission is not null or department number is not 40
+filtered_employees = df[(df['SALARY'].between(8000, 12000)) & ((df['COMMISSION_PCT'].notnull()) | (df['DEPARTMENT_ID']!= 40))]
+
+# Create a scatter chart
+plt.figure(figsize=(10,6))
+plt.scatter(filtered_employees['SALARY'], filtered_employees['COMMISSION_PCT'])
+plt.xlabel('Salary')
+plt.ylabel('Commission Pct')
+plt.title('Correlation between Salary and Commission Pct')
+```
+
+### QUERY 62:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/Student.csv')
+
+# Create a scatter chart
+plt.figure(figsize=(10,6))
+plt.scatter(df['Age'], df['StuID'])
+plt.xlabel('Age')
+plt.ylabel('Number of Students')
+plt.title('Number of Students at Each Age')
+```
+
+### QUERY 1741:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/employees.csv')
+
+# Filter employees whose job id is null
+filtered_employees = df[df['JOB_ID'].isnull()]
+
+# Create a scatter chart
+plt.figure(figsize=(10,6))
+plt.scatter(filtered_employees['SALARY'], filtered_employees['COMMISSION_PCT'])
+plt.xlabel('Salary')
+plt.ylabel('Commission Pct')
+plt.title('Correlation between Salary and Commission Pct')
+```

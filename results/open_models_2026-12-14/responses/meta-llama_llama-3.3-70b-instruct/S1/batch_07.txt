@@ -1,0 +1,227 @@
+### QUERY 558@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+class_data = pd.read_csv('/data/CLASS.csv')
+course_data = pd.read_csv('/data/COURSE.csv')
+employee_data = pd.read_csv('/data/EMPLOYEE.csv')
+professor_data = pd.read_csv('/data/PROFESSOR.csv')
+
+# Merge data
+merged_data = pd.merge(class_data, course_data, on='CRS_CODE')
+merged_data = pd.merge(merged_data, employee_data, left_on='PROF_NUM', right_on='EMP_NUM')
+merged_data = pd.merge(merged_data, professor_data, left_on='PROF_NUM', right_on='EMP_NUM')
+
+# Group by instructor's first name and course description
+grouped_data = merged_data.groupby(['EMP_FNAME', 'CRS_DESCRIPTION']).size().reset_index(name='count')
+
+# Pivot data for stacked bar chart
+pivoted_data = grouped_data.pivot(index='EMP_FNAME', columns='CRS_DESCRIPTION', values='count')
+
+# Sort index in ascending order
+pivoted_data = pivoted_data.sort_index(ascending=True)
+
+# Plot stacked bar chart
+pivoted_data.plot(kind='bar', stacked=True)
+```
+
+### QUERY 2750:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+captain_data = pd.read_csv('/data/captain.csv')
+
+# Group by class and rank
+grouped_data = captain_data.groupby(['Class', 'Rank']).size().reset_index(name='count')
+
+# Pivot data for stacked bar chart
+pivoted_data = grouped_data.pivot(index='Class', columns='Rank', values='count')
+
+# Plot stacked bar chart
+pivoted_data.plot(kind='bar', stacked=True)
+```
+
+### QUERY 4002:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+student_data = pd.read_csv('/data/Student.csv')
+
+# Group by city and sex
+grouped_data = student_data.groupby(['city_code', 'Sex']).size().reset_index(name='count')
+
+# Pivot data for stacked bar chart
+pivoted_data = grouped_data.pivot(index='city_code', columns='Sex', values='count')
+
+# Plot stacked bar chart
+pivoted_data.plot(kind='bar', stacked=True)
+```
+
+### QUERY 194:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+student_addresses_data = pd.read_csv('/data/Student_Addresses.csv')
+
+# Convert date_address_to to datetime and extract month
+student_addresses_data['date_address_to'] = pd.to_datetime(student_addresses_data['date_address_to'])
+student_addresses_data['month'] = student_addresses_data['date_address_to'].dt.month
+
+# Group by other_details and month
+grouped_data = student_addresses_data.groupby(['other_details', 'month'])['monthly_rental'].sum().reset_index()
+
+# Pivot data for bar chart
+pivoted_data = grouped_data.pivot(index='month', columns='other_details', values='monthly_rental')
+
+# Plot bar chart
+pivoted_data.plot(kind='bar')
+```
+
+### QUERY 2755@x_name@DESC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+ship_data = pd.read_csv('/data/ship.csv')
+
+# Group by nationality and type
+grouped_data = ship_data.groupby(['Nationality', 'Type']).size().reset_index(name='count')
+
+# Pivot data for stacked bar chart
+pivoted_data = grouped_data.pivot(index='Nationality', columns='Type', values='count')
+
+# Sort index in descending order
+pivoted_data = pivoted_data.sort_index(ascending=False)
+
+# Plot stacked bar chart
+pivoted_data.plot(kind='bar', stacked=True)
+```
+
+### QUERY 4017:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+buildings_data = pd.read_csv('/data/buildings.csv')
+
+# Filter buildings that are equal to or taller than 100 meters
+buildings_data = buildings_data[buildings_data['Height'] >= 100]
+
+# Group by city and status
+grouped_data = buildings_data.groupby(['City', 'Status']).size().reset_index(name='count')
+
+# Pivot data for stacked bar chart
+pivoted_data = grouped_data.pivot(index='City', columns='Status', values='count')
+
+# Plot stacked bar chart
+pivoted_data.plot(kind='bar', stacked=True)
+```
+
+### QUERY 201:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+student_addresses_data = pd.read_csv('/data/Student_Addresses.csv')
+
+# Convert date_address_from to datetime and extract year
+student_addresses_data['date_address_from'] = pd.to_datetime(student_addresses_data['date_address_from'])
+student_addresses_data['year'] = student_addresses_data['date_address_from'].dt.year
+
+# Group by other_details and year
+grouped_data = student_addresses_data.groupby(['other_details', 'year'])['monthly_rental'].sum().reset_index()
+
+# Pivot data for bar chart
+pivoted_data = grouped_data.pivot(index='year', columns='other_details', values='monthly_rental')
+
+# Plot bar chart
+pivoted_data.plot(kind='bar')
+```
+
+### QUERY 4019:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+products_data = pd.read_csv('/data/Products.csv')
+actual_orders_data = pd.read_csv('/data/Actual_Orders.csv')
+actual_order_products_data = pd.read_csv('/data/Actual_Order_Products.csv')
+
+# Merge data
+merged_data = pd.merge(actual_orders_data, actual_order_products_data, on='actual_order_id')
+merged_data = pd.merge(merged_data, products_data, on='product_id')
+
+# Group by product_name and order_status_code
+grouped_data = merged_data.groupby(['product_name', 'order_status_code']).size().reset_index(name='count')
+
+# Pivot data for stacked bar chart
+pivoted_data = grouped_data.pivot(index='product_name', columns='order_status_code', values='count')
+
+# Plot stacked bar chart
+pivoted_data.plot(kind='bar', stacked=True)
+```
+
+### QUERY 11@y_name@ASC:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+faculty_data = pd.read_csv('/data/Faculty.csv')
+
+# Group by rank and sex
+grouped_data = faculty_data.groupby(['Rank', 'Sex']).size().reset_index(name='count')
+
+# Pivot data for bar chart
+pivoted_data = grouped_data.pivot(index='Rank', columns='Sex', values='count')
+
+# Sort index in ascending order
+pivoted_data = pivoted_data.sort_index(ascending=True)
+
+# Plot bar chart
+pivoted_data.plot(kind='bar')
+```
+
+### QUERY 2600@y_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+catalogs_data = pd.read_csv('/data/Catalogs.csv')
+catalog_structure_data = pd.read_csv('/data/Catalog_Structure.csv')
+
+# Merge data
+merged_data = pd.merge(catalogs_data, catalog_structure_data, on='catalog_id')
+
+# Filter catalogs with catalog level number greater than 5
+merged_data = merged_data[merged_data['catalog_level_number'] > 5]
+
+# Convert date_of_publication to datetime and extract year
+merged_data['date_of_publication'] = pd.to_datetime(merged_data['date_of_publication'])
+merged_data['year'] = merged_data['date_of_publication'].dt.year
+
+# Group by catalog_name and year
+grouped_data = merged_data.groupby(['catalog_name', 'year']).size().reset_index(name='count')
+
+# Pivot data for stacked bar chart
+pivoted_data = grouped_data.pivot(index='catalog_name', columns='year', values='count')
+
+# Sort index in ascending order
+pivoted_data = pivoted_data.sort_index(ascending=True)
+
+# Plot stacked bar chart
+pivoted_data.plot(kind='bar', stacked=True)
+```

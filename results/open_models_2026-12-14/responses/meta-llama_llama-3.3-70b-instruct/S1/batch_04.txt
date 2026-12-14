@@ -1,0 +1,269 @@
+### QUERY 415@x_name@DESC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/cars_data.csv')
+
+# Group by year and calculate the mean weight
+mean_weight = df.groupby('Year')['Weight'].mean().reset_index()
+
+# Sort the data in ascending order by year
+mean_weight = mean_weight.sort_values('Year')
+
+# Create a line chart
+plt.figure(figsize=(10,6))
+plt.plot(mean_weight['Year'], mean_weight['Weight'], marker='o')
+plt.title('Mean Weight Change Over the Year')
+plt.xlabel('Year')
+plt.ylabel('Mean Weight')
+plt.grid(True)
+```
+
+### QUERY 2021:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/Settlements.csv')
+
+# Convert Date_Claim_Settled to datetime
+df['Date_Claim_Settled'] = pd.to_datetime(df['Date_Claim_Settled'])
+
+# Group by Date_Claim_Settled and count the number of settlements
+settlements = df.groupby(df['Date_Claim_Settled'].dt.date).size().reset_index(name='Count')
+
+# Sort the data in ascending order by Date_Claim_Settled
+settlements = settlements.sort_values('Date_Claim_Settled')
+
+# Create a line chart
+plt.figure(figsize=(10,6))
+plt.plot(settlements['Date_Claim_Settled'], settlements['Count'], marker='o')
+plt.title('Number of Date Claim Settled Over Time')
+plt.xlabel('Date Claim Settled')
+plt.ylabel('Count')
+plt.grid(True)
+```
+
+### QUERY 1448@x_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+races = pd.read_csv('/data/races.csv')
+drivers = pd.read_csv('/data/drivers.csv')
+results = pd.read_csv('/data/results.csv')
+
+# Merge the data
+merged = pd.merge(races, results, on='raceId')
+merged = pd.merge(merged, drivers, on='driverId')
+
+# Filter the data for drivers with forename 'Lewis'
+lewis_races = merged[merged['forename'] == 'Lewis']
+
+# Group by year and count the number of races
+lewis_races_count = lewis_races.groupby('year').size().reset_index(name='Count')
+
+# Sort the data in ascending order by year
+lewis_races_count = lewis_races_count.sort_values('year')
+
+# Create a line chart
+plt.figure(figsize=(10,6))
+plt.plot(lewis_races_count['year'], lewis_races_count['Count'], marker='o')
+plt.title('Number of Races with Driver Lewis Over the Years')
+plt.xlabel('Year')
+plt.ylabel('Count')
+plt.grid(True)
+```
+
+### QUERY 868:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+orders = pd.read_csv('/data/Customer_Orders.csv')
+order_items = pd.read_csv('/data/Order_Items.csv')
+products = pd.read_csv('/data/Products.csv')
+
+# Merge the data
+merged = pd.merge(orders, order_items, on='Order_ID')
+merged = pd.merge(merged, products, on='Product_ID')
+
+# Filter the data for orders with price higher than 1000
+high_price_orders = merged[merged['Product_Price'] > 1000]
+
+# Group by Order_Date and count the number of orders
+high_price_orders_count = high_price_orders.groupby('Order_Date').size().reset_index(name='Count')
+
+# Sort the data in ascending order by Order_Date
+high_price_orders_count = high_price_orders_count.sort_values('Order_Date')
+
+# Create a line chart
+plt.figure(figsize=(10,6))
+plt.plot(high_price_orders_count['Order_Date'], high_price_orders_count['Count'], marker='o')
+plt.title('Number of Orders with Price Higher Than 1000 Over Time')
+plt.xlabel('Order Date')
+plt.ylabel('Count')
+plt.grid(True)
+```
+
+### QUERY 2015:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+payments = pd.read_csv('/data/Payments.csv')
+
+# Convert Date_Payment_Made to datetime
+payments['Date_Payment_Made'] = pd.to_datetime(payments['Date_Payment_Made'])
+
+# Group by Date_Payment_Made and calculate the average Amount_Payment
+average_payment = payments.groupby(payments['Date_Payment_Made'].dt.date)['Amount_Payment'].mean().reset_index()
+
+# Sort the data in ascending order by Date_Payment_Made
+average_payment = average_payment.sort_values('Date_Payment_Made')
+
+# Create a line chart
+plt.figure(figsize=(10,6))
+plt.plot(average_payment['Date_Payment_Made'], average_payment['Amount_Payment'], marker='o')
+plt.title('Average Payment Amount Over Time')
+plt.xlabel('Date Payment Made')
+plt.ylabel('Average Payment Amount')
+plt.grid(True)
+```
+
+### QUERY 1556:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+employees = pd.read_csv('/data/employees.csv')
+
+# Filter the data for employees with 'D' or 'S' in their first name
+ds_employees = employees[employees['FIRST_NAME'].str.contains('[DS]')]
+
+# Group by HIRE_DATE and calculate the average SALARY
+average_salary = ds_employees.groupby('HIRE_DATE')['SALARY'].mean().reset_index()
+
+# Sort the data in ascending order by HIRE_DATE
+average_salary = average_salary.sort_values('HIRE_DATE')
+
+# Create a line chart
+plt.figure(figsize=(10,6))
+plt.plot(average_salary['HIRE_DATE'], average_salary['SALARY'], marker='o')
+plt.title('Average Salary of Employees with D or S in First Name Over Time')
+plt.xlabel('Hire Date')
+plt.ylabel('Average Salary')
+plt.grid(True)
+```
+
+### QUERY 1746@x_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+employees = pd.read_csv('/data/employees.csv')
+
+# Filter the data for employees with no previous job
+no_previous_job = employees[employees['JOB_ID'] == 'AD_PRES']
+
+# Group by HIRE_DATE and calculate the average SALARY
+average_salary = no_previous_job.groupby('HIRE_DATE')['SALARY'].mean().reset_index()
+
+# Sort the data in ascending order by HIRE_DATE
+average_salary = average_salary.sort_values('HIRE_DATE')
+
+# Create a line chart
+plt.figure(figsize=(10,6))
+plt.plot(average_salary['HIRE_DATE'], average_salary['SALARY'], marker='o')
+plt.title('Average Salary of Employees with No Previous Job Over Time')
+plt.xlabel('Hire Date')
+plt.ylabel('Average Salary')
+plt.grid(True)
+```
+
+### QUERY 1254@x_name@ASC:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+enrolment = pd.read_csv('/data/Student_Course_Enrolment.csv')
+tests = pd.read_csv('/data/Student_Tests_Taken.csv')
+
+# Merge the data
+merged = pd.merge(enrolment, tests, on='registration_id')
+
+# Filter the data for tests with 'Pass' result
+pass_tests = merged[merged['test_result'] == 'Pass']
+
+# Group by date_of_enrolment and count the number of tests
+pass_tests_count = pass_tests.groupby('date_of_enrolment').size().reset_index(name='Count')
+
+# Sort the data in ascending order by date_of_enrolment
+pass_tests_count = pass_tests_count.sort_values('date_of_enrolment')
+
+# Create a line chart
+plt.figure(figsize=(10,6))
+plt.plot(pass_tests_count['date_of_enrolment'], pass_tests_count['Count'], marker='o')
+plt.title('Number of Pass Tests Over Enrolment Date')
+plt.xlabel('Date of Enrolment')
+plt.ylabel('Count')
+plt.grid(True)
+```
+
+### QUERY 1835@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+employees = pd.read_csv('/data/employees.csv')
+
+# Filter the data for employees with first name not containing 'M'
+no_m_employees = employees[~employees['FIRST_NAME'].str.contains('M')]
+
+# Group by HIRE_DATE and calculate the average SALARY
+average_salary = no_m_employees.groupby('HIRE_DATE')['SALARY'].mean().reset_index()
+
+# Sort the data in ascending order by HIRE_DATE
+average_salary = average_salary.sort_values('HIRE_DATE')
+
+# Create a line chart
+plt.figure(figsize=(10,6))
+plt.plot(average_salary['HIRE_DATE'], average_salary['SALARY'], marker='o')
+plt.title('Average Salary of Employees with First Name Not Containing M Over Time')
+plt.xlabel('Hire Date')
+plt.ylabel('Average Salary')
+plt.grid(True)
+```
+
+### QUERY 1869@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+employees = pd.read_csv('/data/employees.csv')
+
+# Group by HIRE_DATE and calculate the average SALARY
+average_salary = employees.groupby('HIRE_DATE')['SALARY'].mean().reset_index()
+
+# Sort the data in ascending order by HIRE_DATE
+average_salary = average_salary.sort_values('HIRE_DATE')
+
+# Create a line chart
+plt.figure(figsize=(10,6))
+plt.plot(average_salary['HIRE_DATE'], average_salary['SALARY'], marker='o')
+plt.title('Average Salary Over Hire Date')
+plt.xlabel('Hire Date')
+plt.ylabel('Average Salary')
+plt.grid(True)
+```

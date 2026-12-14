@@ -1,0 +1,22 @@
+### QUERY 1082:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/people.csv').to_sql('people', con, index=False)
+pd.read_csv('/data/debate_people.csv').to_sql('debate_people', con, index=False)
+
+df = pd.read_sql_query("""
+    SELECT p.Name, COUNT(dp.Debate_ID) as Affirmative_Count
+    FROM people p
+    JOIN debate_people dp ON p.People_ID = dp.Affirmative
+    GROUP BY p.Name
+""", con)
+
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8,5))
+plt.pie(y, labels=x.astype(str))
+plt.tight_layout()
+```

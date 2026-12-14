@@ -1,0 +1,26 @@
+### QUERY 2299:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Manufacturers.csv').to_sql('Manufacturers', con, index=False)
+pd.read_csv('/data/Products.csv').to_sql('Products', con, index=False)
+
+df = pd.read_sql_query("""
+    SELECT P.Price, M.Revenue, M.Founder
+    FROM Products AS P
+    JOIN Manufacturers AS M ON P.Manufacturer = M.Code
+""", con)
+
+plt.figure(figsize=(8, 5))
+for founder in df['Founder'].unique():
+    subset = df[df['Founder'] == founder]
+    plt.scatter(subset['Price'], subset['Revenue'], label=founder)
+
+plt.xlabel('Price')
+plt.ylabel('Revenue')
+plt.legend(title='Founder')
+plt.tight_layout()
+```
