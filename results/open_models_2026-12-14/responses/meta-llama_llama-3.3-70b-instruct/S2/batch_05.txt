@@ -1,0 +1,67 @@
+### QUERY 540:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('/data/phone.csv')
+df_carrier = df['Carrier'].value_counts().reset_index()
+df_carrier.columns = ['Carrier', 'Count']
+plt.figure(figsize=(8, 5))
+plt.bar(df_carrier['Carrier'], df_carrier['Count'])
+plt.tight_layout()
+```
+
+### QUERY 2745:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('/data/captain.csv')
+df_class = df.groupby('Class')['age'].agg(['max', 'min']).reset_index()
+plt.figure(figsize=(8, 5))
+for class_name in df['Class'].unique():
+    class_df = df_class[df_class['Class'] == class_name]
+    plt.scatter(class_df['max'], class_df['min'], label=class_name)
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 387:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('/data/people.csv')
+df_height_weight = df.groupby('Sex')[['Height', 'Weight']].agg(['min', 'max']).reset_index()
+plt.figure(figsize=(8, 5))
+for sex in df['Sex'].unique():
+    sex_df = df_height_weight[df_height_weight['Sex'] == sex]
+    plt.scatter(sex_df[('Height', 'min')], sex_df[('Weight', 'min')], label=sex)
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 1241:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('/data/Student.csv')
+df_age = df.groupby('Sex')['Age'].agg(['max', 'mean']).reset_index()
+plt.figure(figsize=(8, 5))
+for sex in df['Sex'].unique():
+    sex_df = df_age[df_age['Sex'] == sex]
+    plt.scatter(sex_df['max'], sex_df['mean'], label=sex)
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 2634:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('/data/Institution.csv')
+df_enrollment = df.groupby('Type').agg({'Institution_id': 'count', 'Enrollment': 'sum'}).reset_index()
+plt.figure(figsize=(8, 5))
+for type_name in df['Type'].unique():
+    type_df = df_enrollment[df_enrollment['Type'] == type_name]
+    plt.scatter(type_df['Institution_id'], type_df['Enrollment'], label=type_name)
+plt.legend()
+plt.tight_layout()
+```

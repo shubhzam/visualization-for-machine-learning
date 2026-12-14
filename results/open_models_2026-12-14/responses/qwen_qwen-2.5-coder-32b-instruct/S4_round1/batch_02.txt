@@ -1,0 +1,29 @@
+### QUERY 2781:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+player_attributes = pd.read_csv('/data/Player_Attributes.csv')
+player = pd.read_csv('/data/Player.csv')
+
+# Merge the datasets on player_api_id
+merged_df = pd.merge(player_attributes, player, on='player_api_id')
+
+# Filter players with overall rating >=75
+filtered_df = merged_df[merged_df['overall_rating'] >= 75]
+
+# Convert birthday to datetime
+filtered_df['birthday'] = pd.to_datetime(filtered_df['birthday'])
+
+# Group by year of birth and preferred foot, then count the number of players
+grouped = filtered_df.groupby([filtered_df['birthday'].dt.year, 'preferred_foot']).size().unstack(fill_value=0)
+
+# Plotting
+plt.figure()
+grouped.plot(kind='line', marker='o')
+plt.title('Trend in Year of Birth for Players with Overall Rating >= 75 by Preferred Foot')
+plt.xlabel('Year of Birth')
+plt.ylabel('Number of Players')
+plt.legend(title='Preferred Foot')
+```

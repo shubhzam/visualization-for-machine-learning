@@ -1,0 +1,29 @@
+### QUERY 558@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+class_df = pd.read_csv('/data/CLASS.csv')
+course_df = pd.read_csv('/data/COURSE.csv')
+employee_df = pd.read_csv('/data/EMPLOYEE.csv')
+professor_df = pd.read_csv('/data/PROFESSOR.csv')
+
+# Merge dataframes
+merged_df = class_df.merge(course_df, on='CRS_CODE') \
+                   .merge(professor_df, left_on='PROF_NUM', right_on='EMP_NUM') \
+                   .merge(employee_df, on='EMP_NUM')
+
+# Group by instructor's first name and course description
+grouped_df = merged_df.groupby(['EMP_FNAME', 'CRS_DESCRIPTION']).size().unstack(fill_value=0)
+
+# Sort by instructor's first name
+grouped_df = grouped_df.sort_index()
+
+# Plot
+ax = grouped_df.plot(kind='bar', stacked=True, figsize=(10, 6))
+ax.set_xlabel('Instructor First Name')
+ax.set_ylabel('Number of Courses')
+ax.set_title('Number of Courses for Each Instructor by Course Description')
+plt.xticks(rotation=45)
+```

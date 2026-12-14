@@ -1,0 +1,113 @@
+### QUERY 4026:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/home_game.csv')
+
+# Filter data for team BS1
+df_bs1 = df[df['team_id'] == 'BS1']
+
+# Group by year and calculate average games
+df_avg_games = df_bs1.groupby('year')['games'].mean().reset_index()
+
+# Sort by year in ascending order
+df_avg_games = df_avg_games.sort_values('year')
+
+# Plot line chart
+plt.figure(figsize=(8, 5))
+plt.plot(df_avg_games['year'], df_avg_games['games'])
+plt.tight_layout()
+```
+
+### QUERY 4029:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/chip_model.csv')
+
+# Filter data for WiFi
+df_wifi = df[df['WiFi'] == 'Yes']
+
+# Group by Launch_year and count number of chip models
+df_count = df_wifi.groupby('Launch_year')['Model_name'].count().reset_index()
+
+# Plot line chart
+plt.figure(figsize=(8, 5))
+plt.plot(df_count['Launch_year'], df_count['Model_name'], label='Yes')
+df_no_wifi = df[df['WiFi'] == 'No']
+df_no_wifi_count = df_no_wifi.groupby('Launch_year')['Model_name'].count().reset_index()
+plt.plot(df_no_wifi_count['Launch_year'], df_no_wifi_count['Model_name'], label='No')
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 2781:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df1 = pd.read_csv('/data/Player_Attributes.csv')
+df2 = pd.read_csv('/data/Player.csv')
+
+# Merge data
+df = pd.merge(df1, df2, on='player_api_id')
+
+# Filter data for players born between 1980 and 1989
+df_80_89 = df[(df['birthday'].dt.year >= 1980) & (df['birthday'].dt.year < 1990)]
+
+# Group by preferred_foot and year of birth, count number of players
+df_count = df_80_89.groupby([pd.Grouper(key='birthday', freq='Y'), 'preferred_foot']).size().reset_index(name='count')
+
+# Plot line chart
+plt.figure(figsize=(8, 5))
+for foot in df_count['preferred_foot'].unique():
+    df_foot = df_count[df_count['preferred_foot'] == foot]
+    plt.plot(df_foot['birthday'].dt.year, df_foot['count'], label=foot)
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 1349@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/hiring.csv')
+
+# Group by Is_full_time and Start_from, count number of employees
+df_count = df.groupby([pd.Grouper(key='Start_from', freq='Y'), 'Is_full_time']).size().reset_index(name='count')
+
+# Plot line chart
+plt.figure(figsize=(8, 5))
+for full_time in df_count['Is_full_time'].unique():
+    df_full_time = df_count[df_count['Is_full_time'] == full_time]
+    plt.plot(df_full_time['Start_from'], df_full_time['count'], label=full_time)
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 1484@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/game.csv')
+
+# Group by Season and Away_team, count number of games
+df_count = df.groupby(['Season', 'Away_team']).size().reset_index(name='count')
+
+# Plot line chart
+plt.figure(figsize=(8, 5))
+for team in df_count['Away_team'].unique():
+    df_team = df_count[df_count['Away_team'] == team]
+    plt.plot(df_team['Season'], df_team['count'], label=team)
+plt.legend()
+plt.tight_layout()
+```

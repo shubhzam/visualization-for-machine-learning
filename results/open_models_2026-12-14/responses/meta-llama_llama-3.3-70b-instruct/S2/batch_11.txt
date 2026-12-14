@@ -1,0 +1,65 @@
+### QUERY 2708:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+storm = pd.read_csv('/data/storm.csv')
+affected_region = pd.read_csv('/data/affected_region.csv')
+df = storm.merge(affected_region, on='Storm_ID')
+df = df.groupby('Name')['Number_city_affected'].count().reset_index()
+df = df.sort_values(by='Number_city_affected', ascending=True)
+plt.figure(figsize=(8, 5))
+plt.bar(df['Name'], df['Number_city_affected'])
+plt.tight_layout()
+```
+
+### QUERY 1972:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+school = pd.read_csv('/data/School.csv')
+df = school.groupby('County')['School_id'].count().reset_index()
+df = df.groupby('County')['School_id'].sum().reset_index()
+df2 = school.groupby('County')['Enrollment'].sum().reset_index()
+df = df.merge(df2, on='County')
+plt.figure(figsize=(8, 5))
+plt.scatter(df['School_id'], df['Enrollment'])
+plt.tight_layout()
+```
+
+### QUERY 1690:3
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+rooms = pd.read_csv('/data/Rooms.csv')
+df = rooms.groupby('decor')['basePrice'].mean().reset_index()
+df2 = rooms.groupby('decor')['basePrice'].min().reset_index()
+df = df.merge(df2, on='decor')
+plt.figure(figsize=(8, 5))
+plt.scatter(df['basePrice_x'], df['basePrice_y'])
+plt.tight_layout()
+```
+
+### QUERY 399:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+departments = pd.read_csv('/data/departments.csv')
+employees = pd.read_csv('/data/employees.csv')
+df = employees.merge(departments, on='DEPARTMENT_ID')
+df = df[~df['MANAGER_ID'].between(100, 200)]
+df = df.groupby('EMPLOYEE_ID')[['SALARY', 'COMMISSION_PCT']].mean().reset_index()
+plt.figure(figsize=(8, 5))
+plt.scatter(df['SALARY'], df['COMMISSION_PCT'])
+plt.tight_layout()
+```
+
+### QUERY 354:4
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+candidate = pd.read_csv('/data/candidate.csv')
+df = candidate.groupby('Candidate_ID')[['Support_rate', 'Consider_rate']].mean().reset_index()
+plt.figure(figsize=(8, 5))
+plt.scatter(df['Support_rate'], df['Consider_rate'])
+plt.tight_layout()
+```

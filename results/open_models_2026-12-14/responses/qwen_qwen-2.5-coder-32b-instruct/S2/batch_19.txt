@@ -1,0 +1,22 @@
+### QUERY 11@y_name@ASC:2
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Faculty.csv').to_sql('Faculty', con, index=False)
+
+df = pd.read_sql_query('SELECT Rank, Sex, COUNT(*) as Count FROM Faculty GROUP BY Rank, Sex ORDER BY Rank, Sex', con)
+
+# Pivot the dataframe to get the counts of males and females for each rank
+pivot_df = df.pivot(index='Rank', columns='Sex', values='Count').fillna(0)
+
+# Plotting the stacked bar chart
+pivot_df.plot(kind='bar', stacked=True, figsize=(10, 6))
+
+plt.xlabel('Rank')
+plt.ylabel('Number of Faculty')
+plt.title('Number of Male and Female Faculty for Each Rank')
+plt.tight_layout()
+```

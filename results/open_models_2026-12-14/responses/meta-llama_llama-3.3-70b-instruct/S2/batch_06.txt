@@ -1,0 +1,63 @@
+### QUERY 1214:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('/data/storm.csv')
+df = df[df['Number_Deaths'] >= 1]
+df = df.sort_values(by='Number_Deaths', ascending=True)
+plt.figure(figsize=(8, 5))
+plt.bar(df['Name'], df['Number_Deaths'])
+plt.tight_layout()
+```
+
+### QUERY 539:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('/data/Dorm.csv')
+plt.figure(figsize=(8, 5))
+for gender in df['gender'].unique():
+    gender_df = df[df['gender'] == gender]
+    plt.scatter(gender_df['dormid'], gender_df['student_capacity'], label=gender)
+plt.tight_layout()
+```
+
+### QUERY 2299:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df1 = pd.read_csv('/data/STUDENT.csv')
+df2 = pd.read_csv('/data/Manufacturers.csv')
+df3 = pd.read_csv('/data/Products.csv')
+df = pd.merge(df3, df2, left_on='Manufacturer', right_on='Code')
+df = df[['Price', 'Revenue', 'Founder']]
+plt.figure(figsize=(8, 5))
+for founder in df['Founder'].unique():
+    founder_df = df[df['Founder'] == founder]
+    plt.scatter(founder_df['Price'], founder_df['Revenue'], label=founder)
+plt.tight_layout()
+```
+
+### QUERY 2550:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('/data/Pets.csv')
+plt.figure(figsize=(8, 5))
+for pet_type in df['PetType'].unique():
+    pet_type_df = df[df['PetType'] == pet_type]
+    plt.scatter(pet_type_df['pet_age'], pet_type_df['pet_age'].max(), label=pet_type)
+plt.tight_layout()
+```
+
+### QUERY 1973:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv('/data/Rooms.csv')
+plt.figure(figsize=(8, 5))
+for decor in df['decor'].unique():
+    decor_df = df[df['decor'] == decor]
+    plt.scatter(decor_df['basePrice'].mean(), decor_df['basePrice'].min(), label=decor)
+plt.tight_layout()
+```

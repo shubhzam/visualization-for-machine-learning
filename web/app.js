@@ -4,8 +4,8 @@ import {
   OUTCOMES, LABELS, YES_NO, conditionKey, byCondition, flipKind, flips, flipTotals, sliceList, inSlice, failedCheck,
 } from './model.js';
 
-// one entry per exported run folder; the open-model run goes here once it exists
-const RUNS = ['../results/api_comparison_2026-12-07/'];
+// one entry per exported run folder
+const RUNS = ['../results/api_comparison_2026-12-07/', '../results/open_models_2026-12-14/'];
 
 // Okabe-Ito, checked for colour-blind separation; pass is the only green
 const COLOR = {

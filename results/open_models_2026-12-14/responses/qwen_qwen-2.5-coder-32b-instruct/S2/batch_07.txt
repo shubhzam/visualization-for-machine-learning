@@ -1,0 +1,62 @@
+### QUERY 2634:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Dorm.csv').to_sql('Dorm', con, index=False)
+
+df = pd.read_sql_query('SELECT gender, COUNT(dormid) AS num_dorms, SUM(student_capacity) AS total_capacity FROM Dorm GROUP BY gender', con)
+
+plt.figure(figsize=(8, 5))
+for gender in df['gender'].unique():
+    subset = df[df['gender'] == gender]
+    plt.scatter(subset['num_dorms'], subset['total_capacity'], label=gender)
+plt.xlabel('Number of Dorms')
+plt.ylabel('Total Capacity')
+plt.legend(title='Gender')
+plt.tight_layout()
+```
+
+### QUERY 539:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/STUDENT.csv').to_sql('STUDENT', con, index=False)
+
+df = pd.read_sql_query('SELECT dept_code, AVG(stu_gpa) AS avg_gpa, MAX(stu_gpa) AS max_gpa FROM STUDENT GROUP BY dept_code', con)
+
+plt.figure(figsize=(8, 5))
+for dept_code in df['dept_code'].unique():
+    subset = df[df['dept_code'] == dept_code]
+    plt.scatter(subset['max_gpa'], subset['avg_gpa'], label=dept_code)
+plt.xlabel('Maximum GPA')
+plt.ylabel('Average GPA')
+plt.legend(title='Department Code')
+plt.tight_layout()
+```
+
+### QUERY 2550:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Pets.csv').to_sql('Pets', con, index=False)
+
+df = pd.read_sql_query('SELECT PetType, AVG(pet_age) AS avg_age, MAX(pet_age) AS max_age FROM Pets GROUP BY PetType', con)
+
+plt.figure(figsize=(8, 5))
+for pet_type in df['PetType'].unique():
+    subset = df[df['PetType'] == pet_type]
+    plt.scatter(subset['max_age'], subset['avg_age'], label=pet_type)
+plt.xlabel('Maximum Age')
+plt.ylabel('Average Age')
+plt.legend(title='Pet Type')
+plt.tight_layout()
+```

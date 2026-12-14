@@ -1,0 +1,102 @@
+### QUERY 4017:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/buildings.csv').to_sql('buildings', con, index=False)
+
+# Query to get the count of buildings by nationality and status
+query = """
+SELECT Nationality, Status, COUNT(*) as Count
+FROM buildings
+WHERE Height >= 100 AND City IN ('Mexico City', 'Monterrey')
+GROUP BY Nationality, Status
+ORDER BY Nationality DESC, Status
+"""
+
+df = pd.read_sql_query(query, con)
+
+# Pivot the table to create a stacked bar chart
+pivot_df = df.pivot(index='Nationality', columns='Status', values='Count').fillna(0)
+
+# Plotting
+plt.figure(figsize=(10, 6))
+pivot_df.plot(kind='bar', stacked=True)
+plt.xlabel('Nationality')
+plt.ylabel('Count of Buildings')
+plt.title('Distribution of Buildings by Nationality and Status')
+plt.legend(title='Status')
+plt.tight_layout()
+```
+
+### QUERY 201:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student_Addresses.csv').to_sql('Student_Addresses', con, index=False)
+
+# Extract year from date_address_from and group by other_details and year
+query = """
+SELECT other_details, 
+       strftime('%Y', date_address_from) as Year, 
+       SUM(monthly_rental) as Total_Monthly_Rental
+FROM Student_Addresses
+GROUP BY other_details, Year
+ORDER BY other_details, Year
+"""
+
+df = pd.read_sql_query(query, con)
+
+# Pivot the table to create a stacked bar chart
+pivot_df = df.pivot(index='Year', columns='other_details', values='Total_Monthly_Rental').fillna(0)
+
+# Plotting
+plt.figure(figsize=(10, 6))
+pivot_df.plot(kind='bar', stacked=True)
+plt.xlabel('Year')
+plt.ylabel('Total Monthly Rental')
+plt.title('Distribution of Monthly Rental by Other Details and Year')
+plt.legend(title='Other Details')
+plt.tight_layout()
+```
+
+### QUERY 4019:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Products.csv').to_sql('Products', con, index=False)
+pd.read_csv('/data/Actual_Orders.csv').to_sql('Actual_Orders', con, index=False)
+pd.read_csv('/data/Actual_Order_Products.csv').to_sql('Actual_Order_Products', con, index=False)
+
+# Query to get the count of orders by product and order status
+query = """
+SELECT p.product_name, ao.order_status_code, COUNT(aop.actual_order_id) as Order_Count
+FROM Products p
+JOIN Actual_Order_Products aop ON p.product_id = aop.product_id
+JOIN Actual_Orders ao ON aop.actual_order_id = ao.actual_order_id
+GROUP BY p.product_name, ao.order_status_code
+ORDER BY p.product_name, ao.order_status_code
+"""
+
+df = pd.read_sql_query(query, con)
+
+# Pivot the table to create a stacked bar chart
+pivot_df = df.pivot(index='product_name', columns='order_status_code', values='Order_Count').fillna(0)
+
+# Plotting
+plt.figure(figsize=(10, 6))
+pivot_df.plot(kind='bar', stacked=True)
+plt.xlabel('Product Name')
+plt.ylabel('Number of Orders')
+plt.title('Number of Deliveries by Product and Status')
+plt.legend(title='Order Status')
+plt.tight_layout()
+```

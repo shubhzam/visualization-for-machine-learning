@@ -1,0 +1,262 @@
+### QUERY 4026:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/chip_model.csv')
+
+# Group the data by Launch_year and WiFi
+df_grouped = df.groupby(['Launch_year', 'WiFi']).size().reset_index(name='count')
+
+# Create a line chart
+for wifi in df_grouped['WiFi'].unique():
+    df_wifi = df_grouped[df_grouped['WiFi'] == wifi]
+    plt.plot(df_wifi['Launch_year'], df_wifi['count'], label=wifi)
+
+plt.xlabel('Launch Year')
+plt.ylabel('Count of Chip Models')
+plt.title('Count of Chip Models by Launch Year and WiFi')
+plt.legend()
+```
+
+### QUERY 4029:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df_player_attributes = pd.read_csv('/data/Player_Attributes.csv')
+df_player = pd.read_csv('/data/Player.csv')
+
+# Merge the two tables
+df = pd.merge(df_player_attributes, df_player, on='player_api_id')
+
+# Filter the data to only include players born between 1980 and 1989
+df['birthday'] = pd.to_datetime(df['birthday'])
+df['year_of_birth'] = df['birthday'].dt.year
+df = df[(df['year_of_birth'] >= 1980) & (df['year_of_birth'] < 1990)]
+
+# Group the data by year of birth and preferred_foot
+df_grouped = df.groupby(['year_of_birth', 'preferred_foot']).size().reset_index(name='count')
+
+# Create a line chart
+for foot in df_grouped['preferred_foot'].unique():
+    df_foot = df_grouped[df_grouped['preferred_foot'] == foot]
+    plt.plot(df_foot['year_of_birth'], df_foot['count'], label=foot)
+
+plt.xlabel('Year of Birth')
+plt.ylabel('Count of Players')
+plt.title('Count of Players by Year of Birth and Preferred Foot')
+plt.legend()
+```
+
+### QUERY 2781:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df_player_attributes = pd.read_csv('/data/Player_Attributes.csv')
+df_player = pd.read_csv('/data/Player.csv')
+
+# Merge the two tables
+df = pd.merge(df_player_attributes, df_player, on='player_api_id')
+
+# Filter the data to only include players with an overall rating greater than or equal to 75
+df = df[df['overall_rating'] >= 75]
+
+# Extract the year of birth from the birthday column
+df['birthday'] = pd.to_datetime(df['birthday'])
+df['year_of_birth'] = df['birthday'].dt.year
+
+# Group the data by year of birth and preferred_foot
+df_grouped = df.groupby(['year_of_birth', 'preferred_foot']).size().reset_index(name='count')
+
+# Create a line chart
+for foot in df_grouped['preferred_foot'].unique():
+    df_foot = df_grouped[df_grouped['preferred_foot'] == foot]
+    plt.plot(df_foot['year_of_birth'], df_foot['count'], label=foot)
+
+plt.xlabel('Year of Birth')
+plt.ylabel('Count of Players')
+plt.title('Count of Players by Year of Birth and Preferred Foot')
+plt.legend()
+```
+
+### QUERY 1349@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/hiring.csv')
+
+# Group the data by year of Start_from and Is_full_time
+df['Start_from'] = pd.to_datetime(df['Start_from'])
+df['year'] = df['Start_from'].dt.year
+df_grouped = df.groupby(['year', 'Is_full_time']).size().reset_index(name='count')
+
+# Create a line chart
+for is_full_time in df_grouped['Is_full_time'].unique():
+    df_is_full_time = df_grouped[df_grouped['Is_full_time'] == is_full_time]
+    plt.plot(df_is_full_time['year'], df_is_full_time['count'], label=is_full_time)
+
+plt.xlabel('Year')
+plt.ylabel('Count of Employees')
+plt.title('Count of Employees by Year and Is Full Time')
+plt.legend()
+plt.xticks(sorted(df_grouped['year'].unique()))
+```
+
+### QUERY 1484@x_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/game.csv')
+
+# Group the data by Season and Away_team
+df_grouped = df.groupby(['Season', 'Away_team']).size().reset_index(name='count')
+
+# Create a line chart
+for away_team in df_grouped['Away_team'].unique():
+    df_away_team = df_grouped[df_grouped['Away_team'] == away_team]
+    plt.plot(df_away_team['Season'], df_away_team['count'], label=away_team)
+
+plt.xlabel('Season')
+plt.ylabel('Count of Games')
+plt.title('Count of Games by Season and Away Team')
+plt.legend()
+plt.xticks(sorted(df_grouped['Season'].unique()))
+```
+
+### QUERY 4008:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/cars_data.csv')
+
+# Filter the data to only include cars with 4 or 6 cylinders and years between 1975 and 1979
+df = df[(df['Cylinders'] == 4) | (df['Cylinders'] == 6)]
+df = df[(df['Year'] >= 1975) & (df['Year'] <= 1979)]
+
+# Group the data by year and Cylinders
+df_grouped = df.groupby(['Year', 'Cylinders'])['Horsepower'].mean().reset_index()
+
+# Create a line chart
+for cylinders in df_grouped['Cylinders'].unique():
+    df_cylinders = df_grouped[df_grouped['Cylinders'] == cylinders]
+    plt.plot(df_cylinders['Year'], df_cylinders['Horsepower'], label=cylinders)
+
+plt.xlabel('Year')
+plt.ylabel('Average Horsepower')
+plt.title('Average Horsepower by Year and Cylinders')
+plt.legend()
+```
+
+### QUERY 2005:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/Payments.csv')
+
+# Convert Date_Payment_Made to datetime
+df['Date_Payment_Made'] = pd.to_datetime(df['Date_Payment_Made'])
+
+# Group the data by Date_Payment_Made and Payment_Method_Code
+df_grouped = df.groupby([pd.Grouper(key='Date_Payment_Made', freq='M'), 'Payment_Method_Code'])['Amount_Payment'].sum().reset_index()
+
+# Create a line chart
+for payment_method in df_grouped['Payment_Method_Code'].unique():
+    df_payment_method = df_grouped[df_grouped['Payment_Method_Code'] == payment_method]
+    plt.plot(df_payment_method['Date_Payment_Made'], df_payment_method['Amount_Payment'], label=payment_method)
+
+plt.xlabel('Date Payment Made')
+plt.ylabel('Sum of Amount Payment')
+plt.title('Sum of Amount Payment by Date Payment Made and Payment Method Code')
+plt.legend()
+plt.xticks(rotation=45)
+```
+
+### QUERY 942@x_name@DESC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/Accounts.csv')
+
+# Convert date_account_opened to datetime
+df['date_account_opened'] = pd.to_datetime(df['date_account_opened'])
+
+# Extract the year from the date_account_opened column
+df['year'] = df['date_account_opened'].dt.year
+
+# Group the data by year and other_account_details
+df_grouped = df.groupby(['year', 'other_account_details']).size().reset_index(name='count')
+
+# Create a line chart
+for other_account_details in df_grouped['other_account_details'].unique():
+    df_other_account_details = df_grouped[df_grouped['other_account_details'] == other_account_details]
+    plt.plot(df_other_account_details['year'], df_other_account_details['count'], label=other_account_details)
+
+plt.xlabel('Year')
+plt.ylabel('Count of Accounts')
+plt.title('Count of Accounts by Year and Other Account Details')
+plt.legend()
+plt.xticks(sorted(df_grouped['year'].unique()))
+```
+
+### QUERY 4033:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/cars_data.csv')
+
+# Filter the data to only include cars with 4, 6, or 8 cylinders and years between 1973 and 1979
+df = df[(df['Cylinders'] == 4) | (df['Cylinders'] == 6) | (df['Cylinders'] == 8)]
+df = df[(df['Year'] >= 1973) & (df['Year'] <= 1979)]
+
+# Group the data by year and Cylinders
+df_grouped = df.groupby(['Year', 'Cylinders'])['Accelerate'].max().reset_index()
+
+# Create a line chart
+for cylinders in df_grouped['Cylinders'].unique():
+    df_cylinders = df_grouped[df_grouped['Cylinders'] == cylinders]
+    plt.plot(df_cylinders['Year'], df_cylinders['Accelerate'], label=cylinders)
+
+plt.xlabel('Year')
+plt.ylabel('Maximum Acceleration')
+plt.title('Maximum Acceleration by Year and Cylinders')
+plt.legend()
+```
+
+### QUERY 4027:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/chip_model.csv')
+
+# Group the data by Launch_year and Slots
+df_grouped = df.groupby(['Launch_year', 'Slots']).size().reset_index(name='count')
+
+# Create a line chart
+for slots in df_grouped['Slots'].unique():
+    df_slots = df_grouped[df_grouped['Slots'] == slots]
+    plt.plot(df_slots['Launch_year'], df_slots['count'], label=slots)
+
+plt.xlabel('Launch Year')
+plt.ylabel('Count of Chip Models')
+plt.title('Count of Chip Models by Launch Year and Slots')
+plt.legend()
+```

@@ -1,0 +1,138 @@
+### QUERY 4029:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/chip_model.csv').to_sql('chip_model', con, index=False)
+
+df = pd.read_sql_query("SELECT Launch_year, WiFi, COUNT(*) as Count FROM chip_model GROUP BY Launch_year, WiFi ORDER BY Launch_year ASC", con)
+
+# Pivot the DataFrame to create a multi-line plot
+df_pivot = df.pivot(index='Launch_year', columns='WiFi', values='Count').fillna(0)
+
+plt.figure(figsize=(10, 6))
+for wifi in df_pivot.columns:
+    plt.plot(df_pivot.index, df_pivot[wifi], label=wifi)
+
+plt.xlabel('Launch Year')
+plt.ylabel('Number of Chip Models')
+plt.title('Number of Chip Models Launched Each Year Colored by WiFi')
+plt.legend(title='WiFi')
+plt.tight_layout()
+```
+
+### QUERY 2781:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Player_Attributes.csv').to_sql('Player_Attributes', con, index=False)
+pd.read_csv('/data/Player.csv').to_sql('Player', con, index=False)
+
+df = pd.read_sql_query("""
+    SELECT 
+        strftime('%Y', T2.birthday) as Birth_Year, 
+        T1.preferred_foot, 
+        COUNT(*) as Count
+    FROM 
+        Player_Attributes AS T1
+    JOIN 
+        Player AS T2
+    ON 
+        T1.player_api_id = T2.player_api_id
+    WHERE 
+        T1.overall_rating >= 75    GROUP BY 
+        Birth_Year, T1.preferred_foot
+    ORDER BY 
+        Birth_Year ASC, T1.preferred_foot
+""", con)
+
+# Pivot the DataFrame to create a multi-line plot
+df_pivot = df.pivot(index='Birth_Year', columns='preferred_foot', values='Count').fillna(0)
+
+plt.figure(figsize=(10, 6))
+for foot in df_pivot.columns:
+    plt.plot(df_pivot.index, df_pivot[foot], label=foot)
+
+plt.xlabel('Year of Birth')
+plt.ylabel('Number of Players')
+plt.title('Trend in Year of Birth for Players with Different Foot Preferences (Overall Rating >= 75)')
+plt.legend(title='Preferred Foot')
+plt.tight_layout()
+```
+
+### QUERY 1349@x_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/hiring.csv').to_sql('hiring', con, index=False)
+
+df = pd.read_sql_query("""
+    SELECT 
+        Start_from, 
+        Is_full_time, 
+        COUNT(*) as Count
+    FROM 
+        hiring
+    GROUP BY 
+        Start_from, Is_full_time
+    ORDER BY 
+        Start_from ASC, Is_full_time
+""", con)
+
+# Pivot the DataFrame to create a multi-line plot
+df_pivot = df.pivot(index='Start_from', columns='Is_full_time', values='Count').fillna(0)
+
+plt.figure(figsize=(10, 6))
+for full_time in df_pivot.columns:
+    plt.plot(df_pivot.index, df_pivot[full_time], label=full_time)
+
+plt.xlabel('Start From Year')
+plt.ylabel('Number of Employees')
+plt.title('Change of the Amount of Employees Over Start Year Grouped by Full-Time Status')
+plt.legend(title='Is Full-Time')
+plt.tight_layout()
+```
+
+### QUERY 1484@x_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/game.csv').to_sql('game', con, index=False)
+
+df = pd.read_sql_query("""
+    SELECT 
+        Season, 
+        Away_team, 
+        COUNT(*) as Count
+    FROM 
+        game
+    GROUP BY 
+        Season, Away_team
+    ORDER BY 
+        Season ASC, Away_team
+""", con)
+
+# Pivot the DataFrame to create a multi-line plot
+df_pivot = df.pivot(index='Season', columns='Away_team', values='Count').fillna(0)
+
+plt.figure(figsize=(10, 6))
+for team in df_pivot.columns:
+    plt.plot(df_pivot.index, df_pivot[team], label=team)
+
+plt.xlabel('Season')
+plt.ylabel('Number of Games')
+plt.title('Number of Games in Each Season Grouped by Away Team')
+plt.legend(title='Away Team')
+plt.tight_layout()
+```

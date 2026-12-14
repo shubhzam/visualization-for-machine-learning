@@ -1,0 +1,13 @@
+### QUERY 1869@x_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/employees.csv').to_sql('employees', con, index=False)
+df = pd.read_sql_query('SELECT HIRE_DATE , SALARY FROM employees ORDER BY HIRE_DATE ASC', con)
+x, y = df.iloc[:, 0], df.iloc[:, 1]
+plt.figure(figsize=(8, 5))
+plt.plot(x, y)
+plt.tight_layout()
+```

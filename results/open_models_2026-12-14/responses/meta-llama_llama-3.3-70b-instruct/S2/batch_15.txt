@@ -1,0 +1,32 @@
+### QUERY 4017:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/buildings.csv')
+
+# Filter the data for buildings in Mexico City and Monterrey that are equal to or taller than 100 meters
+df_filtered = df[(df['City'].isin(['Mexico City', 'Monterrey'])) & (df['Height'] >= 100)]
+
+# Count the number of buildings in each city
+city_counts = df_filtered['City'].value_counts()
+
+# Count the number of buildings in each status
+status_counts = df_filtered['Status'].value_counts()
+
+# Create a stacked bar chart
+plt.figure(figsize=(8, 5))
+df_filtered['City'].value_counts().plot(kind='bar')
+plt.title('Count of Buildings in Mexico City and Monterrey')
+plt.xlabel('City')
+plt.ylabel('Count')
+plt.tight_layout()
+
+# Create a stacked bar chart for the distribution of buildings across different statuses
+df_filtered['Status'].value_counts().plot(kind='bar', stacked=True)
+plt.title('Distribution of Buildings Across Different Statuses')
+plt.xlabel('Status')
+plt.ylabel('Count')
+plt.tight_layout()
+```

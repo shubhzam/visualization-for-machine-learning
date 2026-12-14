@@ -1,0 +1,153 @@
+[
+  {
+    "model": "meta-llama_llama-3.3-70b-instruct-api",
+    "strategy": "S1",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.6285714285714286,
+    "ci_low": 0.5142857142857142,
+    "ci_high": 0.7428571428571429,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 44,
+      "illegal_order": 1,
+      "illegal_chart": 5,
+      "illegal_data": 19,
+      "invalid": 1
+    }
+  },
+  {
+    "model": "meta-llama_llama-3.3-70b-instruct-api",
+    "strategy": "S2",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.2571428571428571,
+    "ci_low": 0.15714285714285714,
+    "ci_high": 0.37142857142857144,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 18,
+      "invalid": 39,
+      "illegal_data": 9,
+      "illegal_chart": 2,
+      "unparseable": 1,
+      "illegal_order": 1
+    }
+  },
+  {
+    "model": "meta-llama_llama-3.3-70b-instruct-api",
+    "strategy": "S3",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.4714285714285714,
+    "ci_low": 0.35714285714285715,
+    "ci_high": 0.5857142857142857,
+    "small_sample": false,
+    "outcomes": {
+      "illegal_order": 9,
+      "invalid": 4,
+      "pass": 33,
+      "illegal_data": 18,
+      "illegal_chart": 6
+    }
+  },
+  {
+    "model": "meta-llama_llama-3.3-70b-instruct-api",
+    "strategy": "S4",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.6428571428571429,
+    "ci_low": 0.5285714285714286,
+    "ci_high": 0.7428571428571429,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 45,
+      "illegal_order": 1,
+      "illegal_chart": 5,
+      "illegal_data": 18,
+      "invalid": 1
+    }
+  },
+  {
+    "model": "qwen_qwen-2.5-coder-32b-instruct-api",
+    "strategy": "S1",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.7714285714285715,
+    "ci_low": 0.6714285714285714,
+    "ci_high": 0.8571428571428571,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 54,
+      "illegal_chart": 1,
+      "illegal_data": 12,
+      "invalid": 2,
+      "illegal_order": 1
+    }
+  },
+  {
+    "model": "qwen_qwen-2.5-coder-32b-instruct-api",
+    "strategy": "S2",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.6,
+    "ci_low": 0.4857142857142857,
+    "ci_high": 0.7,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 42,
+      "invalid": 15,
+      "illegal_chart": 2,
+      "illegal_data": 10,
+      "illegal_order": 1
+    }
+  },
+  {
+    "model": "qwen_qwen-2.5-coder-32b-instruct-api",
+    "strategy": "S3",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.7285714285714285,
+    "ci_low": 0.6285714285714286,
+    "ci_high": 0.8285714285714286,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 51,
+      "invalid": 3,
+      "illegal_chart": 2,
+      "illegal_data": 14
+    }
+  },
+  {
+    "model": "qwen_qwen-2.5-coder-32b-instruct-api",
+    "strategy": "S4",
+    "n_total": 70,
+    "n_evaluated": 70,
+    "n_excluded": 0,
+    "n_charts": 70,
+    "pass_rate": 0.7857142857142857,
+    "ci_low": 0.7,
+    "ci_high": 0.8714285714285714,
+    "small_sample": false,
+    "outcomes": {
+      "pass": 55,
+      "illegal_chart": 1,
+      "illegal_data": 13,
+      "illegal_order": 1
+    }
+  }
+]

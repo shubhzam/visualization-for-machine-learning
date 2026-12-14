@@ -91,8 +91,12 @@ def main():
     for r in paired:
         p = mcnemar(r['n_a_only'], r['n_b_only'])
         assert math.isclose(p, r['p_value'], rel_tol=1e-9), (r, p)
-    for r, a in zip(paired, holm([r['p_value'] for r in paired])):
-        assert math.isclose(a, r['p_adjusted'], rel_tol=1e-9), (r, a)
+    # evaluation_summary corrects each model's strategy comparisons as their own family
+    for model in models:
+        family = [r for r in paired if r['model'] == model]
+        for r, a in zip(family, holm([r['p_value'] for r in family])):
+            assert math.isclose(a, r['p_adjusted'], rel_tol=1e-9), (r, a)
+    assert sum(r['model'] in models for r in paired) == len(paired), 'paired rows for a model not in the run'
     model_tests = []
     for s in strategies:
         for m1, m2 in itertools.combinations(models, 2):

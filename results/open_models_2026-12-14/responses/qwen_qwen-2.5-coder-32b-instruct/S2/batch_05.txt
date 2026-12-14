@@ -1,0 +1,116 @@
+### QUERY 540:2
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/chip_model.csv').to_sql('chip_model', con, index=False)
+
+# Query to get the annual count of launched chip models grouped by slots
+df = pd.read_sql_query("""
+    SELECT Launch_year, Slots, COUNT(*) as Count
+    FROM chip_model
+    GROUP BY Launch_year, Slots
+""", con)
+
+# Create a scatter plot
+plt.figure(figsize=(10, 6))
+for slot in df['Slots'].unique():
+    subset = df[df['Slots'] == slot]
+    plt.scatter(subset['Launch_year'], subset['Count'], label=slot)
+
+plt.xlabel('Launch Year')
+plt.ylabel('Count of Chip Models')
+plt.title('Annual Count of Launched Chip Models by Slots')
+plt.legend(title='Slots')
+plt.tight_layout()
+```
+
+### QUERY 2745:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/captain.csv').to_sql('captain', con, index=False)
+
+# Query to get the average and minimum age of captains in each class
+df = pd.read_sql_query("""
+    SELECT Class, AVG(age) as Avg_Age, MIN(age) as Min_Age
+    FROM captain
+    GROUP BY Class
+""", con)
+
+# Create a scatter plot with different colors for each class
+plt.figure(figsize=(10, 6))
+for class_name in df['Class'].unique():
+    subset = df[df['Class'] == class_name]
+    plt.scatter(subset['Avg_Age'], subset['Min_Age'], label=class_name)
+
+plt.xlabel('Average Age')
+plt.ylabel('Minimum Age')
+plt.title('Relationship between Average and Minimum Age of Captains by Class')
+plt.legend(title='Class')
+plt.tight_layout()
+```
+
+### QUERY 387:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/people.csv').to_sql('people', con, index=False)
+
+# Query to get the correlation between Height and Weight, colored by Sex
+df = pd.read_sql_query("""
+    SELECT Height, Weight, Sex
+    FROM people
+""", con)
+
+# Create a scatter plot with different colors for each sex
+plt.figure(figsize=(10, 6))
+colors = {'M': 'blue', 'F': 'red'}
+for sex in df['Sex'].unique():
+    subset = df[df['Sex'] == sex]
+    plt.scatter(subset['Height'], subset['Weight'], c=colors[sex], label=sex)
+
+plt.xlabel('Height')
+plt.ylabel('Weight')
+plt.title('Correlation between Height and Weight Colored by Sex')
+plt.legend(title='Sex')
+plt.tight_layout()
+```
+
+### QUERY 1241:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Student.csv').to_sql('Student', con, index=False)
+
+# Query to get the relationship between oldest age and average age grouped by sex
+df = pd.read_sql_query("""
+    SELECT Sex, MAX(Age) as Oldest_Age, AVG(Age) as Avg_Age
+    FROM Student
+    GROUP BY Sex
+""", con)
+
+# Create a scatter plot with different colors for each sex
+plt.figure(figsize=(10, 6))
+colors = {'M': 'blue', 'F': 'red'}
+for sex in df['Sex'].unique():
+    subset = df[df['Sex'] == sex]
+    plt.scatter(subset['Oldest_Age'], subset['Avg_Age'], c=colors[sex], label=sex)
+
+plt.xlabel('Oldest Age')
+plt.ylabel('Average Age')
+plt.title('Relationship between Oldest Age and Average Age Grouped by Sex')
+plt.legend(title='Sex')
+plt.tight_layout()
+```

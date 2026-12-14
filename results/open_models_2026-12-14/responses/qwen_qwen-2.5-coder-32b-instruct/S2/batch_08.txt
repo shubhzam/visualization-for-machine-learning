@@ -1,0 +1,114 @@
+### QUERY 1214:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/chip_model.csv').to_sql('chip_model', con, index=False)
+
+# Count the number of launched chip models per year and slot
+df = pd.read_sql_query("""
+    SELECT Launch_year, Slots, COUNT(*) as Model_count 
+    FROM chip_model 
+    GROUP BY Launch_year, Slots 
+    ORDER BY Launch_year, Slots
+""", con)
+
+# Pivot the data to have years as rows, slots as columns, and model counts as values
+pivot_df = df.pivot(index='Launch_year', columns='Slots', values='Model_count').fillna(0)
+
+# Plotting
+plt.figure(figsize=(12, 6))
+pivot_df.plot(kind='line', marker='o')
+plt.xlabel('Launch Year')
+plt.ylabel('Number of Chip Models')
+plt.title('Annual Count of Launched Chip Models by Slots')
+plt.legend(title='Slots')
+plt.tight_layout()
+```
+
+### QUERY 1973:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Rooms.csv').to_sql('Rooms', con, index=False)
+
+# Calculate average base price and minimum base price for each decor
+df = pd.read_sql_query("""
+    SELECT decor, AVG(basePrice) as Avg_Base_Price, MIN(basePrice) as Min_Base_Price 
+    FROM Rooms 
+    GROUP BY decor
+""", con)
+
+# Plotting
+plt.figure(figsize=(10, 6))
+for decor in df['decor'].unique():
+    subset = df[df['decor'] == decor]
+    plt.scatter(subset['Min_Base_Price'], subset['Avg_Base_Price'], label=decor)
+
+plt.xlabel('Minimum Base Price')
+plt.ylabel('Average Base Price')
+plt.title('Average Base Price vs Minimum Base Price by Decor')
+plt.legend(title='Decor')
+plt.grid(True)
+plt.tight_layout()
+```
+
+### QUERY 415@x_name@DESC:1
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/cars_data.csv').to_sql('cars_data', con, index=False)
+
+# Calculate mean weight for each year
+df = pd.read_sql_query("""
+    SELECT Year, AVG(Weight) as Mean_Weight 
+    FROM cars_data 
+    GROUP BY Year 
+    ORDER BY Year ASC
+""", con)
+
+# Plotting
+plt.figure(figsize=(10, 6))
+plt.plot(df['Year'], df['Mean_Weight'], marker='o')
+plt.xlabel('Year')
+plt.ylabel('Mean Weight')
+plt.title('Mean Weight of Cars Over the Years')
+plt.grid(True)
+plt.tight_layout()
+```
+
+### QUERY 2021:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Settlements.csv').to_sql('Settlements', con, index=False)
+
+# Count the number of claims settled per date
+df = pd.read_sql_query("""
+    SELECT Date_Claim_Settled, COUNT(*) as Claims_Settled 
+    FROM Settlements 
+    GROUP BY Date_Claim_Settled 
+    ORDER BY Date_Claim_Settled
+""", con)
+
+# Plotting
+plt.figure(figsize=(12, 6))
+plt.plot(pd.to_datetime(df['Date_Claim_Settled']), df['Claims_Settled'], marker='o')
+plt.xlabel('Date Claim Settled')
+plt.ylabel('Number of Claims Settled')
+plt.title('Number of Claims Settled by Date')
+plt.xticks(rotation=45)
+plt.grid(True)
+plt.tight_layout()
+```

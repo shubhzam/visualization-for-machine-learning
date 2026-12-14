@@ -1,0 +1,32 @@
+### QUERY 2600@y_name@ASC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+catalogs = pd.read_csv('/data/Catalogs.csv')
+catalog_structure = pd.read_csv('/data/Catalog_Structure.csv')
+
+# Merge the tables on catalog_id
+merged_table = pd.merge(catalogs, catalog_structure, on='catalog_id')
+
+# Filter for catalog_level_number greater than 5
+filtered_table = merged_table[merged_table['catalog_level_number'] > 5]
+
+# Convert date_of_publication to datetime and extract the year
+filtered_table['date_of_publication'] = pd.to_datetime(filtered_table['date_of_publication'])
+filtered_table['publication_year'] = filtered_table['date_of_publication'].dt.year
+
+# Group by catalog_name and publication_year, and count the number of rows
+grouped_table = filtered_table.groupby(['catalog_name', 'publication_year']).size().reset_index(name='count')
+
+# Pivot the table to prepare for plotting
+pivoted_table = grouped_table.pivot(index='catalog_name', columns='publication_year', values='count')
+
+# Plot the stacked bar chart
+pivoted_table.plot(kind='bar', stacked=True, figsize=(10, 6))
+plt.xlabel('Catalog Name')
+plt.ylabel('Count of Publication Dates')
+plt.title('Stacked Bar Chart of Catalog Publication Dates')
+plt.legend(title='Publication Year')
+```

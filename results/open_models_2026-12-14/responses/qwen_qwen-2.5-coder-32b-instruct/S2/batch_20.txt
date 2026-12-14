@@ -1,0 +1,42 @@
+### QUERY 2600@y_name@ASC:0
+```python
+import sqlite3
+import pandas as pd
+import matplotlib.pyplot as plt
+
+con = sqlite3.connect(":memory:")
+pd.read_csv('/data/Catalogs.csv').to_sql('Catalogs', con, index=False)
+pd.read_csv('/data/Catalog_Structure.csv').to_sql('Catalog_Structure', con, index=False)
+
+# Query to get the required data
+query = """
+SELECT 
+    c.catalog_name,
+    strftime('%Y', c.date_of_publication) AS publication_year,
+    COUNT(*) AS count
+FROM 
+    Catalogs c
+JOIN 
+    Catalog_Structure cs ON c.catalog_id = cs.catalog_id
+WHERE 
+    cs.catalog_level_number > 5
+GROUP BY 
+    c.catalog_name, publication_year
+ORDER BY 
+    publication_year ASC, c.catalog_name ASC
+"""
+
+df = pd.read_sql_query(query, con)
+
+# Pivot the data for stacked bar chart
+pivot_df = df.pivot(index='publication_year', columns='catalog_name', values='count').fillna(0)
+
+# Plotting
+plt.figure(figsize=(10, 6))
+pivot_df.plot(kind='bar', stacked=True)
+plt.xlabel('Publication Year')
+plt.ylabel('Count of Catalogs')
+plt.title('Number of Catalogs by Publication Year and Name')
+plt.legend(title='Catalog Name')
+plt.tight_layout()
+```

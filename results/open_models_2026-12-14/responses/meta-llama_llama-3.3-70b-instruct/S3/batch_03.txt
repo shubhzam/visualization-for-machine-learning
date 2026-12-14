@@ -1,0 +1,232 @@
+### QUERY 540:2
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/STUDENT.csv')
+
+# Group by DEPT_CODE and calculate max and min STU_GPA
+df_grouped = df.groupby('DEPT_CODE')['STU_GPA'].agg(['max', 'min']).reset_index()
+
+# Plot scatter plot
+plt.figure(figsize=(10,6))
+for dept_code in df_grouped['DEPT_CODE'].unique():
+    dept_df = df_grouped[df_grouped['DEPT_CODE'] == dept_code]
+    plt.scatter(dept_df['min'], dept_df['max'], label=dept_code)
+
+plt.xlabel('Min STU_GPA')
+plt.ylabel('Max STU_GPA')
+plt.title('Max STU_GPA vs Min STU_GPA by DEPT_CODE')
+plt.legend()
+```
+
+### QUERY 2745:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/captain.csv')
+
+# Group by Class and calculate average and minimum age
+df_grouped = df.groupby('Class')['age'].agg(['mean', 'min']).reset_index()
+
+# Plot scatter plot
+plt.figure(figsize=(10,6))
+for class_name in df_grouped['Class'].unique():
+    class_df = df_grouped[df_grouped['Class'] == class_name]
+    plt.scatter(class_df['min'], class_df['mean'], label=class_name)
+
+plt.xlabel('Min Age')
+plt.ylabel('Average Age')
+plt.title('Average Age vs Min Age by Class')
+plt.legend()
+```
+
+### QUERY 387:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/people.csv')
+
+# Plot scatter plot
+plt.figure(figsize=(10,6))
+for sex in df['Sex'].unique():
+    sex_df = df[df['Sex'] == sex]
+    plt.scatter(sex_df['Height'], sex_df['Weight'], label=sex)
+
+plt.xlabel('Height')
+plt.ylabel('Weight')
+plt.title('Height vs Weight by Sex')
+plt.legend()
+```
+
+### QUERY 1241:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/Student.csv')
+
+# Group by Sex and calculate oldest and average age
+df_grouped = df.groupby('Sex')['Age'].agg(['max', 'mean']).reset_index()
+
+# Plot scatter plot
+plt.figure(figsize=(10,6))
+for sex in df_grouped['Sex'].unique():
+    sex_df = df_grouped[df_grouped['Sex'] == sex]
+    plt.scatter(sex_df['mean'], sex_df['max'], label=sex)
+
+plt.xlabel('Average Age')
+plt.ylabel('Oldest Age')
+plt.title('Oldest Age vs Average Age by Sex')
+plt.legend()
+```
+
+### QUERY 2634:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/Institution.csv')
+
+# Group by Type and calculate count and sum of Enrollment
+df_grouped = df.groupby('Type').agg({'Institution_id': 'count', 'Enrollment': 'sum'}).reset_index()
+df_grouped = df_grouped.rename(columns={'Institution_id': 'count', 'Enrollment': 'sum'})
+
+# Plot scatter plot
+plt.figure(figsize=(10,6))
+for type_name in df_grouped['Type'].unique():
+    type_df = df_grouped[df_grouped['Type'] == type_name]
+    plt.scatter(type_df['count'], type_df['sum'], label=type_name)
+
+plt.xlabel('Count')
+plt.ylabel('Sum of Enrollment')
+plt.title('Count vs Sum of Enrollment by Type')
+plt.legend()
+```
+
+### QUERY 1214:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/Dorm.csv')
+
+# Group by gender and calculate number of dorms and total capacity
+df_grouped = df.groupby('gender').agg({'dormid': 'count', 'student_capacity': 'sum'}).reset_index()
+df_grouped = df_grouped.rename(columns={'dormid': 'count', 'student_capacity': 'sum'})
+
+# Plot scatter plot
+plt.figure(figsize=(10,6))
+for gender in df_grouped['gender'].unique():
+    gender_df = df_grouped[df_grouped['gender'] == gender]
+    plt.scatter(gender_df['count'], gender_df['sum'], label=gender)
+
+plt.xlabel('Number of Dorms')
+plt.ylabel('Total Capacity')
+plt.title('Number of Dorms vs Total Capacity by Gender')
+plt.legend()
+```
+
+### QUERY 539:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/STUDENT.csv')
+
+# Group by DEPT_CODE and calculate average and maximum GPA
+df_grouped = df.groupby('DEPT_CODE')['STU_GPA'].agg(['mean', 'max']).reset_index()
+
+# Plot scatter plot
+plt.figure(figsize=(10,6))
+for dept_code in df_grouped['DEPT_CODE'].unique():
+    dept_df = df_grouped[df_grouped['DEPT_CODE'] == dept_code]
+    plt.scatter(dept_df['mean'], dept_df['max'], label=dept_code)
+
+plt.xlabel('Average GPA')
+plt.ylabel('Maximum GPA')
+plt.title('Average GPA vs Maximum GPA by DEPT_CODE')
+plt.legend()
+```
+
+### QUERY 2299:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df_products = pd.read_csv('/data/Products.csv')
+df_manufacturers = pd.read_csv('/data/Manufacturers.csv')
+
+# Merge data
+df = pd.merge(df_products, df_manufacturers, left_on='Manufacturer', right_on='Code')
+
+# Group by Founder and calculate average price and revenue
+df_grouped = df.groupby('Founder').agg({'Price': 'mean', 'Revenue': 'mean'}).reset_index()
+
+# Plot scatter plot
+plt.figure(figsize=(10,6))
+for founder in df_grouped['Founder'].unique():
+    founder_df = df_grouped[df_grouped['Founder'] == founder]
+    plt.scatter(founder_df['Price'], founder_df['Revenue'], label=founder)
+
+plt.xlabel('Average Price')
+plt.ylabel('Average Revenue')
+plt.title('Average Price vs Average Revenue by Founder')
+plt.legend()
+```
+
+### QUERY 2550:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/Pets.csv')
+
+# Group by PetType and calculate average and maximum age
+df_grouped = df.groupby('PetType')['pet_age'].agg(['mean', 'max']).reset_index()
+
+# Plot scatter plot
+plt.figure(figsize=(10,6))
+for pet_type in df_grouped['PetType'].unique():
+    pet_type_df = df_grouped[df_grouped['PetType'] == pet_type]
+    plt.scatter(pet_type_df['mean'], pet_type_df['max'], label=pet_type)
+
+plt.xlabel('Average Age')
+plt.ylabel('Maximum Age')
+plt.title('Average Age vs Maximum Age by PetType')
+plt.legend()
+```
+
+### QUERY 1973:1
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/Rooms.csv')
+
+# Group by decor and calculate average and minimal basePrice
+df_grouped = df.groupby('decor')['basePrice'].agg(['mean', 'min']).reset_index()
+
+# Plot scatter plot
+plt.figure(figsize=(10,6))
+for decor in df_grouped['decor'].unique():
+    decor_df = df_grouped[df_grouped['decor'] == decor]
+    plt.scatter(decor_df['min'], decor_df['mean'], label=decor)
+
+plt.xlabel('Minimal basePrice')
+plt.ylabel('Average basePrice')
+plt.title('Average basePrice vs Minimal basePrice by Decor')
+plt.legend()
+```

@@ -1,0 +1,105 @@
+### QUERY 4008:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/Products.csv')
+
+# Filter data
+df_filtered = df[(df['product_price'] > 1000) | (df['product_price'] < 500)]
+
+# Group by product type code and count
+df_grouped = df_filtered.groupby('product_type_code').size().reset_index(name='count')
+
+# Sort by count in ascending order
+df_grouped = df_grouped.sort_values('count')
+
+# Plot bar chart
+plt.figure(figsize=(8, 5))
+plt.bar(df_grouped['product_type_code'], df_grouped['count'])
+plt.tight_layout()
+```
+
+### QUERY 2005:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/Payments.csv')
+
+# Group by payment method code and date payment made, then calculate sum of amount payment
+df_grouped = df.groupby(['Payment_Method_Code', 'Date_Payment_Made'])['Amount_Payment'].sum().reset_index()
+
+# Plot line chart
+plt.figure(figsize=(8, 5))
+for method in df_grouped['Payment_Method_Code'].unique():
+    df_method = df_grouped[df_grouped['Payment_Method_Code'] == method]
+    plt.plot(df_method['Date_Payment_Made'], df_method['Amount_Payment'], label=method)
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 942@x_name@DESC:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/Accounts.csv')
+
+# Group by other account details and date account opened, then count
+df_grouped = df.groupby(['other_account_details', pd.Grouper(key='date_account_opened', freq='Y')]).size().reset_index(name='count')
+
+# Plot line chart
+plt.figure(figsize=(8, 5))
+for details in df_grouped['other_account_details'].unique():
+    df_details = df_grouped[df_grouped['other_account_details'] == details]
+    plt.plot(df_details['date_account_opened'], df_details['count'], label=details)
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 4033:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/cars_data.csv')
+
+# Filter data
+df_filtered = df[(df['Year'] >= 1973) & (df['Year'] <= 1979)]
+
+# Group by year and cylinders, then calculate max acceleration
+df_grouped = df_filtered.groupby(['Year', 'Cylinders'])['Accelerate'].max().reset_index()
+
+# Plot line chart
+plt.figure(figsize=(8, 5))
+for cylinders in df_grouped['Cylinders'].unique():
+    df_cylinders = df_grouped[df_grouped['Cylinders'] == cylinders]
+    plt.plot(df_cylinders['Year'], df_cylinders['Accelerate'], label=cylinders)
+plt.legend()
+plt.tight_layout()
+```
+
+### QUERY 4027:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv('/data/chip_model.csv')
+
+# Group by launch year and slots, then count
+df_grouped = df.groupby(['Launch_year', 'Slots']).size().reset_index(name='count')
+
+# Plot line chart
+plt.figure(figsize=(8, 5))
+for slots in df_grouped['Slots'].unique():
+    df_slots = df_grouped[df_grouped['Slots'] == slots]
+    plt.plot(df_slots['Launch_year'], df_slots['count'], label=slots)
+plt.legend()
+plt.tight_layout()
+```

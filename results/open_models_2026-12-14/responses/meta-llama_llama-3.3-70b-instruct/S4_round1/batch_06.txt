@@ -1,0 +1,64 @@
+### QUERY 2708:1
+KEEP
+
+### QUERY 1972:0
+KEEP
+
+### QUERY 1690:3
+KEEP
+
+### QUERY 399:1
+KEEP
+
+### QUERY 354:4
+KEEP
+
+### QUERY 1574:3
+KEEP
+
+### QUERY 1465:0
+KEEP
+
+### QUERY 1611:2
+KEEP
+
+### QUERY 62:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/Student.csv')
+
+# Count the number of students at each age
+age_counts = df['Age'].value_counts().sort_index()
+
+# Create a scatter chart
+plt.figure(figsize=(10,6))
+plt.scatter(age_counts.index, age_counts.values)
+plt.xlabel('Age')
+plt.ylabel('Number of Students')
+plt.title('Number of Students at Each Age')
+```
+
+### QUERY 1741:0
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the data
+df = pd.read_csv('/data/employees.csv')
+
+# Filter employees whose job id is null
+filtered_employees = df[df['JOB_ID'].isnull()]
+
+# Create a scatter chart
+if not filtered_employees.empty:
+    plt.figure(figsize=(10,6))
+    plt.scatter(filtered_employees['SALARY'], filtered_employees['COMMISSION_PCT'])
+    plt.xlabel('Salary')
+    plt.ylabel('Commission Pct')
+    plt.title('Correlation between Salary and Commission Pct')
+else:
+    print("No employees without a job id.")
+```
